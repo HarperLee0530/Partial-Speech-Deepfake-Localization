@@ -1,8 +1,6 @@
 """Feature-only baselines with no A/B temporal multi-scale module."""
 from __future__ import annotations
 
-import os
-
 import torch
 from torch import nn
 from torch.nn import functional as F

@@ -188,7 +188,7 @@ class PilotModel(nn.Module):
                 else LocalScaleCrossAttention(width, heads, radius)
             )
 
-    def forward(self, batch, collect_weights=False):
+    def forward(self, batch, collect_weights=False, return_context=False):
         device = next(self.salf.parameters()).device
         features = batch["features"].to(device)
         weights = batch["fine_weights"].to(device)
@@ -213,6 +213,8 @@ class PilotModel(nn.Module):
         final = final + residual
         if collect_weights:
             return final, outputs, auxiliary_weights, layer_weights
+        if return_context:
+            return final, outputs, context
         return final, outputs
 
 
