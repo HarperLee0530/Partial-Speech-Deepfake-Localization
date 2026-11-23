@@ -1,0 +1,20 @@
+{
+  "detector": "A",
+  "seed": 666,
+  "tau": -0.5935897827148436,
+  "epochs": 20,
+  "batch_size": 64,
+  "patience": 5,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "feature_positions": 36,
+  "feature_projection_dim": 16,
+  "mlp": [
+    722,
+    128,
+    64,
+    2
+  ],
+  "dropout": 0.1
+}
