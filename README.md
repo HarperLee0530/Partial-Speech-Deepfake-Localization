@@ -1,157 +1,89 @@
-# PS 部分伪造语音定位：冻结 WavLM＋边界辅助双分辨率 CNN-BiGRU
+# PartialSpoof 原生 20ms 语音伪造定位：当前正式方案
 
-**当前默认主方案为 `wavlm_frozen`**：用冻结的 WavLM-Base-Plus 替换 Log-Mel 前端，再训练投影层、CNN-BiGRU 和双分辨率边界辅助模块。训练保留信道增强，输出原生 20 ms 伪造区间。这是离线定位模型。
+2026-11-24 将 **2026-11-23 完成的原生 20ms 实现**确定为当前正式方案：
 
-2026-11-16 按已完成的对照结果切换工程主线；不重训、不重新选择轮次或测试阈值。原 Mel 方案及其权重保留作对照。[中文方法论](docs/main_methodology_zh.md) · [完整结果与审计](docs/results_wavlm_frozen_20261116.json) · [中文结果](docs/results_wavlm_frozen_20261116.txt)。
+**冻结 WavLM-Base-Plus → G2 逐位置层融合 → CNN-BiGRU → A 动态尺度权重 / B 局部交叉注意力 → 可选 REBR 事件边界修正。**
 
-## 同条件测试结果
+A、B 是并列对照路线。REBR 已完成开发集预实验，尚没有完整 EVAL 修正后成绩。正式入口为 `ps20/` 和 `scripts/full_ab_*.sh`，旧 `code/cnn_ps/main_method.py` 不再是当前入口。
 
-PS train 6,345 / dev 2,484 / eval 3,562，seed666，双方20轮、15,880次更新。每轮仅在开发集校准真实时长FPR≤5%，再最大化开发集事件F1；冻结后测试。Mel控制组逐轮开发集归档、选中参数及阈值与历史主方案完全一致。
+## 数据与评价口径
 
-| 方法 | 事件F1↑ | 事件Precision↑ | 事件Recall↑ | ≤320ms召回↑ | 真实时长FPR↓ | 全真录音误报率↓ | 20ms Frame F1↑ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 原 Mel 边界辅助方案 | 55.65% | 50.91% | 61.35% | 65.30% | **4.02%** | 10.14% | 71.14% |
-| **冻结 WavLM 主方案** | **62.53%** | **58.21%** | **67.55%** | **66.86%** | 6.38% | **9.32%** | **82.09%** |
+本次切换同时纠正此前的数据/标签口径问题。当前训练和最终评价以**原生 20ms 标签**为准，不使用历史 160ms 标签文件替代细粒度真值。旧 README 和旧成绩中的标签描述不作为当前实验依据。
 
-事件F1提高6.89个百分点，配对录音bootstrap的95%区间为[5.63, 8.08]；真实时长误报率增加2.37个百分点。**5%只约束开发集，测试集6.38%如实报告。** 全真录音误报率差值区间跨0，不能宣称稳定下降。目前只有一个训练seed，测试子集此前已看过，这些区间不涵盖重训差异。
+- TRAIN 6,345 / DEV 2,484 / EVAL 3,562 条录音。
+- 官方标签 `1=real, 0=fake`；代码转换为 `1=fake, 0=real`。
+- 40/80/160ms 是模型时间尺度。160ms 辅助目标由同一 20ms 标签每八帧 `any(fake)` 派生。
+- 已完成 A/B 的损失权重：20ms BCE 1.0，主 160ms BCE 0，粗辅助 BCE 0.5，边界 BCE 0.1，一致性 0.05。
+- DEV 上按真实时长 FPR≤5% 校准并选模，冻结 epoch 和阈值后评估 EVAL；5% 不保证测试集成立。
+- 冻结官方 WavLM revision：`4c66d4806a428f2e922ccfa1a962776e232d487b`。
 
-WavLM使用外部9.4万小时预训练音频，冻结94,381,936个参数；768→80接入层额外增加63,056个可训练参数，后端共1,000,070个可训练参数。这是预训练特征与接入层的整体收益，不能全部归因于我们自己的结构创新，也不是等参数量比较。
+详见[数据审计](reports/PHASE1_DATA_AUDIT.md)与[11/23 实验说明](README_PS20_FULL_AB.md)。
 
-## 默认推理入口
+## 当前完整 EVAL 结果（未加 REBR）
 
-进入 `code/`，安装依赖并下载固定版本的官方编码器。定位后端权重已经在本仓库；官方WavLM约378MB，单独下载并校验SHA，不需要上传音频。
+seed 666、667、668 的均值；除耗时外均为百分数。事件指标为 Event-F1@IoU0.5。
 
-```powershell
-pip install -r requirements-wavlm.txt
-python -m cnn_ps.download_wavlm --output MODEL_FOLDER
-python -m cnn_ps.predict_main --audio example.wav --output prediction.json --model-folder MODEL_FOLDER --device cpu
+| 指标 | A 动态尺度权重 | B 局部交叉注意力 |
+|---|---:|---:|
+| Event-F1 | 73.4762 | 73.9108 |
+| Event Precision | 71.6418 | 72.2221 |
+| Event Recall | 75.4383 | 75.6833 |
+| Frame F1 | 89.3952 | 89.4994 |
+| 真实时长 FPR | 6.5297 | 6.5720 |
+| 全真录音误报率 | 7.4886 | 8.2192 |
+| 事件 F1 种子标准差 | 1.3221 | 0.5995 |
+| 实验环境单录音推理耗时 | 6.321 ms | 7.423 ms |
+
+B 平均事件 F1 略高；A 误报更低、计算更省。seed 666/667 偏向 B，seed 668 偏向 A，尚不能宣称跨种子稳定优胜。这里的标准差属于 EVAL；旧实验说明中“A 更稳定”不能泛化至 EVAL。
+
+[完整 EVAL 报告](reports/FULL_AB_TEST_REPORT.md) · [DEV 报告](reports/FULL_AB_REPORT.md) · [测试审计](reports/FULL_AB_TEST_AUDIT.md) · [权重与逐种子结果](results/full_ab/)
+
+## REBR 边界修正的当前状态
+
+冻结 A/B 的 seed666 检测器，使用 800 条 train、200 条 dev。学习型 R2 的开发集事件 F1：
+
+| 检测器 | 修正前 | 修正后 | 增益 |
+|---|---:|---:|---:|
+| A | 84.7502% | 85.3229% | +0.5727 个百分点 |
+| B | 85.0033% | 86.0526% | +1.0493 个百分点 |
+
+这是 **non-OOF、dev-only 预实验**，不能将 86.0526% 写为完整测试成绩，也不能将开发集增益直接加到上表 EVAL 数字。B 在 IoU0.75/0.9 下略降，边界精度并非全面提高。
+
+[REBR 运行说明](REBR_README.md) · [详细报告](reports/REBR_PILOT_REPORT.md) · [修正器产物](results/rebr_pilot/)
+
+## 运行与复现
+
+在仓库根目录运行；Shell 脚本面向原 Linux/CUDA 实验环境，先按本机位置配置 `ROOT`、`PYTHON`、`DATA`、`CACHE`、`LABELS`、`AUDIO`，并检查脚本中的 WavLM 模型目录。原始音频和大型缓存不在仓库中。
+
+```bash
+export ROOT="$PWD"
+export PYTHONPATH="$ROOT:$ROOT/experiments/wavlm_ablation_ab_20261119/code"
+export CACHE="/path/to/new_ps20_cache"
+export RUNS="$ROOT/results/full_ab_reproduction"
+python -m ps20.selftest
+python -m ps20.rebr_selftest
+bash scripts/full_ab_build.sh
+bash scripts/full_ab_train_all.sh
+bash scripts/full_ab_eval.sh
+# 可选：单独执行开发集边界修正预实验
+bash scripts/rebr_pilot.sh
 ```
 
-默认加载 [cnn_wavlm_frozen_seed666.pt](weights/cnn_wavlm_frozen_seed666.pt)，包含投影层、CNN和完整边界辅助模块。使用选中epoch19的原生20ms **logit** 阈值 `0.35863286256790167`，不是概率阈值。输入16kHz单声道，连续假帧合并，不平滑、不填空隙、不过滤短事件。无需标签或训练目录。`--device cuda`可用GPU。
+依赖参考保留的 [requirements](experiments/wavlm_ablation_ab_20261119/code/requirements.txt) 和 [WavLM requirements](experiments/wavlm_ablation_ab_20261119/code/requirements-wavlm.txt)。复现实验请设置新的输出目录，保留已发布的冻结结果。
 
-原Mel模型仍可运行：`python -m cnn_ps.predict_mel --audio example.wav --output prediction_mel.json --device cpu`。两种入口和权重格式不能混用。[权重清单](weights/README.md)。
+`configs/baselines_20only.json` 是后续纯 20ms 损失基线配置，不属于上表已完成结果。`README_RUN.md` 保留了更早的 E0–E4 实验操作说明；当前 A/B 以本页和 `README_PS20_FULL_AB.md` 为入口。
 
-## 主方案重新训练
+## 历史对照与代码清理
 
-[main_method](code/cnn_ps/main_method.py) 固定选择WavLM方案；[train_wavlm](code/cnn_ps/train_wavlm.py)提供WavLM与Mel配对实验。以下使用新的输出目录。`FEATURES`是下方流程准备的原始标签/时长及Mel参考缓存，`SSL`为WavLM缓存；后端训练读取WavLM特征，不把Mel特征混入输入。
+- [切换前的主 README（原文保留）](README_BEFORE_PS20.md)
+- [历史 11/17 实验说明](experiments/wavlm_multilayer_20261117/README.md)
+- [历史 11/19 消融说明](experiments/wavlm_ablation_ab_20261119/README.md)
+- [清理清单及依赖保留名单](docs/ps20_cleanup_20261124.json)
 
-```powershell
-python -m cnn_ps.wavlm_frontend --reference FEATURES/train --model-folder MODEL_FOLDER --output SSL/train
-python -m cnn_ps.wavlm_frontend --reference FEATURES/dev --model-folder MODEL_FOLDER --output SSL/dev
-python -m cnn_ps.main_method train --train-cache FEATURES/train --dev-cache FEATURES/dev --train-ssl SSL/train --dev-ssl SSL/dev --output NEW_RUN --device cuda
-python -m cnn_ps.main_method freeze --output NEW_RUN
-# 完成开发集选模并冻结后，才准备eval参考缓存和WavLM特征
-python -m cnn_ps.wavlm_frontend --reference FEATURES/eval --model-folder MODEL_FOLDER --output SSL/eval --frozen-plan NEW_RUN/frozen_eval_plan.json
-python -m cnn_ps.main_method evaluate --eval-cache FEATURES/eval --eval-ssl SSL/eval --output NEW_RUN --device cuda
-```
+按项目决定删除 11/23 之前不再使用的旧代码；历史 README、报告、结果及权重保留供对照，不作为当前正式成绩。历史文档里的旧代码路径可能已失效，可在 Git 历史中查看对应版本。
 
-默认seed666、20轮、batch8。投影、CNN与新增模块全部更新，WavLM始终冻结。旧四组用 `train_four`；旧Mel单方案用 `mel_main_method`。已有配对实验的冻结计划不可改成单方案计划，应继续用原 `train_wavlm` 复评。缓存拒绝覆盖已有产物，详见[前端与对齐说明](docs/wavlm_frozen_experiment.txt)。
+`experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 中仍有部分文件：它们是 11/23 实现实际调用的模型、缓存和评价依赖，保留原路径与字节内容以避免改变实现和来源哈希。目录日期不表示它们可以删除。
 
-以下四组为历史Mel结构对照，不能用它们证明WavLM上的各个模块都独立有效。下一步需多seed与WavLM骨干上的模块消融。
+11/23 发布分支漏带的 `salf/model.py` 已从 G2 发布分支补回。它与原训练协议记录的源码哈希不同；兼容性自检不等于训练源码逐字恢复，详见[依赖来源和复现限制](salf/README.md)。归档成绩和权重未修改。
 
-## 历史 Mel 四组对照（seed666）
-
-四组均训练20轮，完整独立审计通过，测试使用各自已经冻结的开发集阈值。下表为同一3562条PS录音的原生20ms评价，主指标为事件F1@IoU0.5。
-
-| 组别 | 角色 | 事件F1↑ | ≤320ms召回↑ | 真实时长FPR↓ | 全真录音误报率↓ | Frame F1↑ |
-|---|---|---:|---:|---:|---:|---:|
-| `cnn_clean` | 控制 | 53.22% | 63.83% | 6.40% | 25.21% (92/365) | 74.08% |
-| `cnn_aug` | 控制 | 50.21% | 56.58% | 4.94% | 12.33% (45/365) | 67.62% |
-| `dual` | 结构对照 | 54.98% | 61.39% | 6.03% | 15.62% (57/365) | 73.38% |
-| `boundary` | Mel 对照 | 55.65% | 65.30% | 4.02% | 10.14% (37/365) | 71.14% |
-
-`dual`相对增强控制的事件F1增加4.7709个百分点；按录音配对bootstrap的95%区间为[3.9094, 5.5684]。`boundary`的事件F1、≤320ms召回和上述两类误报率点估计最好，但相对`dual`的事件F1仅增加0.6631个百分点，95%区间[-0.1059, 1.4519]跨0，额外增益尚不确定。该bootstrap只重采样录音，不涵盖训练seed差异；仅有seed666，eval此前已看过。
-
-边界组合也有代价：事件Recall61.35%和Frame F1 71.14%低于`cnn_clean`的62.14%和74.08%；短事件改善主要集中≤80ms，80–160ms及160–320ms召回低于`dual`。未匹配预测事件从`dual`的6634增加到6760，不能说所有误报计数都下降或已经证明减少碎片化。仅信道增强本轮降低部分误报，同时降低事件F1，不能沿用旧实验结论。
-
-详见[中文结果分析](docs/results_four_eventf1_20261115.txt)、[完整数值与审计摘要](docs/results_four_eventf1_20261115.json)。四个开发集选中权重位于[weights目录](weights/README.md)，文件SHA已核对。
-
-## 历史 Mel 四组共同条件与评价
-
-- 固定PS **train6345 / dev2484 / eval3562**，seed666，20个训练epoch，batch8；epoch0只验证，也可被选中。
-- 结构：Log-Mel80 → CNN(16/32/64) → 两层双向GRU(hidden128) → 逐帧分类；dropout0.4，CNN共911,521参数。四组初始CNN张量完全相同，全部参数从头更新。
-- CNN和新增模块统一AdamW lr=`1e-3`、weight decay=`1e-4`、梯度裁剪5，训练数据顺序相同。`cnn_clean`始终取原声，其他组按相同UID分配与epoch轮换信道。
-- 新增模块使用**可训练LayerNorm256**，不读取旧CNN特征mean/std或旧normalization文件；标准化后截断至[-5,5]。
-- 共同损失为实际时长加权20ms BCE＋最终160ms BCE；两个候选方法另加0.5倍粗辅助BCE；`boundary`再加0.1倍边界BCE＋0.05倍片段内一致性。
-- 每轮仅在干净**dev**上按真实时长FPR≤5%确定阈值，再按该阈值下的dev**事件F1@IoU0.5最大**选择权重，平局取更早epoch。测试集绝不用于校准或选模。
-- 统一原生20ms评价，辅报≤320ms短事件召回、真实时长误报率、全真录音误报率和Frame F1/EER。5%只约束dev，不保证eval也≤5%。
-
-这是新的统一结构实验，不是旧成品复评。旧成绩不放入当前结果表。当前eval子集此前已使用过，不能称为新盲测；单seed不足以证明稳定增益。详见[本轮规范](docs/dual_resolution_experiment.txt)与[评价定义](docs/evaluation_protocol_v2.txt)。
-
-## 环境和独立输入
-
-Python3.10，依赖见`code/requirements.txt`。进入`code/`后可用`Setup.cmd`建立环境；GPU运行需匹配的PyTorch/CUDA。
-
-- 永久输入：`D:\SAL_精简实验\data\cnn_ps_inputs_v2\manifests\{train,dev,eval}.json`及`labels20\{train,dev,eval}.npz`。
-- 新LogMel缓存：`D:\SAL_精简实验\data\cnn_ps_features_v2\{train,dev,eval}`；train三信道，dev/eval仅原声。当前运行的eval缓存是在四组开发集选择冻结之后生成。
-- 本轮结果：`D:\SAL_精简实验\result\ps_four_eventf1_20261115_run1`。
-
-清单不依赖旧result缓存，音频与官方160ms标签仍在原数据目录。输入16kHz单声道；实际20ms NPZ为**1=假**，官方160ms NPY为1=真，由读取器转换。不能重复粗标签伪造细标签。
-
-## 四组对照的完整复现流程
-
-同一PowerShell窗口内依次执行。组员修改本机路径，复现时另选新的`$run`，不要覆盖当前结果。
-
-```powershell
-$repo = 'D:\Partial-Speech-CNN-cleanup'
-$inputs = 'D:\SAL_精简实验\data\cnn_ps_inputs_v2'
-$features = 'D:\SAL_精简实验\data\cnn_ps_features_v2'
-$run = 'D:\SAL_精简实验\result\ps_four_eventf1_20261115_run1'
-Set-Location -LiteralPath (Join-Path $repo 'code')
-$python = Join-Path $repo 'code\.venv\Scripts\python.exe'
-# 本机也可使用已有环境：D:\SAL_精简实验\code\.venv\Scripts\python.exe
-$config = Join-Path $repo 'code\configs\cnn_ps_structure.json'
-$trainCache = Join-Path $features 'train'
-$devCache = Join-Path $features 'dev'
-$evalCache = Join-Path $features 'eval'
-& $python -B -m unittest discover -s tests -v
-if ($LASTEXITCODE -ne 0) { throw '测试未通过' }
-```
-
-先生成train三信道和dev单原声LogMel。**当前机器这两个新缓存已完成，可跳过生成；生成器拒绝覆盖非空目录。** 这里只读[纯结构配置](code/configs/cnn_ps_structure.json)，不读checkpoint、不运行CNN。此时不要生成eval缓存。
-
-```powershell
-& $python -B -m cnn_ps.dual_features --model-config $config --manifest (Join-Path $inputs 'manifests\train.json') --labels20 (Join-Path $inputs 'labels20\train.npz') --output $trainCache --split train --channels 3 --cpu-threads 1 --seed 666
-if ($LASTEXITCODE -ne 0) { throw 'train缓存未完成' }
-& $python -B -m cnn_ps.dual_features --model-config $config --manifest (Join-Path $inputs 'manifests\dev.json') --labels20 (Join-Path $inputs 'labels20\dev.npz') --output $devCache --split dev --channels 1 --cpu-threads 1 --seed 666
-if ($LASTEXITCODE -ne 0) { throw 'dev缓存未完成' }
-```
-
-四组独立启动、共享相同训练参数；以下按顺序运行，也可单独选择尚未启动的一组。训练不接收eval缓存、旧权重或归一化文件。
-
-```powershell
-$trainArgs = @('-B', '-m', 'cnn_ps.train_four', '--train-cache', $trainCache, '--dev-cache', $devCache, '--output', $run, '--epochs', '20', '--batch-size', '8', '--seed', '666', '--device', 'cuda', '--threads', '4')
-& $python @trainArgs --arm cnn_clean
-if ($LASTEXITCODE -ne 0) { throw 'cnn_clean未完成' }
-& $python @trainArgs --arm cnn_aug
-if ($LASTEXITCODE -ne 0) { throw 'cnn_aug未完成' }
-& $python @trainArgs --arm dual
-if ($LASTEXITCODE -ne 0) { throw 'dual未完成' }
-& $python @trainArgs --arm boundary
-if ($LASTEXITCODE -ne 0) { throw 'boundary未完成' }
-```
-
-**四组全部完成后先冻结，再生成或复用eval缓存，最后统一测试。** 冻结检查还核对四组初始化、训练预算、数据和源码一致。当前机器的eval缓存已完成，复现时可在冻结后复用；已有缓存时跳过下方生成命令，评估入口仍会校验缓存哈希。
-
-```powershell
-& $python -B -m cnn_ps.train_four --freeze-only --output $run --device cpu
-if ($LASTEXITCODE -ne 0) { throw '冻结未通过，停止读取eval' }
-& $python -B -m cnn_ps.dual_features --model-config $config --manifest (Join-Path $inputs 'manifests\eval.json') --labels20 (Join-Path $inputs 'labels20\eval.npz') --output $evalCache --split eval --channels 1 --cpu-threads 1 --seed 666
-if ($LASTEXITCODE -ne 0) { throw 'eval缓存未完成' }
-& $python -B -m cnn_ps.train_four --evaluate --eval-cache $evalCache --output $run --device cuda --threads 4
-if ($LASTEXITCODE -ne 0) { throw '统一评估未完成' }
-```
-
-`--evaluate`只使用冻结dev阈值，不搜索测试工作点；拒绝替换不同的冻结计划或覆盖已完成测试报告。
-
-## 每轮存档与权重状态
-
-每组`$run/<arm>/epochs/`保存`epoch_00`至`epoch_20`的完整CNN/新增模块权重、dev阈值、指标和原始分数。`best.pt`、`dev_metrics.json`、`dev_scores20.npz`对应dev选中轮，`complete.json`记录哈希；统一测试后才生成`comparison.json`及各组`eval_metrics.json`。
-
-逐轮保存用于检查学习过程，或在另行明确的**dev-only**协议下重选。不能看eval后挑更好的epoch并称为原协议结果。
-
-旧CNN/B1/dual权重已移出当前交付，旧结果按本轮清理要求移入回收站；原PS数据及SAL、语义、HAD、prosody材料保留。[权重清单](weights/manifest.json)登记四个新选中权重及完整SHA、epoch、各自dev阈值和配置来源，详见[权重使用说明](weights/README.md)。
-
-历史Mel单音频推理使用`predict_mel`，无需原运行目录。下列历史checkpoint**不能直接交给旧`predict`或`load_backbone`**。完整复评还需同一数据及`complete.json`、`protocol.json`、dev指标/分数和冻结计划等结果元信息，仅下载`.pt`不足以运行`--evaluate`。阈值是原生20ms、假为正类的**logit阈值**，以float64执行`score >= threshold`；不是sigmoid概率阈值，不默认0或0.5，不使用表格舍入值。
-
-历史Mel入口：[mel_main_method.py](code/cnn_ps/mel_main_method.py)、[predict_mel.py](code/cnn_ps/predict_mel.py)。共同实现与对照入口：[train_four.py](code/cnn_ps/train_four.py)、[dual_resolution.py](code/cnn_ps/dual_resolution.py)、[dual_features.py](code/cnn_ps/dual_features.py)。部分旧入口暂留用于共享函数与回溯。
+当前 A/B 的粗窗口特征聚合是有效帧的算术平均，实际帧时长用于损失及指标；不能将其描述为严格按时长加权的特征池化。
