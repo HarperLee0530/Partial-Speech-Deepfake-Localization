@@ -1,0 +1,23 @@
+{
+  "schema": "ps_frozen_wavlm_multilayer_cache_v1",
+  "split": "train",
+  "layers": [
+    6,
+    9,
+    12
+  ],
+  "frozen": true,
+  "model_id": "microsoft/wavlm-base-plus",
+  "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+  "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+  "reference": "/root/ps20_cache/full_ab_v2/reference/train",
+  "reference_sha256": "5f7a94cdd403c693eadbfae6e49090c64f8498aeff4df801f2ff3cc712d34b38",
+  "recordings": 6345,
+  "channels": 3,
+  "dtype": "float32",
+  "source_sha256": "0c7b22d55f402cbb287a944dcfe527ff8780f493b94656554f4468061c844d22",
+  "test_read": false,
+  "normalization": "none; unchanged official preprocessor",
+  "grid": "stride320/receptive400/sidepad40; unchanged full recording storage grid",
+  "extraction_workers": 3
+}

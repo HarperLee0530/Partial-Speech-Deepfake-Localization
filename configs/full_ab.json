@@ -1,0 +1,63 @@
+{
+  "schema": "ps20_full_ab_v1",
+  "created": "2026-11-23",
+  "data": {
+    "name": "Full PS native20 A/B",
+    "audit_path": "data/ps20_full/sample_audit.json",
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "sample_seed": 20261123,
+    "eval_policy": "not read in training or model selection",
+    "report_title": "# PS 全量数据：动态多尺度加权 vs 多尺度 Cross-Attention",
+    "report_note": "> 全量 PS 的 DEV 对照实验；本阶段不读取 EVAL。"
+  },
+  "base": {
+    "wavlm_id": "microsoft/wavlm-base-plus",
+    "wavlm_revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "wavlm_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "layers": [6, 9, 12],
+    "salf": "unchanged G2 per-20ms layer fusion",
+    "backbone": "unchanged CNN-BiGRU",
+    "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
+  },
+  "training": {
+    "methods": ["A", "B"],
+    "seeds": [666, 667, 668],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "scheduler": null
+  },
+  "selection": {
+    "max_real_fpr": 0.05,
+    "threshold_source": "DEV genuine-labelled durations only",
+    "checkpoint_metric": "DEV Event-F1@IoU0.5",
+    "ties": "earliest epoch"
+  },
+  "losses": {
+    "main20": 1.0,
+    "main160": 0.0,
+    "coarse160_aux": 0.5,
+    "boundary": 0.1,
+    "consistency": 0.05
+  },
+  "methods": {
+    "A": {
+      "name": "Multi-Scale Dynamic Weighting",
+      "scales_ms": [40, 80, 160],
+      "mechanism": "per-20ms MLP softmax weights; no labels at inference",
+      "width": 64,
+      "hidden": 96
+    },
+    "B": {
+      "name": "Multi-Scale Cross-Attention",
+      "scales_ms": [40, 80, 160],
+      "mechanism": "shared 20ms query; independent local cross-attention per scale",
+      "width": 64,
+      "heads": 4,
+      "local_radius_tokens": 2
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "A": {
+    "event_f1": {
+      "mean": 75.5413057961359,
+      "sample_sd": 0.7655219982865678,
+      "values": [
+        76.08261159227182,
+        75.0
+      ]
+    },
+    "precision": {
+      "mean": 77.81651386664934,
+      "sample_sd": 0.033373085850756046
+    },
+    "recall": {
+      "mean": 73.40286831812256,
+      "sample_sd": 1.4750597782248733
+    },
+    "frame_f1": {
+      "mean": 91.41685452643895,
+      "sample_sd": 1.095622454117445
+    },
+    "real_fpr": {
+      "mean": 4.997496626303819,
+      "sample_sd": 0.002274285888325298
+    },
+    "fully_genuine_false_alarm": {
+      "mean": 16.666666666666668,
+      "sample_sd": 3.3671751485073687
+    },
+    "unmatched_fp_events": {
+      "mean": 160.5,
+      "sample_sd": 3.5355339059327378
+    },
+    "dev_loss": {
+      "mean": 0.3163204752851743,
+      "sample_sd": 0.01777806140480576
+    },
+    "best_epoch": {
+      "mean": 11.5,
+      "sample_sd": 0.7071067811865476
+    },
+    "overfit_gap": {
+      "mean": 0.14399293333408422,
+      "sample_sd": 0.0016180484972059706
+    },
+    "parameters": 1390093,
+    "parameter_breakdown": {
+      "total": 1390093,
+      "salf_and_backbone": 1270004,
+      "adapter": 25493,
+      "multi_scale": 94596
+    },
+    "inference_ms": {
+      "mean": 6.988346576690674,
+      "sample_sd": 0.0014066510690510883
+    },
+    "training_seconds": {
+      "mean": 138.07922419905663,
+      "sample_sd": 3.034750204378525
+    },
+    "training_peak_mib": {
+      "mean": 813.0,
+      "sample_sd": 80.61017305526642
+    },
+    "event_bins": {
+      "0_40ms": {
+        "recall": {
+          "mean": 63.18681318681318,
+          "sample_sd": 2.8491482025831534
+        },
+        "truth": {
+          "mean": 273.0,
+          "sample_sd": 0.0
+        }
+      },
+      "40_80ms": {
+        "recall": {
+          "mean": 63.1578947368421,
+          "sample_sd": 2.4810764252159565
+        },
+        "truth": {
+          "mean": 57.0,
+          "sample_sd": 0.0
+        }
+      },
+      "80_160ms": {
+        "recall": {
+          "mean": 67.16417910447761,
+          "sample_sd": 0.0
+        },
+        "truth": {
+          "mean": 67.0,
+          "sample_sd": 0.0
+        }
+      },
+      "160_320ms": {
+        "recall": {
+          "mean": 78.21782178217822,
+          "sample_sd": 1.4002114478941496
+        },
+        "truth": {
+          "mean": 101.0,
+          "sample_sd": 0.0
+        }
+      },
+      "320_640ms": {
+        "recall": {
+          "mean": 80.88235294117646,
+          "sample_sd": 0.693241942339755
+        },
+        "truth": {
+          "mean": 102.0,
+          "sample_sd": 0.0
+        }
+      },
+      "640_1000ms": {
+        "recall": {
+          "mean": 87.14285714285714,
+          "sample_sd": 2.0203050891044243
+        },
+        "truth": {
+          "mean": 70.0,
+          "sample_sd": 0.0
+        }
+      },
+      "gt_1000ms": {
+        "recall": {
+          "mean": 89.69072164948453,
+          "sample_sd": 5.831808504631319
+        },
+        "truth": {
+          "mean": 97.0,
+          "sample_sd": 0.0
+        }
+      }
+    }
+  },
+  "B": {
+    "event_f1": {
+      "mean": 74.38120805369127,
+      "sample_sd": 0.026575825333194622,
+      "values": [
+        74.36241610738254,
+        74.4
+      ]
+    },
+    "precision": {
+      "mean": 76.37534224345657,
+      "sample_sd": 0.35331388967486044
+    },
+    "recall": {
+      "mean": 72.49022164276403,
+      "sample_sd": 0.36876494455621833
+    },
+    "frame_f1": {
+      "mean": 91.69066400967992,
+      "sample_sd": 0.4895521614836148
+    },
+    "real_fpr": {
+      "mean": 4.997274546655025,
+      "sample_sd": 0.0006173061696955624
+    },
+    "fully_genuine_false_alarm": {
+      "mean": 16.666666666666668,
+      "sample_sd": 3.3671751485073687
+    },
+    "unmatched_fp_events": {
+      "mean": 172.0,
+      "sample_sd": 4.242640687119285
+    },
+    "dev_loss": {
+      "mean": 0.3040340866695624,
+      "sample_sd": 0.02120001115755748
+    },
+    "best_epoch": {
+      "mean": 9.5,
+      "sample_sd": 0.7071067811865476
+    },
+    "overfit_gap": {
+      "mean": 0.10843011407065205,
+      "sample_sd": 0.012733206097695694
+    },
+    "parameters": 1412426,
+    "parameter_breakdown": {
+      "total": 1412426,
+      "salf_and_backbone": 1270004,
+      "adapter": 25493,
+      "multi_scale": 116929
+    },
+    "inference_ms": {
+      "mean": 8.059484884142876,
+      "sample_sd": 0.09827327983724522
+    },
+    "training_seconds": {
+      "mean": 147.833226762712,
+      "sample_sd": 0.02833165947805361
+    },
+    "training_peak_mib": {
+      "mean": 825.0,
+      "sample_sd": 80.61017305526642
+    },
+    "event_bins": {
+      "0_40ms": {
+        "recall": {
+          "mean": 60.07326007326007,
+          "sample_sd": 1.0360538918484177
+        },
+        "truth": {
+          "mean": 273.0,
+          "sample_sd": 0.0
+        }
+      },
+      "40_80ms": {
+        "recall": {
+          "mean": 60.526315789473685,
+          "sample_sd": 1.2405382126079783
+        },
+        "truth": {
+          "mean": 57.0,
+          "sample_sd": 0.0
+        }
+      },
+      "80_160ms": {
+        "recall": {
+          "mean": 70.8955223880597,
+          "sample_sd": 1.0553832555023084
+        },
+        "truth": {
+          "mean": 67.0,
+          "sample_sd": 0.0
+        }
+      },
+      "160_320ms": {
+        "recall": {
+          "mean": 76.73267326732673,
+          "sample_sd": 0.7001057239470849
+        },
+        "truth": {
+          "mean": 101.0,
+          "sample_sd": 0.0
+        }
+      },
+      "320_640ms": {
+        "recall": {
+          "mean": 78.43137254901961,
+          "sample_sd": 1.3864838846795
+        },
+        "truth": {
+          "mean": 102.0,
+          "sample_sd": 0.0
+        }
+      },
+      "640_1000ms": {
+        "recall": {
+          "mean": 89.28571428571428,
+          "sample_sd": 1.0101525445522122
+        },
+        "truth": {
+          "mean": 70.0,
+          "sample_sd": 0.0
+        }
+      },
+      "gt_1000ms": {
+        "recall": {
+          "mean": 92.78350515463919,
+          "sample_sd": 2.9159042523156593
+        },
+        "truth": {
+          "mean": 97.0,
+          "sample_sd": 0.0
+        }
+      }
+    }
+  }
+}

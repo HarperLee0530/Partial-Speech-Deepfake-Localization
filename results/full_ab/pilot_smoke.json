@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "initial_prediction_equivalence": true,
+  "recordings": 6345,
+  "batch_size": 8,
+  "updates_per_epoch": 794,
+  "methods": {
+    "A": {
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "two_update_seconds": 0.41916387528181076,
+      "estimated_train_epoch_seconds": 166.40805848687887,
+      "peak_reserved_mib": 272.0,
+      "losses": [
+        1.1116281747817993,
+        1.1238330602645874
+      ],
+      "loss_components": {
+        "total": 1.1238330602645874,
+        "main20": 0.7122452855110168,
+        "main160": 0.6857040524482727,
+        "coarse160_aux": 0.6851471662521362,
+        "boundary": 0.6896213293075562,
+        "consistency": 0.0010422432096675038
+      }
+    },
+    "B": {
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "two_update_seconds": 0.12166903167963028,
+      "estimated_train_epoch_seconds": 48.30260557681322,
+      "peak_reserved_mib": 292.0,
+      "losses": [
+        1.1116281747817993,
+        1.1239839792251587
+      ],
+      "loss_components": {
+        "total": 1.1239839792251587,
+        "main20": 0.7123961448669434,
+        "main160": 0.6858326196670532,
+        "coarse160_aux": 0.6851471662521362,
+        "boundary": 0.6896213293075562,
+        "consistency": 0.001042927149683237
+      }
+    }
+  }
+}

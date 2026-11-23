@@ -1,0 +1,23 @@
+{
+  "epoch": 12,
+  "threshold": -0.4375977516174316,
+  "event_f1_iou05_percent": 84.79447071662423,
+  "real_fpr_percent": 4.999594223950259,
+  "status": "complete",
+  "method": "B",
+  "method_name": "Multi-Scale Cross-Attention",
+  "seed": 666,
+  "trained_epochs": 20,
+  "checkpoint_sha256": "273c084f8ae52c9c331e54fcf6ebaa4900f1df9ddc5faea8cc3592e4dac958dd",
+  "protocol_sha256": "34c4094038cdd02a01ebaf9c460c28e980e1706e2d3719a54ad16ad1d925795d",
+  "history_sha256": "6f64db7b0602c6d3eb2aee60f8b50712fd814cb11da2427bc4b81700ca7b3fab",
+  "parameter_breakdown": {
+    "total": 1412426,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 116929
+  },
+  "total_seconds": 2359.792250983417,
+  "gpu_peak_reserved_mib": 1922.0,
+  "eval_read": false
+}

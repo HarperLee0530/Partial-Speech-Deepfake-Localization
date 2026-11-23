@@ -1,0 +1,119 @@
+{
+  "schema": "ps20_four_resolution_experiment_v1",
+  "created": "2026-11-23",
+  "data": {
+    "name": "PartialSpoof native20 unified",
+    "audit_path": "data/ps20_v1/audit.json",
+    "train_roles": [
+      "train_detector",
+      "train_edit"
+    ],
+    "excluded_roles": [
+      "train_review"
+    ],
+    "uses_lps": false,
+    "uses_train_review": false,
+    "native_supervision": "20ms",
+    "coarse_auxiliary_source": "derived from 20ms with any(fake)"
+  },
+  "base": {
+    "wavlm_id": "microsoft/wavlm-base-plus",
+    "wavlm_revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "wavlm_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "layers": [
+      6,
+      9,
+      12
+    ],
+    "salf_version": "G2 per-20ms layer fusion; fixed from salf/model.py",
+    "backbone": "CNN-BiGRU",
+    "feature_dim": 256,
+    "audio_sample_rate": 16000,
+    "hop_samples": 320,
+    "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
+  },
+  "training": {
+    "arms": [
+      "E0",
+      "A0",
+      "S1",
+      "E2",
+      "E3"
+    ],
+    "seeds": [
+      666,
+      667,
+      668
+    ],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "scheduler": null
+  },
+  "selection": {
+    "max_real_fpr": 0.05,
+    "threshold_source": "DEV genuine-labelled durations only",
+    "checkpoint_metric": "dev Event-F1@IoU0.5",
+    "tie_rule": "earliest epoch",
+    "eval_policy": "all checkpoints and thresholds frozen before opening EVAL"
+  },
+  "arms": {
+    "E0": {
+      "description": "20ms single-resolution residual baseline",
+      "adapter": "residual fine branch with boundary head",
+      "losses": {
+        "main20": 1.0,
+        "main160": 0.0,
+        "coarse160_aux": 0.0,
+        "boundary": 0.1,
+        "consistency": 0.05
+      }
+    },
+    "A0": {
+      "description": "original 20ms fine plus 160ms coarse fusion",
+      "adapter": "fusion dual-resolution adapter",
+      "losses": {
+        "main20": 1.0,
+        "main160": 1.0,
+        "coarse160_aux": 0.5,
+        "boundary": 0.1,
+        "consistency": 0.05
+      }
+    },
+    "S1": {
+      "description": "20ms main supervision with 160ms auxiliary supervision only",
+      "adapter": "fusion dual-resolution adapter",
+      "losses": {
+        "main20": 1.0,
+        "main160": 0.0,
+        "coarse160_aux": 0.5,
+        "boundary": 0.1,
+        "consistency": 0.05
+      }
+    },
+    "E2": {
+      "description": "four resolutions with one global softmax scale weight vector",
+      "adapter": "fusion dual-resolution adapter plus four-resolution residual",
+      "losses": {
+        "main20": 1.0,
+        "main160": 0.0,
+        "coarse160_aux": 0.5,
+        "boundary": 0.1,
+        "consistency": 0.05
+      }
+    },
+    "E3": {
+      "description": "four resolutions with per-20ms dynamic scale weights",
+      "adapter": "fusion dual-resolution adapter plus four-resolution residual",
+      "losses": {
+        "main20": 1.0,
+        "main160": 0.0,
+        "coarse160_aux": 0.5,
+        "boundary": 0.1,
+        "consistency": 0.05
+      }
+    }
+  }
+}

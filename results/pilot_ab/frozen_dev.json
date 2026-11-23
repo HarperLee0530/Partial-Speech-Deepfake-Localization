@@ -1,0 +1,81 @@
+{
+  "schema": "ps20_pilot_frozen_dev_v1",
+  "records": {
+    "A_666": {
+      "method": "A",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/runs/pilot_ab/A_666/best.pt",
+      "checkpoint_sha256": "fe82777b3d7d61c042adeb895bc1b6cf0ae177d00bd86c3c67b8f47b530952f5",
+      "epoch": 12,
+      "threshold": 0.2604525983333588,
+      "dev_event_f1_iou05_percent": 76.08261159227182,
+      "dev_real_fpr_percent": 4.999104789277811,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 140.22511664777994,
+      "training_peak_reserved_mib": 870.0
+    },
+    "A_667": {
+      "method": "A",
+      "seed": 667,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/runs/pilot_ab/A_667/best.pt",
+      "checkpoint_sha256": "d81ce94bf53a75007970aae8895119919d3fb36e993bb7a826f2cdb52943d63e",
+      "epoch": 11,
+      "threshold": 0.4312912821769715,
+      "dev_event_f1_iou05_percent": 75.0,
+      "dev_real_fpr_percent": 4.995888463329828,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 135.9333317503333,
+      "training_peak_reserved_mib": 756.0
+    },
+    "B_666": {
+      "method": "B",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/runs/pilot_ab/B_666/best.pt",
+      "checkpoint_sha256": "d0ec1117f2bce16b6081015df5a2e8dbf61932123e19e7d459051462aed900ca",
+      "epoch": 9,
+      "threshold": 0.3525329232215882,
+      "dev_event_f1_iou05_percent": 74.36241610738254,
+      "dev_real_fpr_percent": 4.996838045276365,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 147.8532602712512,
+      "training_peak_reserved_mib": 882.0
+    },
+    "B_667": {
+      "method": "B",
+      "seed": 667,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/runs/pilot_ab/B_667/best.pt",
+      "checkpoint_sha256": "2d90288e83b4df3c842edd1234eb17f3b228ac4f269dd43430c122df719bc29f",
+      "epoch": 10,
+      "threshold": -0.030048089101910588,
+      "dev_event_f1_iou05_percent": 74.4,
+      "dev_real_fpr_percent": 4.997711048033685,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 147.8131932541728,
+      "training_peak_reserved_mib": 768.0
+    }
+  },
+  "train_uid_sha256": "3fa8e7fcf10d6d2bd6adb92976cb9c587d5960578622d5e9c250fddcecc1b9f8",
+  "dev_uid_sha256": "d113d6219dcc2033eb4a6f7e2c09f620104b9795e76b4a115fae31c5aa5b71b4",
+  "eval_read": false,
+  "calibration": "DEV only; no EVAL cache or label was read"
+}

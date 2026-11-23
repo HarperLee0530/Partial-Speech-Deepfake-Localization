@@ -1,0 +1,59 @@
+{
+  "schema": "ps20_cache_audit_v1",
+  "label_version": {
+    "train": {
+      "recordings": 6345,
+      "labels20_sha256": "97ffc5bb4dae6a955ab5cab4967a0e8c06b720a0e4800458200532cb2f159d63",
+      "labels160_derived_sha256": "fbb32adb0f677bcbf4597f67240b51986b0ca451fa6bdc0dea23a083d5fac931",
+      "manifest_sha256": "0c91732fece3e683a7d28d41f7516ea484aa8b8835e074a81504f0f48f5bd7c0",
+      "uid_order_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+      "legacy_160_mismatches": 0
+    },
+    "dev": {
+      "recordings": 2484,
+      "labels20_sha256": "30f5daae76de8a7413d94a453e3f585727b48de8f4870884ce30162cf8263e6c",
+      "labels160_derived_sha256": "d9ab9bbcfb2887e60b66e104f9b7831306f8d4e515d0e80a06c2bb4cfc5a1676",
+      "manifest_sha256": "37f88e382a94568852043b342a1fdfdde0c483d997c3880e5c37a0ebd37e3926",
+      "uid_order_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+      "legacy_160_mismatches": 0
+    }
+  },
+  "model": {
+    "id": "microsoft/wavlm-base-plus",
+    "folder": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/work/models/wavlm-base-plus",
+    "weight_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "layers": [
+      6,
+      9,
+      12
+    ]
+  },
+  "splits": {
+    "train": {
+      "recordings": 6345,
+      "channels": 3,
+      "reference_metadata_sha256": "5f7a94cdd403c693eadbfae6e49090c64f8498aeff4df801f2ff3cc712d34b38",
+      "layers_metadata_sha256": "0ae3c897691459f9138502b8063c786065bcacca2e47173bb20029078a764135",
+      "labels20_sha256": "97ffc5bb4dae6a955ab5cab4967a0e8c06b720a0e4800458200532cb2f159d63",
+      "labels160_source_sha256": {
+        "/root/autodl-tmp/ps20_four_resolution_20261123/data/ps20_full/labels160_derived/train_seglab_0.16.npy": "fbb32adb0f677bcbf4597f67240b51986b0ca451fa6bdc0dea23a083d5fac931"
+      },
+      "features_sha256": "9954b141261bd99aa508ee89de11cdfecd279e5b814d7515aa10be38ca2b4643",
+      "uid_count": 6345,
+      "effective_20ms_frames": 1088513
+    },
+    "dev": {
+      "recordings": 2484,
+      "channels": 1,
+      "reference_metadata_sha256": "1a0fe4aefaa9c4bceecf6822666ddc45f91e4df88c148474fb07f595979b1129",
+      "layers_metadata_sha256": "66994bd07f915db3bb543f8bd7ee2b34c255da899401e16c95c014beacbc7497",
+      "labels20_sha256": "30f5daae76de8a7413d94a453e3f585727b48de8f4870884ce30162cf8263e6c",
+      "labels160_source_sha256": {
+        "/root/autodl-tmp/ps20_four_resolution_20261123/data/ps20_full/labels160_derived/dev_seglab_0.16.npy": "d9ab9bbcfb2887e60b66e104f9b7831306f8d4e515d0e80a06c2bb4cfc5a1676"
+      },
+      "features_sha256": "a6a1b977b6e7afee99a0650c7d24cd803ef3a2ea23486ac7b73653fb7351ef5d",
+      "uid_count": 2484,
+      "effective_20ms_frames": 434150
+    }
+  }
+}

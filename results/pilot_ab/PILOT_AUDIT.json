@@ -1,0 +1,61 @@
+{
+  "schema": "ps20_pilot_audit_v1",
+  "sample_counts": {
+    "train": 800,
+    "dev": 200
+  },
+  "eval_used": false,
+  "train_dev_overlap": 0,
+  "train_uid_ok": true,
+  "dev_uid_ok": true,
+  "cache_splits": [
+    "dev",
+    "train"
+  ],
+  "cache_no_eval": true,
+  "all_runs_complete": true,
+  "all_eval_unread": true,
+  "all_dev_fpr_at_most_5": true,
+  "runs": {
+    "A_666": {
+      "checkpoint_sha256": "fe82777b3d7d61c042adeb895bc1b6cf0ae177d00bd86c3c67b8f47b530952f5",
+      "complete_sha256": "b17f1e15d2adc01dc6bebeccd4d649d2459fdcc27753dda09e8d020f90375fdd",
+      "eval_read": false,
+      "real_fpr_percent": 4.999104789277811,
+      "method": "A",
+      "seed": 666
+    },
+    "A_667": {
+      "checkpoint_sha256": "d81ce94bf53a75007970aae8895119919d3fb36e993bb7a826f2cdb52943d63e",
+      "complete_sha256": "124c18502874c9355c913b0d8aee0514f493b75c213246cc2a119d130cba7bf8",
+      "eval_read": false,
+      "real_fpr_percent": 4.995888463329828,
+      "method": "A",
+      "seed": 667
+    },
+    "B_666": {
+      "checkpoint_sha256": "d0ec1117f2bce16b6081015df5a2e8dbf61932123e19e7d459051462aed900ca",
+      "complete_sha256": "c41e2c4de1d23f082d24a52ff6a297e8b635605d9384404bdb043804e8c3ce65",
+      "eval_read": false,
+      "real_fpr_percent": 4.996838045276365,
+      "method": "B",
+      "seed": 666
+    },
+    "B_667": {
+      "checkpoint_sha256": "2d90288e83b4df3c842edd1234eb17f3b228ac4f269dd43430c122df719bc29f",
+      "complete_sha256": "249654ea0273bc529e2e8635f8abd85c93d0b958033fc6ff4be74271395f8e12",
+      "eval_read": false,
+      "real_fpr_percent": 4.997711048033685,
+      "method": "B",
+      "seed": 667
+    }
+  },
+  "artifact_sha256": {
+    "sample_audit.json": "4e40e430228786d15d5912f6a6b05ad0f7012f8a9900e7fe3624cde5f19ce311",
+    "SAMPLE_REPORT.md": "2951e82b55556178efedaf7896ddbdd8157657b843e706b1146c1670cf4f597a",
+    "dev_summary.json": "45576a54194539a555e12aeccd9ed2e7ffb6b0bb39a78491825899e7562442af",
+    "results_by_seed.csv": "24b59931861e39913a8f64e41f442728f1588b98d2cb44d38fcdd0e5176cc802",
+    "PILOT_REPORT.md": "47c042962f011e71d1b98a3a645352e9d9d6198161b90b63a05e8bd05663f1ff"
+  },
+  "passed": true
+}

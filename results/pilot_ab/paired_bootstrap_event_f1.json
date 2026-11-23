@@ -1,0 +1,18 @@
+{
+  "666": {
+    "metric": "Event-F1@IoU0.5 (percentage points), A-B",
+    "bootstrap_samples": 2000,
+    "percentile_95_ci": [
+      -1.1356758803176816,
+      4.655751040240657
+    ]
+  },
+  "667": {
+    "metric": "Event-F1@IoU0.5 (percentage points), A-B",
+    "bootstrap_samples": 2000,
+    "percentile_95_ci": [
+      -2.3963904628984958,
+      3.6461014234819253
+    ]
+  }
+}

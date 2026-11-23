@@ -1,0 +1,52 @@
+{
+  "schema": "ps20_pure_baselines_20only_v1",
+  "created": "2026-11-23",
+  "data": {
+    "name": "PS full pure feature baselines",
+    "audit_path": "data/ps20_full/sample_audit.json",
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "eval_recordings": 3562,
+    "sample_seed": 20261123,
+    "report_title": "# PS 全量纯基线：LogMel 与 WavLM 全局共享权重",
+    "report_note": "> 后续实验严格只使用原生 20ms 标签；不使用旧 160ms 标签，也不使用 A/B 多尺度模块。"
+  },
+  "training": {
+    "methods": ["M", "W0"],
+    "seeds": [666, 667, 668],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "scheduler": null
+  },
+  "selection": {
+    "max_real_fpr": 0.05,
+    "threshold_source": "DEV genuine-labelled durations only",
+    "checkpoint_metric": "DEV Event-F1@IoU0.5",
+    "ties": "earliest epoch"
+  },
+  "losses": {
+    "main20": 1.0,
+    "main160": 0.0,
+    "coarse160_aux": 0.0,
+    "boundary": 0.1,
+    "consistency": 0.05
+  },
+  "methods": {
+    "M": {
+      "name": "LogMel CNN-BiGRU",
+      "features": "80-bin LogMel",
+      "temporal": "native 20ms",
+      "ab_module": false
+    },
+    "W0": {
+      "name": "WavLM G0 global shared layer weights",
+      "features": "WavLM Base Plus layers 6/9/12",
+      "temporal": "native 20ms",
+      "layer_weight_scope": "one shared softmax across all recordings and positions",
+      "ab_module": false
+    }
+  }
+}

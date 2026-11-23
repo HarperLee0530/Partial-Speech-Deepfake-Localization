@@ -5,6 +5,8 @@ Only the three global mixture logits are added to the existing backend.
 """
 from pathlib import Path
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import os
 import time
 import numpy as np
 import soundfile as sf
@@ -65,17 +67,42 @@ class LayerFusionCNN(ProjectedCNN):
         return super().forward(features, lengths, return_features=return_features)
 
 
-def build_cache(reference, model_folder, output, device='cuda', frozen_plan=None):
+def build_cache(reference, model_folder, output, device='cuda', frozen_plan=None, workers=1):
     reference, model_folder, output = map(Path, (reference, model_folder, output))
+    if workers < 1:
+        raise ValueError('workers must be positive')
     data = FeatureData(reference, verify_hashes=True)
     if data.split == 'eval':
-        if frozen_plan is None:
+        ps20_frozen_plan = os.environ.get('PS20_FROZEN_PLAN')
+        salf_frozen_plan = os.environ.get('SALF_FROZEN_PLAN')
+        if ps20_frozen_plan:
+            frozen = read_json(ps20_frozen_plan)
+            records = frozen.get('records')
+            if not isinstance(records, dict) or not records:
+                raise ValueError('PS20 frozen plan has no verified checkpoint records')
+            for name, record in records.items():
+                path = Path(record['best_path'])
+                if not path.is_file() or sha256(path) != record['checkpoint_sha256']:
+                    raise ValueError(f'Unverified PS20 frozen checkpoint: {name}')
+        elif salf_frozen_plan:
+            frozen = read_json(salf_frozen_plan)
+            arms = tuple(value.strip() for value in os.environ.get('SALF_ARMS', 'G0,G1,G2').split(',') if value.strip())
+            required = {f'{arm}_666' for arm in arms}
+            if set(frozen) != required:
+                raise ValueError('SALF frozen plan must contain exactly the three seed-666 arms')
+            for name, record in frozen.items():
+                path = Path(record['best_path'])
+                if (record['arm'] != name.split('_')[0] or record['seed'] != 666
+                        or not path.is_file() or sha256(path) != record['checkpoint_sha256']):
+                    raise ValueError(f'Unverified frozen checkpoint: {name}')
+        elif frozen_plan is None:
             raise ValueError('Eval features require the completed frozen training plan')
-        from .train_wavlm_multilayer import freeze_eval_plan
-        freeze_eval_plan(Path(frozen_plan).parent, list(ARMS))
-    if output.exists():
+        else:
+            from .train_wavlm_multilayer import freeze_eval_plan
+            freeze_eval_plan(Path(frozen_plan).parent, list(ARMS))
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise FileExistsError(output)
-    output.mkdir(parents=True)
+    output.mkdir(parents=True, exist_ok=True)
     model = FrozenMultiWavLM(model_folder, device)
     protocol = dict(schema=SCHEMA, split=data.split, layers=list(LAYERS), frozen=True,
         model_id='microsoft/wavlm-base-plus', revision=REVISION,
@@ -84,24 +111,33 @@ def build_cache(reference, model_folder, output, device='cuda', frozen_plan=None
         recordings=len(data), channels=data.channels, dtype='float32',
         source_sha256=sha256(__file__), test_read=data.split == 'eval',
         normalization='none; unchanged official preprocessor',
-        grid='stride320/receptive400/sidepad40; unchanged full recording storage grid')
+        grid='stride320/receptive400/sidepad40; unchanged full recording storage grid',
+        extraction_workers=workers)
     save_json(output/'protocol.json', protocol)
     shape = (data.channels, int(data.offsets[-1]), len(LAYERS), 768)
     array = np.lib.format.open_memmap(output/'features.npy', mode='w+', dtype='float32', shape=shape)
     start = last = time.monotonic()
     for channel in range(data.channels):
-        for i, row in enumerate(data.records):
+        def extract(row_and_index):
+            i, row = row_and_index
             wave, sr = sf.read(row['audio'], dtype='float32')
             if sr != 16000 or wave.ndim != 1 or len(wave)/sr != data.durations[i]:
                 raise ValueError('Audio identity/grid mismatch')
             a, b = map(int, data.offsets[i:i+2])
-            array[channel, a:b] = model(transform(wave, row['uid'], channel), b-a).cpu().numpy()
-            if time.monotonic() - last >= 20:
-                progress = dict(split=data.split, channel=channel, recordings=i+1,
-                    per_channel=len(data), elapsed_seconds=time.monotonic()-start)
-                save_json(output/'progress.json', progress)
-                print(progress, flush=True)
-                last = time.monotonic()
+            with torch.inference_mode():
+                feature = model(transform(wave, row['uid'], channel), b-a).cpu().numpy()
+            return i, a, b, feature
+
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            for i, a, b, feature in executor.map(extract, enumerate(data.records)):
+                array[channel, a:b] = feature
+                if time.monotonic() - last >= 20:
+                    progress = dict(split=data.split, channel=channel, recordings=i+1,
+                        per_channel=len(data), elapsed_seconds=time.monotonic()-start,
+                        workers=workers)
+                    save_json(output/'progress.json', progress)
+                    print(progress, flush=True)
+                    last = time.monotonic()
         array.flush()
     complete = dict(protocol, status='complete', shape=list(shape),
         features_sha256=sha256(output/'features.npy'), elapsed_seconds=time.monotonic()-start,
@@ -145,6 +181,7 @@ if __name__ == '__main__':
     parser.add_argument('--model-folder', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--device', default='cuda')
+    parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--frozen-plan')
     args = parser.parse_args()
     from .train_wavlm import setup
