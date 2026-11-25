@@ -139,12 +139,15 @@ bash scripts/rebr_full_ab.sh
 
 当前可核验并实际打包的权重为：
 
-- `weights/A/A_666_best.pt`、`A_667_best.pt`、`A_668_best.pt`；
+- `weights/M/`：M 的 seeds 666–670；
+- `weights/W0/`：W0 的 seeds 666–670；
+- `weights/G2/`：G2 的 seeds 666–670；
+- `weights/A/`：A 的 seeds 666–670；
 - `weights/B1/B1_666_best.pt`、`B1_667_best.pt`、`B1_668_best.pt`；
-- `weights/REBR/A_666_rebr_pilot_best.pt`，这是 non-OOF 轻量预实验权重。
+- `weights/REBR/A_666_rebr_best.pt` 至 `A_670_rebr_best.pt`，训练预测为 non-OOF。
 
-服务器上还存在 M/W0/G2 五 seed 和 A/REBR 完整实验权重；若交付环境可以访问服务器，
-应按同一目录规则补充。无有权重的 seed 不会生成伪造占位文件。
+每个 `.pt` 内部都含对应 run 的 `seed`、选中 `epoch`、DEV `threshold` 和完整模型
+状态。B1 没有使用旧 B 的 REBR 权重，避免把历史检测器的修正器错误用于 B1。
 
 权重是模型文件，不应使用普通 Git 文本接口修改；请以压缩包内 SHA256 和
 checkpoint 自带的协议字段核验来源。

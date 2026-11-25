@@ -36,7 +36,10 @@ find "$STAGE" -type f -name '*.md' ! -path "$STAGE/README.md" -delete
 
 mkdir -p "$STAGE/weights"
 for seed in 666 667 668 669 670; do
-  source_file="$ROOT/results/full_ab/A_${seed}/best.pt"
+  source_file="$ROOT/results/formal_5seed/ab/A_${seed}/best.pt"
+  if [[ ! -f "$source_file" ]]; then
+    source_file="$ROOT/results/full_ab/A_${seed}/best.pt"
+  fi
   if [[ -f "$source_file" ]]; then
     mkdir -p "$STAGE/weights/A"
     cp "$source_file" "$STAGE/weights/A/A_${seed}_best.pt"
@@ -46,7 +49,10 @@ for seed in 666 667 668 669 670; do
     mkdir -p "$STAGE/weights/B1"
     cp "$source_file" "$STAGE/weights/B1/B1_${seed}_best.pt"
   fi
-  source_file="$ROOT/results/rebr_full/A_${seed}/rebr_best.pt"
+  source_file="$ROOT/results/formal_5seed/rebr/A_${seed}/rebr_best.pt"
+  if [[ ! -f "$source_file" ]]; then
+    source_file="$ROOT/results/rebr_full/A_${seed}/rebr_best.pt"
+  fi
   rebr_target="$STAGE/weights/REBR/A_${seed}_rebr_best.pt"
   if [[ ! -f "$source_file" && "$seed" == "666" ]]; then
     source_file="$ROOT/results/rebr_pilot/A/rebr_best.pt"
@@ -60,7 +66,10 @@ done
 
 for method in M W0 G2; do
   for seed in 666 667 668 669 670; do
-    source_file="$ROOT/results/baselines_20only/${method}_${seed}/best.pt"
+    source_file="$ROOT/results/formal_5seed/baselines/${method}_${seed}/best.pt"
+    if [[ ! -f "$source_file" ]]; then
+      source_file="$ROOT/results/baselines_20only/${method}_${seed}/best.pt"
+    fi
     if [[ -f "$source_file" ]]; then
       mkdir -p "$STAGE/weights/$method"
       cp "$source_file" "$STAGE/weights/$method/${method}_${seed}_best.pt"
