@@ -1,0 +1,11 @@
+torch>=2.2
+torchaudio>=2.2
+numpy>=1.26,<3
+soundfile>=0.13
+scipy>=1.15
+scikit-learn>=1.6
+transformers==4.51.3
+huggingface-hub>=0.36
+safetensors>=0.8
+tokenizers>=0.21
+matplotlib>=3.10

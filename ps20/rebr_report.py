@@ -10,15 +10,24 @@ from .common import read_json, save_json
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--stage", choices=("pilot", "full"), default="pilot")
     args = parser.parse_args()
     root = args.output.resolve()
     results = {"A": read_json(root / "A" / "summary.json"),
                "B": read_json(root / "B" / "summary.json")}
     save_json(root / "comparison.json", results)
     lines = [
-        "# REBR 轻量预实验：A/B 冻结检测器上的事件边界残差修正",
+        (
+            "# REBR 全量实验：A/B 冻结检测器上的事件边界残差修正"
+            if args.stage == "full"
+            else "# REBR 轻量预实验：A/B 冻结检测器上的事件边界残差修正"
+        ),
         "",
-        "> Dev-only；训练来自同一检测器在 800 条 train UID 上的预测，明确为 **non-OOF**。EVAL 未读取。",
+        (
+            "> 完整 PS train/dev；REBR 训练来自同一检测器已经见过的 train 预测，明确为 **non-OOF**。"
+            if args.stage == "full"
+            else "> Dev-only；训练来自同一检测器在 800 条 train UID 上的预测，明确为 **non-OOF**。"
+        ),
         "",
         "## 固定条件",
         "",
@@ -120,6 +129,83 @@ def main():
             f"主 mask 合并后事件数：{row['union_event_count_r2']}。",
             f"- REBR 额外耗时：约 {row['correction_inference_ms_per_candidate']:.4f} ms/候选。",
         ]
+    if all("eval" in results[method] for method in ("A", "B")):
+        lines += [
+            "",
+            "## 冻结 EVAL 主结果",
+            "",
+            "| 检测器 | 方法 | Event-F1@0.5 | Event-F1@0.75 | Event-F1@0.9 | Duration F1 | Real FPR |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for method in ("A", "B"):
+            for correction in ("R0", "R1", "R2"):
+                row = results[method]["eval"][correction]["main_mask"]
+                lines.append(
+                    f"| {method} | {correction} | {row['main_mask_event_f1_iou05']:.4f} | "
+                    f"{row['main_mask_event_f1_iou075']:.4f} | {row['main_mask_event_f1_iou09']:.4f} | "
+                    f"{row['duration_f1']:.4f} | {row['real_duration_fpr']:.4f} |"
+                )
+        lines += [
+            "",
+            "### EVAL 相同修正候选直接评估",
+            "",
+            "| 检测器 | 方法 | Candidate Event-F1@0.5 |",
+            "|---|---|---:|",
+        ]
+        for method in ("A", "B"):
+            for correction in ("R0", "R1", "R2"):
+                row = results[method]["eval"][correction]["candidates_only"]
+                lines.append(
+                    f"| {method} | {correction} | {row['candidate_event_f1_iou05']:.4f} |"
+                )
+        lines += [
+            "",
+            "### 冻结 EVAL 短事件召回",
+            "",
+            "| 检测器 | 方法 | 0–40ms | 40–80ms | 80–160ms |",
+            "|---|---|---:|---:|---:|",
+        ]
+        for method in ("A", "B"):
+            for correction in ("R0", "R1", "R2"):
+                row = results[method]["eval"][correction]["main_mask"]["event_bins"]
+                lines.append(
+                    f"| {method} | {correction} | {row['0_40ms']['recall']:.4f} | "
+                    f"{row['40_80ms']['recall']:.4f} | {row['80_160ms']['recall']:.4f} |"
+                )
+        lines += [
+            "",
+            "### 冻结 EVAL 七档召回（R0 → R2）",
+            "",
+        ]
+        for method in ("A", "B"):
+            lines += [
+                f"**Detector {method}**",
+                "",
+                "| 区间 | 真事件数 | R0 | R2 |",
+                "|---|---:|---:|---:|",
+            ]
+            r0_bins = results[method]["eval"]["R0"]["main_mask"]["event_bins"]
+            r2_bins = results[method]["eval"]["R2"]["main_mask"]["event_bins"]
+            for name in ("0_40ms", "40_80ms", "80_160ms", "160_320ms",
+                         "320_640ms", "640_1000ms", "gt_1000ms"):
+                lines.append(
+                    f"| {name} | {r2_bins[name]['truth']} | {r0_bins[name]['recall']:.4f} | "
+                    f"{r2_bins[name]['recall']:.4f} |"
+                )
+            lines.append("")
+        lines += [
+            "",
+            "### 冻结 EVAL 候选与回退",
+            "",
+            "| 检测器 | 原始候选 | 修正候选 | R2 并集事件 | R2 fallback |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for method in ("A", "B"):
+            row = results[method]["eval_candidate_counts"]
+            lines.append(
+                f"| {method} | {row['original']} | {row['corrected']} | "
+                f"{row['union_events_r2']} | {results[method]['eval_fallback_count']} |"
+            )
     lines += [
         "",
         "训练目标未做 ±80ms 截断；推理时端点位移才限幅。未匹配候选没有构造零偏移训练目标。",

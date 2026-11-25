@@ -30,7 +30,9 @@ EDGES = (40, 80, 160, 320, 640, 1000)
 
 def bin_name(duration):
     ms = duration * 1000
-    return EDGE_NAMES[next((i for i, edge in enumerate(EDGES) if ms <= edge + 1e-9), len(EDGES) - 1)]
+    return EDGE_NAMES[
+        next((i for i, edge in enumerate(EDGES) if ms <= edge + 1e-9), len(EDGES))
+    ]
 
 
 def intervals_from_mask(mask, duration):
@@ -57,12 +59,12 @@ def build_patch(h, z, widths, start, end, tau, duration):
         for j in range(16):
             index = center + j
             rel = 2.0 * j / 15.0 - 1.0
-            relative[region + j] = rel
             if 0 <= index < len(z) and widths[index] > 0 and np.isfinite(z[index]):
                 proposals[region + j] = h[index]
                 probs[region + j] = 1.0 / (1.0 + math.exp(-float(z[index])))
                 clipped[region + j] = np.clip(float(z[index]) - tau, -10.0, 10.0) / 10.0
                 masks[region + j] = 1.0
+                relative[region + j] = rel
     candidate_start, candidate_end = start * STEP, min(float(duration), end * STEP)
     candidate_end = max(candidate_start, candidate_end)
     bin_edges = np.linspace(candidate_start, candidate_end, 5)
@@ -70,7 +72,6 @@ def build_patch(h, z, widths, start, end, tau, duration):
     all_probability_denominator = 0.0
     for k in range(4):
         left, right = bin_edges[k], bin_edges[k + 1]
-        relative[32 + k] = -1.0 + 2.0 * (k + 0.5) / 4.0
         overlap_sum = 0.0
         feature_sum = np.zeros(256, dtype=np.float64)
         probability_sum = 0.0
@@ -94,6 +95,7 @@ def build_patch(h, z, widths, start, end, tau, duration):
                                            weights=widths[max(0, start):min(len(z), end)]))
             clipped[32 + k] = np.clip(candidate_z - tau, -10.0, 10.0) / 10.0
             masks[32 + k] = 1.0
+            relative[32 + k] = -1.0 + 2.0 * (k + 0.5) / 4.0
     mean_probability = (
         all_probability_numerator / all_probability_denominator
         if all_probability_denominator > 0
@@ -180,6 +182,23 @@ def mask_from_candidates(candidates, count, duration):
 
 def _pct(numerator, denominator):
     return 100.0 * numerator / denominator if denominator else 0.0
+
+
+def compact_metrics(metrics):
+    compact = {}
+    for mode, values in metrics.items():
+        compact[mode] = {
+            key: value
+            for key, value in values.items()
+            if key not in ("per_recording", "candidates_only")
+        }
+        if "candidates_only" in values:
+            compact[mode]["candidates_only"] = {
+                key: value
+                for key, value in values["candidates_only"].items()
+                if key != "per_recording"
+            }
+    return compact
 
 
 def evaluate_output(records, output_by_uid, candidate_only=False):
@@ -307,6 +326,8 @@ def apply_errors_to_candidates(proposals, errors):
 
 def attach_matches(records, proposals):
     grouped = {}
+    for record in records:
+        grouped[record["uid"]] = []
     for proposal in proposals:
         grouped.setdefault(proposal["uid"], []).append(proposal)
     for record in records:
@@ -443,6 +464,7 @@ def main():
     parser.add_argument("--threshold", required=True, type=float)
     parser.add_argument("--cache", required=True, type=Path)
     parser.add_argument("--pilot-data", required=True, type=Path)
+    parser.add_argument("--eval-data", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--epochs", type=int, default=20)
@@ -526,6 +548,7 @@ def main():
         if not np.array_equal(original, rebuilt[:len(original)]):
             raise AssertionError(f"{record['uid']}: R0 candidate reconstruction changed mask")
     best = None
+    best_full_metrics = None
     history = []
     stale = 0
     for epoch in range(args.epochs + 1):
@@ -556,14 +579,16 @@ def main():
             "R1": {**r1_main, "candidates_only": r1_candidates},
             "R2": {**r2_main, "candidates_only": r2_candidates},
         }
+        compact = compact_metrics(metrics)
         row = {"epoch": epoch, "loss": float(np.mean(losses)) if losses else None,
-               "metrics": metrics, "r2_fallback": r2_fallback,
+               "metrics": compact, "r2_fallback": r2_fallback,
                "dev_correction_inference_seconds": inference_seconds}
         history.append(row)
         if metrics["R2"]["real_duration_fpr"] <= 5.0:
             if best is None or (metrics["R2"]["main_mask_event_f1_iou05"], metrics["R2"]["main_mask_event_f1_iou075"]) > (
                 best["metrics"]["R2"]["main_mask_event_f1_iou05"], best["metrics"]["R2"]["main_mask_event_f1_iou075"]):
                 best = row
+                best_full_metrics = metrics
                 best_state = copy.deepcopy(model.state_dict())
             else:
                 stale += 1
@@ -576,6 +601,7 @@ def main():
             break
     if best is None:
         best = history[0]
+        best_full_metrics = metrics
         best_state = {key: value.cpu().clone() for key, value in REBRNet().state_dict().items()}
     model.load_state_dict(best_state)
     model.eval()
@@ -595,9 +621,28 @@ def main():
             reasons[item["fallback_reason"]] = reasons.get(item["fallback_reason"], 0) + 1
     save_json(args.output / "dev_candidates.json", best_details)
     save_json(args.output / "dev_boundary_pairs.json", boundary_summary)
+    save_json(args.output / "dev_metrics.json", best_full_metrics)
     checkpoint = args.output / "rebr_best.pt"
-    torch.save({"state_dict": best_state, "epoch": best["epoch"], "threshold": args.threshold,
-                "detector": args.detector, "seed": args.seed}, checkpoint)
+    torch.save(
+        {
+            "state_dict": best_state,
+            "epoch": best["epoch"],
+            "threshold": args.threshold,
+            "detector": args.detector,
+            "seed": args.seed,
+        },
+        checkpoint,
+    )
+    save_json(args.output / "rebr_frozen_dev.json", {
+        "detector": args.detector,
+        "seed": args.seed,
+        "best_epoch": best["epoch"],
+        "threshold": args.threshold,
+        "r1_offsets_frames": {"start": r1_start, "end": r1_end},
+        "rebr_checkpoint_sha256": sha256(checkpoint),
+        "dev_only_selection_complete": True,
+        "eval_read": False,
+    })
     summary = {
         "detector": args.detector,
         "detector_checkpoint": str(args.checkpoint.resolve()),
@@ -612,7 +657,10 @@ def main():
         "feature_source": "Frozen WavLM Base Plus 6/9/12 + detector CNN-BiGRU context",
         "train_uid_sha256": sample["train"]["uid_order_sha256"],
         "dev_uid_sha256": sample["dev"]["uid_order_sha256"],
-        "train_source_note": "Same detector predictions on 800 train UIDs; non-OOF.",
+        "train_source_note": (
+            f"Same detector predictions on {len(train_records)} train UIDs; non-OOF. "
+            "The detector was trained on the full official TRAIN split."
+        ),
         "target_zero_fraction": {
             "start": float((targets[:, 0] == 0).mean()),
             "end": float((targets[:, 1] == 0).mean()),
@@ -627,7 +675,10 @@ def main():
             "original": len(dev_candidates),
             "corrected": len(best_details),
         },
-        "union_event_count_r2": sum(row["predicted_events"] for row in best["metrics"]["R2"]["per_recording"]),
+        "union_event_count_r2": sum(
+            row["predicted_events"]
+            for row in best_full_metrics["R2"]["per_recording"]
+        ),
         "correction_inference_ms_per_candidate": (
             1000.0 * best["dev_correction_inference_seconds"] / max(1, len(dev_candidates))
         ),
@@ -641,6 +692,76 @@ def main():
         "checkpoint_sha256": sha256(checkpoint),
         "training_source": "train predictions from the same detector; non-OOF pilot",
     }
+    if args.eval_data is not None:
+        eval_audit = read_json(args.eval_data / "sample_audit.json")
+        eval_data = detector_dataset(args.cache, "eval", args.seed)
+        eval_records = extract_detector_features(
+            detector, eval_data, eval_audit["uids"], args.threshold,
+            args.output / "eval_features.npz",
+        )
+        eval_predictions = [r["scores20"] for r in eval_records]
+        eval_candidates = candidate_list(eval_records, eval_predictions, args.threshold)
+        eval_match_groups = attach_matches(eval_records, eval_candidates)
+        eval_patches, eval_tensors = prepare_patches(
+            eval_records, eval_match_groups, args.threshold
+        )
+        eval_errors = predict_errors(model, eval_tensors, args.device)
+        eval_r0, _, _ = apply_errors_to_candidates(
+            eval_patches, np.zeros((len(eval_patches), 2), dtype=np.float32)
+        )
+        eval_r1, _, _ = apply_errors_to_candidates(
+            eval_patches, np.tile(np.asarray([r1_start, r1_end]), (len(eval_patches), 1))
+        )
+        eval_r2, eval_details, eval_fallback = apply_errors_to_candidates(
+            eval_patches, eval_errors
+        )
+        for record in eval_records:
+            eval_r0.setdefault(record["uid"], [])
+            eval_r1.setdefault(record["uid"], [])
+            eval_r2.setdefault(record["uid"], [])
+        eval_metrics = {}
+        for mode, groups in (("R0", eval_r0), ("R1", eval_r1), ("R2", eval_r2)):
+            eval_metrics[mode] = {
+                "main_mask": evaluate_output(eval_records, groups),
+                "candidates_only": evaluate_output(eval_records, groups, candidate_only=True),
+            }
+        eval_pair_groups = {
+            uid: [{**p, "corrected_start": q["corrected_start"], "corrected_end": q["corrected_end"]}
+                  for p, q in zip(eval_match_groups[uid], eval_r2[uid])]
+            for uid in eval_match_groups
+        }
+        eval_boundary = boundary_pair_summary(eval_records, eval_pair_groups)
+        save_json(args.output / "eval_metrics.json", eval_metrics)
+        save_json(args.output / "eval_candidates.json", eval_details)
+        save_json(args.output / "eval_boundary_pairs.json", eval_boundary)
+        save_json(args.output / "eval_open.json", {
+            "frozen_dev_sha256": sha256(args.output / "rebr_frozen_dev.json"),
+            "rebr_checkpoint_sha256": sha256(checkpoint),
+            "eval_audit_sha256": sha256(args.eval_data / "audit.json"),
+            "threshold_recalibration": False,
+            "model_selection_after_eval": False,
+        })
+        summary["eval"] = {
+            mode: {
+                group: {
+                    key: value
+                    for key, value in values.items()
+                    if key != "per_recording"
+                }
+                for group, values in groups.items()
+            }
+            for mode, groups in eval_metrics.items()
+        }
+        summary["eval_boundary_pair_summary"] = eval_boundary
+        summary["eval_candidate_counts"] = {
+            "original": len(eval_candidates),
+            "corrected": len(eval_details),
+            "union_events_r2": sum(
+                row["predicted_events"]
+                for row in eval_metrics["R2"]["main_mask"]["per_recording"]
+            ),
+        }
+        summary["eval_fallback_count"] = eval_fallback
     save_json(args.output / "history.json", history)
     save_json(args.output / "config.json", {
         "detector": args.detector, "seed": args.seed, "tau": args.threshold,

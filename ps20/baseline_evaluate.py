@@ -23,7 +23,7 @@ from cnn_ps.report_native20 import evaluate_report
 def freeze(args, config):
     records = {}
     seeds = [int(seed) for seed in config["training"]["seeds"]]
-    for method in ("M", "W0"):
+    for method in config["training"]["methods"]:
         for seed in seeds:
             name = f"{method}_{seed}"
             folder = args.output / name

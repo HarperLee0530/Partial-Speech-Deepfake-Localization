@@ -27,6 +27,9 @@ class PureBaselineModel(nn.Module):
             self.backbone = ProjectedCNN(model_config(), "mel_control", seed)
         elif arm == "W0":
             self.backbone = LayerFusionCNN(model_config(), "fusion6_9_12", seed)
+        elif arm == "G2":
+            from salf.model import AdaptiveCNN
+            self.backbone = AdaptiveCNN("G2", seed)
         else:
             raise ValueError(arm)
         self.arm = arm
@@ -34,11 +37,22 @@ class PureBaselineModel(nn.Module):
 
     def forward(self, batch, collect_global_weights=False):
         device = next(self.backbone.parameters()).device
-        native, context = self.backbone(
-            batch["features"].to(device),
-            batch["lengths"],
-            return_features=True,
-        )
+        if self.arm == "G2":
+            fused, _ = self.backbone.fuse(
+                batch["features"].to(device),
+                batch["fine_weights"].to(device),
+                batch["lengths"],
+            )
+            native, context = ProjectedCNN.forward(
+                self.backbone, fused.unsqueeze(1), batch["lengths"],
+                return_features=True,
+            )
+        else:
+            native, context = self.backbone(
+                batch["features"].to(device),
+                batch["lengths"],
+                return_features=True,
+            )
         outputs, corrected = [], []
         for index, length in enumerate(batch["lengths"].tolist()):
             result = self.adapter(

@@ -1,5 +1,5 @@
 {
-  "schema": "ps20_pure_baselines_20only_v1",
+  "schema": "ps20_pure_baselines_20only_v2",
   "created": "2026-11-23",
   "data": {
     "name": "PS full pure feature baselines",
@@ -8,7 +8,7 @@
     "dev_recordings": 2484,
     "eval_recordings": 3562,
     "sample_seed": 20261123,
-    "report_title": "# PS 全量纯基线：LogMel 与 WavLM 全局共享权重",
+    "report_title": "# PS 全量基线：M、W0 与 G2",
     "report_note": "> 后续实验严格只使用原生 20ms 标签；不使用旧 160ms 标签，也不使用 A/B 多尺度模块。"
   },
   "base": {
@@ -19,8 +19,8 @@
     "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
   },
   "training": {
-    "methods": ["M", "W0"],
-    "seeds": [666, 667, 668],
+    "methods": ["M", "W0", "G2"],
+    "seeds": [666, 667, 668, 669, 670],
     "epochs": 20,
     "batch_size": 8,
     "learning_rate": 0.001,
@@ -53,6 +53,13 @@
       "features": "WavLM Base Plus layers 6/9/12",
       "temporal": "native 20ms",
       "layer_weight_scope": "one shared softmax across all recordings and positions",
+      "ab_module": false
+    },
+    "G2": {
+      "name": "WavLM G2 per-20ms adaptive layer weights",
+      "features": "WavLM Base Plus layers 6/9/12",
+      "temporal": "native 20ms",
+      "layer_weight_scope": "one softmax per recording and per 20ms position",
       "ab_module": false
     }
   }

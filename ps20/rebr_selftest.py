@@ -112,6 +112,18 @@ def check_edges_and_empty():
     return True
 
 
+def check_long_event_bin():
+    record = _record("long", [1] * 60)
+    candidate = candidate_list([record], [record["scores20"]], .5)[0]
+    result = evaluate_output(
+        [record], {"long": [{**candidate, "corrected_start": candidate["start"],
+                             "corrected_end": candidate["end"]}]}
+    )
+    assert result["event_bins"]["gt_1000ms"]["truth"] == 1
+    assert result["event_bins"]["gt_1000ms"]["recall"] == 100.0
+    return True
+
+
 def main():
     result = {
         "direction_and_clip": check_correction(),
@@ -119,6 +131,7 @@ def main():
         "one_frame_gap_empty": check_one_frame_and_gap(),
         "patch_without_truth": check_patch_and_model_do_not_need_truth(),
         "recording_edges": check_edges_and_empty(),
+        "gt_1000ms_bin": check_long_event_bin(),
     }
     assert all(result.values())
     print(result)

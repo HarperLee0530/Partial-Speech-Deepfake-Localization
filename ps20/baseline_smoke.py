@@ -1,4 +1,4 @@
-"""Real-cache smoke test for both pure 20ms-only baselines."""
+"""Real-cache smoke test for the M, W0, and G2 backbones."""
 from __future__ import annotations
 
 import argparse
@@ -28,7 +28,7 @@ def main():
     args.device = resolve_device(args.device)
     config = read_json(args.config)
     result = {}
-    for method in ("M", "W0"):
+    for method in ("M", "W0", "G2"):
         configured_seed(args.seed, args.threads)
         data = dataset(args.cache, "train", args.seed, method)
         validate_cache(data, "train", config)

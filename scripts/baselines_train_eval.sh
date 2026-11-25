@@ -5,6 +5,7 @@ CONFIG="${CONFIG:-$ROOT/configs/baselines_20only.json}"
 CACHE="${CACHE:-/root/ps20_cache/full_ab_v2}"
 RUNS="${RUNS:-$ROOT/results/baselines_20only}"
 PYTHON="${PYTHON:-/root/miniconda3/bin/python}"
+export ROOT CONFIG CACHE RUNS PYTHON
 cd "$ROOT"
 export PYTHONPATH="$ROOT:$ROOT/experiments/wavlm_ablation_ab_20261119/code"
 mkdir -p "$RUNS/logs"

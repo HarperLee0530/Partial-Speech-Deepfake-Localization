@@ -11,9 +11,6 @@ from .common import read_json, save_json
 from .evaluate import EDGE_NAMES
 
 
-METHODS = ("M", "W0")
-
-
 def mean_sd(values):
     array = np.asarray(values, dtype=np.float64)
     return {"mean": float(array.mean()),
@@ -21,9 +18,9 @@ def mean_sd(values):
             "values": array.tolist()}
 
 
-def aggregate(summary, seeds):
+def aggregate(summary, seeds, methods):
     result = {}
-    for method in METHODS:
+    for method in methods:
         rows = [summary[f"{method}_{seed}"] for seed in seeds]
         result[method] = {
             "event_f1": mean_sd([r["event_f1_iou05_percent"] for r in rows]),
@@ -56,8 +53,9 @@ def main():
     seeds = [int(seed) for seed in config["training"]["seeds"]]
     dev_summary = read_json(output / "dev_summary.json")
     test_summary = read_json(output / "test_summary.json")
-    dev = aggregate(dev_summary, seeds)
-    test = aggregate(test_summary, seeds)
+    methods = tuple(config["training"]["methods"])
+    dev = aggregate(dev_summary, seeds, methods)
+    test = aggregate(test_summary, seeds, methods)
     save_json(output / "baseline_dev_aggregate.json", dev)
     save_json(output / "baseline_test_aggregate.json", test)
     with (output / "results_by_seed.csv").open("w", encoding="utf-8-sig", newline="") as stream:
@@ -67,7 +65,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for split, summary in (("dev", dev_summary), ("test", test_summary)):
-            for method in METHODS:
+            for method in methods:
                 for seed in seeds:
                     row = summary[f"{method}_{seed}"]
                     writer.writerow({
@@ -85,37 +83,47 @@ def main():
                     })
 
     def table(split_rows):
-        return [
-            f"| Event-F1 | {split_rows['M']['event_f1']['mean']:.4f} | {split_rows['W0']['event_f1']['mean']:.4f} |",
-            f"| Precision | {split_rows['M']['precision']['mean']:.4f} | {split_rows['W0']['precision']['mean']:.4f} |",
-            f"| Recall | {split_rows['M']['recall']['mean']:.4f} | {split_rows['W0']['recall']['mean']:.4f} |",
-            f"| 0–40ms Recall | {split_rows['M']['event_bins']['0_40ms']['mean']:.4f} | {split_rows['W0']['event_bins']['0_40ms']['mean']:.4f} |",
-            f"| 40–80ms Recall | {split_rows['M']['event_bins']['40_80ms']['mean']:.4f} | {split_rows['W0']['event_bins']['40_80ms']['mean']:.4f} |",
-            f"| 80–160ms Recall | {split_rows['M']['event_bins']['80_160ms']['mean']:.4f} | {split_rows['W0']['event_bins']['80_160ms']['mean']:.4f} |",
-            f"| Frame F1 | {split_rows['M']['frame_f1']['mean']:.4f} | {split_rows['W0']['frame_f1']['mean']:.4f} |",
-            f"| Real-duration FPR | {split_rows['M']['real_fpr']['mean']:.4f} | {split_rows['W0']['real_fpr']['mean']:.4f} |",
-            f"| Fully genuine false alarm | {split_rows['M']['fully_genuine']['mean']:.4f} | {split_rows['W0']['fully_genuine']['mean']:.4f} |",
-            f"| Parameters | {split_rows['M']['parameters']:,} | {split_rows['W0']['parameters']:,} |",
-            f"| Inference ms | {split_rows['M']['inference_ms']['mean']:.3f} | {split_rows['W0']['inference_ms']['mean']:.3f} |",
-        ]
+        specs = (
+            ("Event-F1", ("event_f1", "mean"), ".4f"),
+            ("Precision", ("precision", "mean"), ".4f"),
+            ("Recall", ("recall", "mean"), ".4f"),
+            ("0–40ms Recall", ("event_bins", "0_40ms", "mean"), ".4f"),
+            ("40–80ms Recall", ("event_bins", "40_80ms", "mean"), ".4f"),
+            ("80–160ms Recall", ("event_bins", "80_160ms", "mean"), ".4f"),
+            ("Frame F1", ("frame_f1", "mean"), ".4f"),
+            ("Real-duration FPR", ("real_fpr", "mean"), ".4f"),
+            ("Fully genuine false alarm", ("fully_genuine", "mean"), ".4f"),
+            ("Parameters", "parameters", ",d"),
+            ("Inference ms", ("inference_ms", "mean"), ".3f"),
+        )
+        result = []
+        for label, key, fmt in specs:
+            cells = []
+            for method in methods:
+                row = split_rows[method]
+                value = row
+                for part in key if isinstance(key, tuple) else (key,):
+                    value = value[part]
+                cells.append(format(value, fmt))
+            result.append("| " + label + " | " + " | ".join(cells) + " |")
+        return result
+    method_header = "| 指标 | " + " | ".join(methods) + " |"
+    method_rule = "|---|" + "|".join("---:" for _ in methods) + "|"
     lines = [
-        "# PS 全量纯基线：LogMel 与 WavLM 全局共享权重",
+        "# PS 全量纯特征基线",
         "",
-        "> 两条基线均不包含 A/B 多尺度模块，训练只使用原生 20ms 主损失、Boundary 和 Consistency；没有 160ms 损失或旧标签。",
-        "",
-        "- `M`：LogMel → CNN-BiGRU → 20ms 输出",
-        "- `W0`：WavLM 6/9/12 的全局共享 Softmax 层权重 → CNN-BiGRU → 20ms 输出",
+        "> 这些基线均不包含 A/B 多尺度模块，训练只使用原生 20ms 主损失、Boundary 和 Consistency；没有 160ms 损失或旧标签。",
         "",
         "## DEV",
         "",
-        "| 指标 | M | W0 |",
-        "|---|---:|---:|",
+        method_header,
+        method_rule,
         *table(dev),
         "",
         "## 冻结 EVAL",
         "",
-        "| 指标 | M | W0 |",
-        "|---|---:|---:|",
+        method_header,
+        method_rule,
         *table(test),
         "",
         "逐种子结果和七档时长召见见 `results_by_seed.csv`。",

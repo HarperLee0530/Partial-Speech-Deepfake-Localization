@@ -3,6 +3,9 @@
 本仓库当前只维护一套统一协议下的 PS 实验体系。旧于 2026-11-23 的独立实验分支已
 删除；历史报告和结果继续保留，但不再作为当前复现入口。
 
+项目目录、结果入口和运行时依赖见 [PROJECT_MAP.md](PROJECT_MAP.md)；最终数字与可比性
+边界见 [最终基线汇总](docs/FINAL_BASELINE_SUMMARY_ZH.md)。
+
 ## 1. 数据与评价协议
 
 - TRAIN：`train_detector + train_edit`，6,345 条。
@@ -94,6 +97,9 @@ bash scripts/run_csrpb_full.sh report
 
 # REBR
 bash scripts/rebr_full_ab.sh
+
+# 生成只包含代码、最终报告和 B1 权重的交付包
+bash scripts/package_delivery.sh
 ```
 
 原始音频、WavLM 权重和大型特征缓存不提交到 Git。

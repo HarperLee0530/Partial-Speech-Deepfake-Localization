@@ -28,4 +28,3 @@ for detector in A B; do
 done
 
 "$PYTHON" -B -m ps20.rebr_report --output "$RUNS"
-

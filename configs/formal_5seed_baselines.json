@@ -1,0 +1,62 @@
+{
+  "schema": "ps20_formal_5seed_baselines_v1",
+  "created": "2026-11-25",
+  "data": {
+    "name": "Formal PS native20 baselines, five seeds",
+    "audit_path": "data/ps20_full/sample_audit.json",
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "eval_recordings": 3562,
+    "sample_seed": 20261123
+  },
+  "base": {
+    "wavlm_id": "microsoft/wavlm-base-plus",
+    "wavlm_revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "wavlm_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
+  },
+  "training": {
+    "methods": ["M", "W0", "G2"],
+    "seeds": [666, 667, 668, 669, 670],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "scheduler": null
+  },
+  "selection": {
+    "max_real_fpr": 0.05,
+    "threshold_source": "DEV genuine-labelled durations only",
+    "checkpoint_metric": "DEV Event-F1@IoU0.5",
+    "ties": "earliest epoch"
+  },
+  "losses": {
+    "main20": 1.0,
+    "main160": 0.0,
+    "coarse160_aux": 0.0,
+    "boundary": 0.1,
+    "consistency": 0.05
+  },
+  "methods": {
+    "M": {
+      "name": "LogMel CNN-BiGRU",
+      "features": "80-bin LogMel",
+      "temporal": "native 20ms",
+      "ab_module": false
+    },
+    "W0": {
+      "name": "WavLM G0 global shared layer weights",
+      "features": "WavLM Base Plus layers 6/9/12",
+      "temporal": "native 20ms",
+      "layer_weight_scope": "one shared softmax across all recordings and positions",
+      "ab_module": false
+    },
+    "G2": {
+      "name": "SALF G2 fine-only baseline",
+      "features": "WavLM Base Plus layers 6/9/12 with per-20ms G2 fusion",
+      "temporal": "native 20ms",
+      "ab_module": false
+    }
+  }
+}
