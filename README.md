@@ -58,7 +58,19 @@ B1 已完成的三 seed 冻结 EVAL 结果：
 
 REBR 是冻结检测器上的事件边界残差修正器，不替换检测器。进入正式结论时必须
 标明训练预测来源；当前完整实验使用同一检测器已见过的 Train 预测，因此属于
-non-OOF，不能作为外部泛化证据。入口为 `ps20/rebr.py` 和 `scripts/rebr_full_ab.sh`。
+non-OOF，不能作为外部泛化证据。
+
+B1+REBR 已完成 seeds 666–668。冻结 EVAL：
+
+| 指标 | B1 R0 | B1+REBR R2 |
+|---|---:|---:|
+| Event-F1@IoU0.5 | 74.1654 | **74.7575** |
+| Event-F1@IoU0.75 | 54.2951 | **55.8731** |
+| Event-F1@IoU0.9 | 49.5667 | **51.1249** |
+| Real-duration FPR | 6.5499 | **6.1070** |
+
+逐 seed Event-F1 增益为 `+0.7725 / +0.2380 / +0.7659` 个百分点。入口为
+`ps20/rebr.py` 和 `scripts/rebr_b1_full.sh`。
 
 ## 3. 规范结果目录
 
@@ -68,6 +80,7 @@ non-OOF，不能作为外部泛化证据。入口为 `ps20/rebr.py` 和 `scripts
 results/baselines_20only/    # M, W0, G2
 results/full_ab/             # A, B
 results/csrpb_full_20261125  # B1
+results/rebr_b1_full_20261125 # B1 + REBR
 results/rebr_full/           # A/B + REBR
 ```
 
@@ -96,7 +109,7 @@ bash scripts/run_csrpb_full.sh eval
 bash scripts/run_csrpb_full.sh report
 
 # REBR
-bash scripts/rebr_full_ab.sh
+bash scripts/rebr_b1_full.sh
 
 # 生成只包含代码、最终报告和 B1 权重的交付包
 bash scripts/package_delivery.sh

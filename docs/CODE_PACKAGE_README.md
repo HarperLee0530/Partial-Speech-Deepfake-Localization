@@ -132,7 +132,7 @@ bash scripts/full_ab_train_all.sh
 ### REBR
 
 ```bash
-bash scripts/rebr_full_ab.sh
+bash scripts/rebr_b1_full.sh
 ```
 
 ## 7. 已包含的权重
@@ -145,26 +145,25 @@ bash scripts/rebr_full_ab.sh
 - `weights/A/`：A 的 seeds 666–670；
 - `weights/B1/B1_666_best.pt`、`B1_667_best.pt`、`B1_668_best.pt`；
 - `weights/REBR/A_666_rebr_best.pt` 至 `A_670_rebr_best.pt`，训练预测为 non-OOF。
+- `weights/REBR_B1/B1_666_rebr_best.pt` 至 `B1_668_rebr_best.pt`，这是以
+  对应 B1 checkpoint 为冻结检测器重新训练的 REBR。
 
 每个 `.pt` 内部都含对应 run 的 `seed`、选中 `epoch`、DEV `threshold` 和完整模型
-状态。B1 没有使用旧 B 的 REBR 权重，避免把历史检测器的修正器错误用于 B1。
+状态。B1+REBR 没有复用历史 B 的 REBR 权重。
 
 权重是模型文件，不应使用普通 Git 文本接口修改；请以压缩包内 SHA256 和
 checkpoint 自带的协议字段核验来源。
 
-当前没有以 B1 为检测器重新训练 REBR，因此不能用历史 B+REBR checkpoint 冒充
-B1+REBR。需要该组合时应按正式入口重新训练。
-
 ## 8. 已得到的最终 B1 指标
 
-以下信息只用于说明代码对应结果，压缩包不包含权重或结果文件。B1 使用三个训练
-seed，冻结 EVAL Event-F1@IoU0.5 均值为 `74.1654%`，样本标准差为 `1.2541`；
-Real-duration FPR 为 `6.5499%`。
+以下信息只用于说明代码对应结果。B1 使用三个训练 seed，冻结 EVAL
+Event-F1@IoU0.5 均值为 `74.1654%`，样本标准差为 `1.2541%`，
+Real-duration FPR 为 `6.5499%`。B1+REBR 的 Event-F1 均值为 `74.7575%`，
+逐 seed 增益为 `+0.7725 / +0.2380 / +0.7659` 个百分点；训练来源仍为 non-OOF。
 
 ## 9. 重要边界
 
 - 不使用旧 160 ms 标签作为细粒度监督。
 - 不能使用 EVAL 选择 epoch、seed 或阈值。
 - B1 已取代无位置偏置的 Cross-Attention 版本。
-- 历史 B+REBR 不能直接改名成 B1+REBR；需要时必须以 B1 checkpoint 重新训练
-  REBR。
+- B1+REBR 必须与对应的 B1 checkpoint 和固定 DEV 阈值配套使用。

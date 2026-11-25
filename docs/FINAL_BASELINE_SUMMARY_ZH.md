@@ -76,14 +76,26 @@ B1 总体 Event-F1、Precision、Recall 和 Frame-F1 更高；三个短时长桶
 
 ## 6. REBR 的边界
 
-历史完整 REBR 使用同一检测器已经见过的 Train 预测，属于 **non-OOF**。它可作为
-边界修正器的实现与方向性证据，但不能当作外部泛化结果。当前 B1 替换旧 B 后，
-如果论文或答辩要求“B1 + REBR”最终数字，应重新以 B1 checkpoint 训练 REBR，
-不能把旧 B+REBR 直接当作 B1+REBR。
+REBR 使用同一检测器已经见过的 Train 预测，属于 **non-OOF**。B1+REBR 已使用
+三个 B1 checkpoint 重新训练，并完成 DEV 冻结和 EVAL。
+
+| B1 EVAL | R0 | B1+REBR R2 |
+|---|---:|---:|
+| Event-F1@IoU0.5 | 74.1654 | 74.7575 |
+| Event-F1@IoU0.75 | 54.2951 | 55.8731 |
+| Event-F1@IoU0.9 | 49.5667 | 51.1249 |
+| Real-duration FPR | 6.5499 | 6.1070 |
+| 0–40 ms Recall | 69.9011 | 70.7589 |
+| 40–80 ms Recall | 69.6451 | 67.9341 |
+| 80–160 ms Recall | 73.8989 | 74.1164 |
+
+三个 seed 的 Event-F1 增益分别为 `+0.7725 / +0.2380 / +0.7659`。40–80 ms
+平均召回下降，因此不能声称所有时长桶一致改善。
 
 ## 7. 规范结果入口
 
 - 五 seed 基线：`reports/BASELINES_5SEED_20261125/`
 - B1 最终结果：`results/csrpb_full_20261125/`
+- B1+REBR：`results/rebr_b1_full_20261125/`
 - A/B 历史结果：`results/full_ab/`
 - REBR：`results/rebr_full/`
