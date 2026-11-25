@@ -1,0 +1,29 @@
+{
+  "repository": "HarperLee0530/Partial-Speech-Deepfake-Localization",
+  "cutoff": "before 2026-11-23",
+  "deleted_branches": [
+    "codex/sal-baseline-results-20261112",
+    "experiment/energy5-ps-20261115",
+    "experiment/learnable-filterbank-ps-20261116",
+    "experiment/wavlm-ps-20261116",
+    "results/sal-logmel-20261118",
+    "research/learning-paradigms-20261119",
+    "research/a0-a5-multiseed-20261120",
+    "reproduce/s1-seed666-667-20261121",
+    "reproduce/windows-a0-s1-20261121",
+    "publish/salf-g1-g2-20261122",
+    "add-sal-experiments",
+    "fix-fixed10-sharing",
+    "feature/interval-correction-gain"
+  ],
+  "deleted_tags": [
+    "sal-reduced-20261112-run122313"
+  ],
+  "retained_branches": [
+    "main",
+    "experiment/ps20-full-ab-20261123",
+    "experiment/cs-rpb-full-20261125"
+  ],
+  "history_rewrite": false,
+  "results_policy": "historical result files remain available; old branches are not used for new comparisons"
+}

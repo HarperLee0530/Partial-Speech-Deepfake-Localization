@@ -1,0 +1,59 @@
+{
+  "schema": "ps20_unified_baseline_registry_v1",
+  "updated": "2026-11-25",
+  "data": {
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "eval_recordings": 3562,
+    "native_label_resolution_ms": 20,
+    "coarse_auxiliary_resolution_ms": 160,
+    "internal_label_direction": "1=fake,0=real"
+  },
+  "feature_and_fusion_baselines": {
+    "M": {
+      "name": "LogMel",
+      "seeds": [666, 667, 668, 669, 670],
+      "result_dir": "results/baselines_20only"
+    },
+    "W0": {
+      "name": "WavLM shared global layer weights",
+      "seeds": [666, 667, 668, 669, 670],
+      "result_dir": "results/baselines_20only"
+    },
+    "G2": {
+      "name": "WavLM per-20ms dynamic layer weights",
+      "seeds": [666, 667, 668, 669, 670],
+      "result_dir": "results/baselines_20only"
+    }
+  },
+  "multi_scale": {
+    "A": {
+      "name": "Dynamic multi-scale weighting",
+      "seeds": [666, 667, 668, 669, 670],
+      "result_dir": "results/full_ab"
+    },
+    "B0": {
+      "name": "Multi-scale local cross-attention without temporal bias",
+      "seeds": [666, 667, 668],
+      "result_dir": "results/csrpb_full_20261125"
+    },
+    "B1": {
+      "name": "B0 plus cross-scale relative position bias",
+      "seeds": [666, 667, 668],
+      "relative_bias_parameters": 280,
+      "result_dir": "results/csrpb_full_20261125"
+    }
+  },
+  "post_processing": {
+    "REBR": {
+      "name": "Event boundary residual correction",
+      "training_provenance": "non-OOF train predictions",
+      "result_dir": "results/rebr_full"
+    }
+  },
+  "retention": {
+    "old_results": "keep",
+    "old_result_mixing": "forbidden",
+    "legacy_fine_grained_160ms_supervision": "forbidden"
+  }
+}
