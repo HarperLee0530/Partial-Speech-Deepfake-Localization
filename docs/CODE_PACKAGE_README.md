@@ -1,0 +1,146 @@
+# PS Partial Speech Deepfake Localization 代码说明
+
+本压缩包只包含可运行代码、配置、脚本和一个说明文档。原始音频、WavLM 权重、
+特征缓存、训练权重、逐 epoch 状态、结果、图表和演示材料均未打包。
+
+## 1. 当前实验口径
+
+- 数据集：PartialSpoof。
+- TRAIN / DEV / EVAL：6,345 / 2,484 / 3,562 条。
+- 唯一细粒度真值：官方原生 20 ms 标签。
+- 内部标签方向：`1=fake, 0=real`。
+- WavLM-Base-Plus 第 6/9/12 层冻结。
+- 40/80/160 ms 为模型尺度，160 ms 辅助目标由 20 ms 标签每八帧
+  `any(fake)` 派生。
+- DEV 使用真实时长 FPR≤5% 的阈值；配置冻结后才评价 EVAL。
+
+## 2. 当前代码包含的方法
+
+### 特征与层融合基线
+
+- M：LogMel 普通特征。
+- W0：WavLM 三层全局共享权重。
+- G2：WavLM 三层逐 20 ms 位置动态融合。
+
+### 时间多尺度
+
+- A：逐 20 ms 位置学习 40/80/160 ms 三个尺度权重。
+- B1：20 ms Query 与 40/80/160 ms 做局部 Cross-Attention，并使用跨尺度
+  相对时间位置偏置 CS-RPB。B1 是当前唯一正式 Cross-Attention 路线。
+
+### 边界修正
+
+- REBR：冻结检测器上的事件边界残差回归。
+- REBR 训练若使用检测器已见过的 Train 预测，必须标注为 `non-OOF`。
+
+## 3. 目录结构
+
+```text
+README.md
+requirements.txt
+configs/
+ps20/
+salf/
+scripts/
+experiments/wavlm_ablation_ab_20261119/code/
+```
+
+`experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 是当前代码实际导入的
+CNN-BiGRU、WavLM 缓存和评价依赖。路径中的日期是历史来源，不表示该目录可以删除。
+
+## 4. 环境
+
+```bash
+python -m pip install -r requirements.txt
+export PYTHONPATH="$PWD:$PWD/experiments/wavlm_ablation_ab_20261119/code"
+```
+
+正式结果使用 Python 3.12.3、PyTorch 2.8.0+cu128、CUDA 12.8 和 RTX 4090
+完成。使用其他版本时应重新记录环境。
+
+## 5. 外部数据要求
+
+代码包不包含以下文件：
+
+```text
+data/ps20_full/
+data/ps20_eval/
+WavLM-Base-Plus/pytorch_model.bin
+WavLM 三层特征缓存
+```
+
+实际运行前需按原数据协议准备固定 UID、原生 20 ms 标签、音频和 WavLM 特征。
+WavLM 固定 revision：
+
+```text
+4c66d4806a428f2e922ccfa1a962776e232d487b
+```
+
+WavLM 权重 SHA256：
+
+```text
+3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51
+```
+
+## 6. 主要运行入口
+
+### 结构自检
+
+```bash
+python -m ps20.rebr_selftest
+
+python -m ps20.csrpb_checks \
+  --config configs/csrpb_full.json \
+  --reference-model provenance/reference_882a079/ps20/pilot_model.py \
+  --checkpoint /path/to/legacy_checkpoint.pt \
+  --output /path/to/new_check_output \
+  --cache /path/to/cache \
+  --device cuda
+```
+
+源码包没有包含 `provenance/reference_882a079/`，因此只有具备该参考快照时才可运行
+最后一项完整兼容性检查。B1 的当前训练入口是：
+
+```bash
+bash scripts/run_csrpb_full.sh preflight
+bash scripts/run_csrpb_full.sh train
+bash scripts/run_csrpb_full.sh dev
+bash scripts/run_csrpb_full.sh eval
+bash scripts/run_csrpb_full.sh report
+```
+
+### M / W0 / G2
+
+```bash
+CONFIG="$PWD/configs/baselines_20only.json" \
+CACHE="/path/to/cache" \
+RUNS="$PWD/runs/baselines_20only" \
+bash scripts/baselines_train_eval.sh
+```
+
+### A
+
+```bash
+CONFIG="$PWD/configs/formal_5seed_ab.json" \
+bash scripts/full_ab_train_all.sh
+```
+
+### REBR
+
+```bash
+bash scripts/rebr_full_ab.sh
+```
+
+## 7. 已得到的最终 B1 指标
+
+以下信息只用于说明代码对应结果，压缩包不包含权重或结果文件。B1 使用三个训练
+seed，冻结 EVAL Event-F1@IoU0.5 均值为 `74.1654%`，样本标准差为 `1.2541`；
+Real-duration FPR 为 `6.5499%`。
+
+## 8. 重要边界
+
+- 不使用旧 160 ms 标签作为细粒度监督。
+- 不能使用 EVAL 选择 epoch、seed 或阈值。
+- B1 已取代无位置偏置的 Cross-Attention 版本。
+- 历史 B+REBR 不能直接改名成 B1+REBR；需要时必须以 B1 checkpoint 重新训练
+  REBR。
