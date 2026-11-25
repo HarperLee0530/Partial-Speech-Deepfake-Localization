@@ -89,8 +89,9 @@ def export_bias_and_attention(output, config, runs):
     bias = {}
     attention = {}
     for method in ("B0", "B1"):
-        for seed in runs[method]:
-            run = output / f"{method}_{seed}"
+        for run_name in runs[method]:
+            seed = run_name.rsplit("_", 1)[-1]
+            run = output / run_name
             payload = torch.load(run / "best.pt", map_location="cpu", weights_only=False)
             state = payload["model_state_dict"]
             if method == "B1":
