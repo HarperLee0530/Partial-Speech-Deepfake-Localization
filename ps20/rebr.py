@@ -458,7 +458,7 @@ def extract_detector_features(model, data, selected_uids, tau, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--detector", choices=("A", "B"), required=True)
+    parser.add_argument("--detector", choices=("A", "B", "B1"), required=True)
     parser.add_argument("--seed", type=int, default=666)
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--threshold", required=True, type=float)

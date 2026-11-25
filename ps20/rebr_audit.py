@@ -12,10 +12,11 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--train-data", required=True, type=Path)
     parser.add_argument("--eval-data", required=True, type=Path)
+    parser.add_argument("--detectors", nargs="+", default=["A", "B"])
     args = parser.parse_args()
     root = args.output.resolve()
     checks = {"schema": "ps20_rebr_full_audit_v1", "methods": {}}
-    for method in ("A", "B"):
+    for method in args.detectors:
         folder = root / method
         summary = read_json(folder / "summary.json")
         frozen = read_json(folder / "rebr_frozen_dev.json")
@@ -34,7 +35,10 @@ def main():
             "candidate_count_preserved": summary["candidate_counts"]["original"] == summary["candidate_counts"]["corrected"],
             "eval_summary_present": "eval" in summary,
         }
-    checks["train_source_non_oof"] = "non-OOF" in checks["methods"]["A"]["training_source"]
+    checks["train_source_non_oof"] = all(
+        "non-OOF" in row["training_source"]
+        for row in checks["methods"].values()
+    )
     checks["passed"] = checks["train_source_non_oof"] and all(
         row["r0_reconstructed_original_mask"]
         and row["frozen_checkpoint_sha256"] == row["checkpoint_sha256"]
@@ -52,7 +56,7 @@ def main():
         "",
         f"总体判定：{'PASS' if checks['passed'] else 'FAIL'}",
         "",
-        "- 两个检测器的 R0 均逐帧复现原二值 mask。",
+        "- 所有受检 run 的 R0 均逐帧复现原二值 mask。",
         "- 检测器与各自阈值在 REBR 训练中冻结。",
         "- REBR checkpoint 在打开 EVAL 前冻结，测试后未重新选模型或调阈值。",
         "- 修正前后候选数量一致，没有删除或新增 proposal。",

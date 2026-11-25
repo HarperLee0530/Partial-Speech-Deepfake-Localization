@@ -1,4 +1,4 @@
-"""Report the lightweight REBR comparison for detectors A and B."""
+"""Report REBR results for one or more frozen detector runs."""
 from __future__ import annotations
 
 import argparse
@@ -11,16 +11,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--stage", choices=("pilot", "full"), default="pilot")
+    parser.add_argument("--detectors", nargs="+", default=["A", "B"])
     args = parser.parse_args()
     root = args.output.resolve()
-    results = {"A": read_json(root / "A" / "summary.json"),
-               "B": read_json(root / "B" / "summary.json")}
+    detectors = tuple(args.detectors)
+    results = {
+        detector: read_json(root / detector / "summary.json")
+        for detector in detectors
+    }
     save_json(root / "comparison.json", results)
     lines = [
         (
-            "# REBR 全量实验：A/B 冻结检测器上的事件边界残差修正"
+            "# REBR 全量实验：冻结检测器上的事件边界残差修正"
             if args.stage == "full"
-            else "# REBR 轻量预实验：A/B 冻结检测器上的事件边界残差修正"
+            else "# REBR 轻量预实验：冻结检测器上的事件边界残差修正"
         ),
         "",
         (
@@ -34,7 +38,7 @@ def main():
         "| 检测器 | Checkpoint | Seed | 固定 tau | Train 匹配候选 | Train 未匹配候选 | Dev 候选 |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         row = results[method]
         lines.append(
             f"| {method} | `{row['detector_checkpoint_sha256']}` | {row['detector_seed']} | "
@@ -48,7 +52,7 @@ def main():
         "| 检测器 | 方法 | Event-F1@0.5 | Event-F1@0.75 | Event-F1@0.9 | Duration F1 | Real FPR |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         for correction in ("R0", "R1", "R2"):
             row = results[method]["best"][correction]
             lines.append(
@@ -63,7 +67,7 @@ def main():
         "| 检测器 | 方法 | Candidate Event-F1@0.5 | Candidate Event-F1@0.75 | Candidate Event-F1@0.9 |",
         "|---|---|---:|---:|---:|",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         for correction in ("R0", "R1", "R2"):
             row = results[method]["best"][correction]["candidates_only"]
             lines.append(
@@ -77,7 +81,7 @@ def main():
         "| 检测器 | 方法 | 0–40ms | 40–80ms | 80–160ms |",
         "|---|---|---:|---:|---:|",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         for correction in ("R0", "R1", "R2"):
             row = results[method]["best"][correction]["event_bins"]
             lines.append(
@@ -91,7 +95,7 @@ def main():
         "| 检测器 | R1 起点/终点帧偏移 | 选中 epoch | R2 fallback | 起点 MAE 前→后 ms | 终点 MAE 前→后 ms |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         row = results[method]
         boundary = row["boundary_pair_summary"]
         r1 = row["r1_offsets_frames"]
@@ -110,7 +114,7 @@ def main():
         "- 本实验训练数据来自同一检测器已经见过的 800 条 train 录音，属于 non-OOF；不能把 Dev 改善当作外部泛化。",
         "- 固定配对边界 MAE 的极小绝对值说明原始候选在 Dev 上大多已经落在正确 20ms 边界；主要收益须结合主 mask 和 candidate-only F1 判断。",
     ]
-    for method in ("A", "B"):
+    for method in detectors:
         row = results[method]
         boundary = row["boundary_pair_summary"]
         lines += [
@@ -129,7 +133,7 @@ def main():
             f"主 mask 合并后事件数：{row['union_event_count_r2']}。",
             f"- REBR 额外耗时：约 {row['correction_inference_ms_per_candidate']:.4f} ms/候选。",
         ]
-    if all("eval" in results[method] for method in ("A", "B")):
+    if all("eval" in results[method] for method in detectors):
         lines += [
             "",
             "## 冻结 EVAL 主结果",
@@ -137,7 +141,7 @@ def main():
             "| 检测器 | 方法 | Event-F1@0.5 | Event-F1@0.75 | Event-F1@0.9 | Duration F1 | Real FPR |",
             "|---|---|---:|---:|---:|---:|---:|",
         ]
-        for method in ("A", "B"):
+        for method in detectors:
             for correction in ("R0", "R1", "R2"):
                 row = results[method]["eval"][correction]["main_mask"]
                 lines.append(
@@ -152,7 +156,7 @@ def main():
             "| 检测器 | 方法 | Candidate Event-F1@0.5 |",
             "|---|---|---:|",
         ]
-        for method in ("A", "B"):
+        for method in detectors:
             for correction in ("R0", "R1", "R2"):
                 row = results[method]["eval"][correction]["candidates_only"]
                 lines.append(
@@ -165,7 +169,7 @@ def main():
             "| 检测器 | 方法 | 0–40ms | 40–80ms | 80–160ms |",
             "|---|---|---:|---:|---:|",
         ]
-        for method in ("A", "B"):
+        for method in detectors:
             for correction in ("R0", "R1", "R2"):
                 row = results[method]["eval"][correction]["main_mask"]["event_bins"]
                 lines.append(
@@ -177,7 +181,7 @@ def main():
             "### 冻结 EVAL 七档召回（R0 → R2）",
             "",
         ]
-        for method in ("A", "B"):
+        for method in detectors:
             lines += [
                 f"**Detector {method}**",
                 "",
@@ -200,7 +204,7 @@ def main():
             "| 检测器 | 原始候选 | 修正候选 | R2 并集事件 | R2 fallback |",
             "|---|---:|---:|---:|---:|",
         ]
-        for method in ("A", "B"):
+        for method in detectors:
             row = results[method]["eval_candidate_counts"]
             lines.append(
                 f"| {method} | {row['original']} | {row['corrected']} | "
@@ -218,8 +222,10 @@ def main():
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-    for axis, detector in zip(axes, ("A", "B")):
+    fig, axes = plt.subplots(1, len(detectors), figsize=(5 * len(detectors), 4), layout="constrained")
+    if len(detectors) == 1:
+        axes = [axes]
+    for axis, detector in zip(axes, detectors):
         row = results[detector]["boundary_pair_summary"]
         pre = [row["pre_start_mae_ms"], row["pre_end_mae_ms"]]
         post = [row["post_start_mae_ms"], row["post_end_mae_ms"]]

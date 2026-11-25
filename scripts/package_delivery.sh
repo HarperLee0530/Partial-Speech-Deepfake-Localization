@@ -49,6 +49,11 @@ for seed in 666 667 668 669 670; do
     mkdir -p "$STAGE/weights/B1"
     cp "$source_file" "$STAGE/weights/B1/B1_${seed}_best.pt"
   fi
+  source_file="$ROOT/results/rebr_b1_full_20261125/B1_${seed}/rebr_best.pt"
+  if [[ -f "$source_file" ]]; then
+    mkdir -p "$STAGE/weights/REBR_B1"
+    cp "$source_file" "$STAGE/weights/REBR_B1/B1_${seed}_rebr_best.pt"
+  fi
   source_file="$ROOT/results/formal_5seed/rebr/A_${seed}/rebr_best.pt"
   if [[ ! -f "$source_file" ]]; then
     source_file="$ROOT/results/rebr_full/A_${seed}/rebr_best.pt"
