@@ -38,6 +38,7 @@
 | `reports/BASELINES_5SEED_20261125/` | M/W0/G2/A/历史 B 的五 seed 汇总 |
 | `results/csrpb_full_20261125/` | 正式 B1 三 seed、DEV/EVAL、B1 权重与图 |
 | `results/rebr_b1_full_20261125/` | 正式 B1+REBR 三 seed DEV/EVAL |
+| `results/lps_generalization_20261125/` | PS→LPS 冻结跨数据集评测 |
 | `results/full_ab/` | A/B 历史完整运行结果 |
 | `results/rebr_full/` | REBR 完整结果；训练预测为 non-OOF |
 | `reports/presentation/` | 同学 B、C 的中文方法说明和 PPT 文字 |

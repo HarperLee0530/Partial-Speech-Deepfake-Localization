@@ -135,6 +135,18 @@ bash scripts/full_ab_train_all.sh
 bash scripts/rebr_b1_full.sh
 ```
 
+### PS → LPS 冻结泛化
+
+LPS 数据不包含在代码包中。准备 LPS manifest、audio 和原生 20 ms labels 后：
+
+```bash
+LPS_RAW=/path/to/lps_reduced \
+bash scripts/lps_generalization.sh
+```
+
+脚本只使用 PS Dev 冻结的 B1 checkpoint、阈值和 B1+REBR checkpoint，LPS 不参与
+训练、选模或阈值调整。
+
 ## 7. 已包含的权重
 
 当前可核验并实际打包的权重为：
@@ -160,6 +172,10 @@ checkpoint 自带的协议字段核验来源。
 Event-F1@IoU0.5 均值为 `74.1654%`，样本标准差为 `1.2541%`，
 Real-duration FPR 为 `6.5499%`。B1+REBR 的 Event-F1 均值为 `74.7575%`，
 逐 seed 增益为 `+0.7725 / +0.2380 / +0.7659` 个百分点；训练来源仍为 non-OOF。
+
+PS→LPS 冻结跨数据集评测中，B1 的 Event-F1 为 `15.4095%`，
+Real-duration FPR 为 `46.5703%`；B1+REBR 为 `15.6156%` / `45.7156%`。
+结果表明存在明显域偏移，不能声称 PS 模型可直接泛化到 LPS。
 
 ## 9. 重要边界
 

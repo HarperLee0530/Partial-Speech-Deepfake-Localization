@@ -92,10 +92,28 @@ REBR 使用同一检测器已经见过的 Train 预测，属于 **non-OOF**。B1
 三个 seed 的 Event-F1 增益分别为 `+0.7725 / +0.2380 / +0.7659`。40–80 ms
 平均召回下降，因此不能声称所有时长桶一致改善。
 
-## 7. 规范结果入口
+## 7. PS → LPS 跨数据集结果
+
+LPS reduced 5% 的 3,800 条录音与 PS 各划分 UID 均无交集。使用 PS-Dev 冻结
+阈值，不做 LPS 校准：
+
+| LPS EVAL | B1 | B1+REBR |
+|---|---:|---:|
+| Event-F1@IoU0.5 | 15.4095 | 15.6156 |
+| Event Precision | 13.7658 | 14.2289 |
+| Event Recall | 17.8052 | 17.6315 |
+| Frame F1 | 60.7243 | 60.3441 |
+| Real-duration FPR | 46.5703 | 45.7156 |
+
+B1+REBR 在三个 seed 上分别提高 Event-F1 `+0.2749 / +0.2456 / +0.0976`
+个百分点，但绝对性能仍很低，真实语音误报接近一半。当前结论是：PS 模型不能
+直接泛化到 LPS，必须进行目标域适配或重新训练。
+
+## 8. 规范结果入口
 
 - 五 seed 基线：`reports/BASELINES_5SEED_20261125/`
 - B1 最终结果：`results/csrpb_full_20261125/`
 - B1+REBR：`results/rebr_b1_full_20261125/`
+- LPS：`results/lps_generalization_20261125/`
 - A/B 历史结果：`results/full_ab/`
 - REBR：`results/rebr_full/`

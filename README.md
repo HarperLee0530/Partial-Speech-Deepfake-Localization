@@ -72,6 +72,21 @@ B1+REBR 已完成 seeds 666–668。冻结 EVAL：
 逐 seed Event-F1 增益为 `+0.7725 / +0.2380 / +0.7659` 个百分点。入口为
 `ps20/rebr.py` 和 `scripts/rebr_b1_full.sh`。
 
+### PS → LPS 跨数据集评测
+
+LPS reduced 5% 共 3,800 条，与 PS Train/Dev/Eval 的 UID 交集均为 0。使用冻结
+PS 阈值时：
+
+| 指标 | B1 | B1+REBR |
+|---|---:|---:|
+| Event-F1@IoU0.5 | 15.4095 | 15.6156 |
+| Frame F1 | 60.7243 | 60.3441 |
+| Real-duration FPR | 46.5703 | 45.7156 |
+| 0–40 ms Recall | 0.0000 | 0.0000 |
+
+这是明显的负向跨域结果，说明 PS 上学到的阈值和声学先验不能直接迁移到 LPS；
+不能据此宣称可靠泛化。详细报告见 `reports/LPS_GENERALIZATION_20261125/`。
+
 ## 3. 规范结果目录
 
 服务器结果统一保留在：
@@ -81,6 +96,7 @@ results/baselines_20only/    # M, W0, G2
 results/full_ab/             # A, B
 results/csrpb_full_20261125  # B1
 results/rebr_b1_full_20261125 # B1 + REBR
+results/lps_generalization_20261125 # PS→LPS frozen evaluation
 results/rebr_full/           # A/B + REBR
 ```
 
