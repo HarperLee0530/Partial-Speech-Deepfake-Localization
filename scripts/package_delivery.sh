@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="PS20_Native20_Code_20261125"
+VERSION="PS20_Native20_Code_Weights_20261125"
 OUTPUT="$ROOT/dist/$VERSION.zip"
 
 if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then
