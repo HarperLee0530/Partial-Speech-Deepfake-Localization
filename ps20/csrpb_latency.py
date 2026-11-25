@@ -77,35 +77,20 @@ def main():
     results = {}
     raw = {}
     for seed in seeds:
-        models = {
-            method: load_model(
-                method,
-                seed,
-                config,
-                args.output / f"{method}_{seed}" / "best.pt",
-                args.device,
-            )
-            for method in ("B0", "B1")
-        }
-        for model in models.values():
-            for _ in range(3):
-                timed_pass(model, batches[:2], args.device)
-        raw_by_method = {"B0": [], "B1": []}
-        for repeat in range(args.repeats):
-            order = ("B0", "B1") if repeat % 2 == 0 else ("B1", "B0")
-            for method in order:
-                raw_by_method[method].extend(
-                    timed_pass(models[method], batches, args.device)
-                )
-        results[str(seed)] = {
-            method: summary(values)
-            for method, values in raw_by_method.items()
-        }
-        results[str(seed)]["B1_minus_B0_median_ms"] = (
-            results[str(seed)]["B1"]["median_ms"]
-            - results[str(seed)]["B0"]["median_ms"]
+        model = load_model(
+            "B1",
+            seed,
+            config,
+            args.output / f"B1_{seed}" / "best.pt",
+            args.device,
         )
-        raw[str(seed)] = raw_by_method
+        for _ in range(3):
+            timed_pass(model, batches[:2], args.device)
+        samples = []
+        for repeat in range(args.repeats):
+            samples.extend(timed_pass(model, batches, args.device))
+        results[str(seed)] = summary(samples)
+        raw[str(seed)] = samples
     save_json(
         args.output / "latency.json",
         {
@@ -114,7 +99,7 @@ def main():
             "batch_size": args.batch_size,
             "repeats": args.repeats,
             "warmup_passes_per_model": 3,
-            "alternating_order": True,
+            "alternating_order": False,
             "cuda_synchronize": args.device == "cuda",
             "threads": args.threads,
             "includes": "CPU tensor transfer, frozen-cache G2, CNN-BiGRU, and B/B1 attention",

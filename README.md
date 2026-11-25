@@ -32,27 +32,24 @@
 | 名称 | 定义 | 入口 |
 |---|---|---|
 | A | 20 ms Query 与 40/80/160 ms 特征；每个 20 ms 位置学习三个尺度权重 | `ps20/pilot_model.py::DynamicScaleWeighting` |
-| B0 | 20 ms Query 分别对 40/80/160 ms Key/Value 做局部 Cross-Attention；无位置偏置 | `ps20/pilot_model.py::LocalScaleCrossAttention` |
-| B1 | 与 B0 完全相同，仅加入跨尺度细粒度相对时间位置偏置 CS-RPB | 同一实现，`temporal_bias=True` |
+| B1 | 20 ms Query 分别对 40/80/160 ms Key/Value 做局部 Cross-Attention，并加入跨尺度细粒度相对时间位置偏置 CS-RPB | `ps20/pilot_model.py::LocalScaleCrossAttention(temporal_bias=True)` |
 
-B0/B1 使用完全相同的共同参数初始化、训练预算和 seed。B1 只新增 280 个位置偏置
-参数。配置见 `configs/csrpb_full.json`。
+B1 现在是唯一的正式 Cross-Attention 路线。位置偏置按尺度、按头独立学习，
+新增 280 个参数。配置见 `configs/csrpb_full.json`。
 
-已完成的三 seed 冻结 EVAL 结果：
+B1 已完成的三 seed 冻结 EVAL 结果：
 
-| 指标 | B0 | B1 | B1−B0 |
-|---|---:|---:|---:|
-| Event-F1@IoU0.5 | 73.9108 | 74.1654 | +0.2546 |
-| Event Precision | 72.2221 | 72.7125 | +0.4903 |
-| Event Recall | 75.6833 | 75.7008 | +0.0175 |
-| 0–40 ms Recall | 70.4968 | 69.9011 | −0.5957 |
-| 40–80 ms Recall | 69.4550 | 69.6451 | +0.1901 |
-| 80–160 ms Recall | 72.8113 | 73.8989 | +1.0875 |
-| Real-duration FPR | 6.5720 | 6.5499 | −0.0220 |
+| 指标 | B1 |
+|---|---:|
+| Event-F1@IoU0.5 | 74.1654 |
+| Event Precision | 72.7125 |
+| Event Recall | 75.7008 |
+| 0–40 ms Recall | 69.9011 |
+| 40–80 ms Recall | 69.6451 |
+| 80–160 ms Recall | 73.8989 |
+| Real-duration FPR | 6.5499 |
 
-逐 seed 的 B1−B0 Event-F1 为 `+0.1625 / +0.9504 / −0.3491` 个百分点，方向不一致，
-因此当前证据只能说明 CS-RPB 在多 seed 均值上略高，不能宣称稳定优胜；同时
-0–40 ms 平均召回略有下降。详见 `results/csrpb_full_20261125/`。
+逐 seed Event-F1 和样本标准差见 `results/csrpb_full_20261125/`。
 
 ### REBR 边界修正
 
@@ -67,7 +64,7 @@ non-OOF，不能作为外部泛化证据。入口为 `ps20/rebr.py` 和 `scripts
 ```text
 results/baselines_20only/    # M, W0, G2
 results/full_ab/             # A, B
-results/csrpb_full_20261125  # B0, B1
+results/csrpb_full_20261125  # B1
 results/rebr_full/           # A/B + REBR
 ```
 
@@ -88,7 +85,7 @@ bash scripts/full_ab_build.sh
 bash scripts/full_ab_train_all.sh
 bash scripts/full_ab_eval.sh
 
-# B0 / B1
+# B1
 bash scripts/run_csrpb_full.sh preflight
 bash scripts/run_csrpb_full.sh train
 bash scripts/run_csrpb_full.sh dev
@@ -106,5 +103,5 @@ bash scripts/rebr_full_ab.sh
 - 2026-11-23 之前的独立 GitHub 实验分支已删除。
 - 历史结果、报告和权重不删除，不与新基线结果混合。
 - `experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 不是旧实验残片，而是
-  W0/G2/A/B0/B1/REBR 当前实际调用的运行时依赖，不能删除。
+  W0/G2/A/B1/REBR 当前实际调用的运行时依赖，不能删除。
 - 旧 README、旧数值和旧 160 ms 标签不能用于描述新基线。

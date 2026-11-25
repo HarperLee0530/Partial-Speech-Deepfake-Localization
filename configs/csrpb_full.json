@@ -1,5 +1,5 @@
 {
-  "schema": "ps20_csrpb_full_paired_v1",
+  "schema": "ps20_csrpb_b1_full_v2",
   "created": "2026-11-25",
   "source_commit": "882a079f0faa70464a2b352491552db5099a9540",
   "data": {
@@ -23,7 +23,7 @@
     "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
   },
   "training": {
-    "methods": ["B0", "B1"],
+    "methods": ["B1"],
     "seeds": [666, 667, 668],
     "epochs": 20,
     "batch_size": 8,
@@ -46,19 +46,10 @@
     "consistency": 0.05
   },
   "methods": {
-    "B0": {
-      "name": "Multi-Scale Local Cross-Attention",
-      "scales_ms": [40, 80, 160],
-      "mechanism": "shared 20ms query; independent local cross-attention; no temporal bias",
-      "width": 64,
-      "heads": 4,
-      "local_radius_tokens": 2,
-      "temporal_bias": false
-    },
     "B1": {
-      "name": "Multi-Scale Local Cross-Attention + CS-RPB",
+      "name": "Multi-Scale Local Cross-Attention with CS-RPB",
       "scales_ms": [40, 80, 160],
-      "mechanism": "B0 plus scale/head relative-time bias before masking",
+      "mechanism": "local cross-attention with scale/head relative-time bias before masking",
       "width": 64,
       "heads": 4,
       "local_radius_tokens": 2,

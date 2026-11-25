@@ -34,7 +34,7 @@ from cnn_ps.train_wavlm_multilayer import TrainingView, is_better
 from cnn_ps.wavlm_multilayer import MultiLayerData
 
 
-METHODS = ("A", "B", "B0", "B1")
+METHODS = ("A", "B", "B1")
 
 
 def dataset(cache, split, seed):

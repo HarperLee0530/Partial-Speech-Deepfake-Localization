@@ -2,7 +2,7 @@
 
 This directory is retained as a data and results archive for experiments through
 2026-11-23. Its runnable code, configurations, scripts, and dependency copies
-were removed after the unified baseline and the B0/B1 CS-RPB implementation were
+were removed after the unified baseline and the B1 CS-RPB implementation were
 moved to the canonical project directory.
 
 Retained:

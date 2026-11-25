@@ -1,4 +1,4 @@
-# CS-RPB full paired B0/B1 experiment
+# CS-RPB canonical B1 experiment
 
 The experiment is isolated under `results/csrpb_full_20261125`. It uses source
 commit `882a079f0faa70464a2b352491552db5099a9540`, the fixed native-20ms PS
@@ -13,8 +13,8 @@ nohup bash scripts/run_csrpb_full.sh all \
 ```
 
 The driver rebuilds the WavLM train layer cache under `/dev/shm`, runs the data
-and model checks, trains B0/B1 concurrently for each seed, freezes all six DEV
-selections, opens EVAL, measures paired latency, and writes the report.
+and model checks, trains B1 for each seed, freezes all DEV selections, opens
+EVAL, measures inference latency, and writes the report.
 
 Useful commands:
 

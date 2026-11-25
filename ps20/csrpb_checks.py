@@ -1,4 +1,4 @@
-"""Pre-training checks for the paired B0/B1 CS-RPB experiment."""
+"""Pre-training checks for the canonical B1 CS-RPB experiment."""
 from __future__ import annotations
 
 import argparse
@@ -83,54 +83,34 @@ def original_equivalence(reference_path, device, seed=666):
     configured_seed(seed, 4)
     original = reference.PilotModel("B", seed).to(device)
     configured_seed(seed, 4)
-    b0 = PilotModel("B0", seed).to(device)
-    load = b0.load_state_dict(original.state_dict(), strict=True)
+    base = PilotModel("B", seed).to(device)
+    load = base.load_state_dict(original.state_dict(), strict=True)
     batch = synthetic_batch(device)
     original_logits, original_attention = full_model_outputs(original, batch)
-    b0_logits, b0_attention = full_model_outputs(b0, batch)
+    base_logits, base_attention = full_model_outputs(base, batch)
     return {
         "reference_source_sha256": sha256(reference_path),
         "load": {"missing": list(load.missing_keys), "unexpected": list(load.unexpected_keys)},
         "final_logit_max_abs_difference": assert_finite_close(
-            original_logits, b0_logits, "original-vs-B0 final logits"
+            original_logits, base_logits, "original-vs-base final logits"
         ),
         "attention_max_abs_difference": assert_finite_close(
-            original_attention, b0_attention, "original-vs-B0 attention"
+            original_attention, base_attention, "original-vs-base attention"
         ),
     }
 
 
-def paired_initialization(seeds):
+def b1_initialization(seeds):
     records = {}
     for seed in seeds:
         configured_seed(seed, 4)
-        b0 = PilotModel("B0", seed)
-        configured_seed(seed, 4)
         b1 = PilotModel("B1", seed)
-        b0_state, b1_state = b0.state_dict(), b1.state_dict()
-        bias_keys = {key for key in b1_state if ".relative_bias." in key}
-        if set(b0_state) - set(b1_state):
-            raise AssertionError("B1 unexpectedly lacks a B0 parameter")
-        common_keys = set(b0_state)
-        if set(b1_state) - bias_keys != common_keys:
-            raise AssertionError("Unexpected non-bias B1 parameter")
-        maximum = 0.0
-        mismatches = []
-        for key in sorted(common_keys):
-            if not torch.equal(b0_state[key], b1_state[key]):
-                mismatches.append(key)
-            maximum = max(
-                maximum,
-                float((b0_state[key].float() - b1_state[key].float()).abs().max()),
-            )
-        if mismatches:
-            raise AssertionError(f"Common initialization differs: {mismatches[:5]}")
+        state = b1.state_dict()
+        bias_keys = {key for key in state if ".relative_bias." in key}
         records[str(seed)] = {
-            "common_tensor_count": len(common_keys),
-            "common_state_sha256": tensor_digest(b0_state),
-            "maximum_common_difference": maximum,
+            "state_sha256": tensor_digest(state),
             "bias_keys": sorted(bias_keys),
-            "all_bias_zero": all(torch.count_nonzero(b1_state[key]) == 0 for key in bias_keys),
+            "all_bias_zero": all(torch.count_nonzero(state[key]) == 0 for key in bias_keys),
         }
     return records
 
@@ -139,25 +119,25 @@ def checkpoint_zero_bias(checkpoint_path, device, seed=666):
     payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     state = payload["model_state_dict"]
     configured_seed(seed, 4)
-    b0 = PilotModel("B0", seed).to(device)
+    base = PilotModel("B", seed).to(device)
     configured_seed(seed, 4)
     b1 = PilotModel("B1", seed).to(device)
-    b0.load_state_dict(state, strict=True)
+    base.load_state_dict(state, strict=True)
     load = b1.load_state_dict(state, strict=False)
     expected_missing = {
         f"multi.relative_bias.{index}"
         for index in range(len(SCALE_FACTORS))
     }
     if set(load.missing_keys) != expected_missing or load.unexpected_keys:
-        raise AssertionError(f"Unexpected B0->B1 key difference: {load}")
+        raise AssertionError(f"Unexpected base-to-B1 key difference: {load}")
     batch = synthetic_batch(device)
-    b0_logits, b0_attention = full_model_outputs(b0, batch)
+    base_logits, base_attention = full_model_outputs(base, batch)
     b1_logits, b1_attention = full_model_outputs(b1, batch)
     logits_difference = assert_finite_close(
-        b0_logits, b1_logits, "checkpoint B0-vs-zero-CS-RPB B1 logits"
+        base_logits, b1_logits, "checkpoint base-vs-zero-CS-RPB B1 logits"
     )
     attention_difference = assert_finite_close(
-        b0_attention, b1_attention, "checkpoint B0-vs-zero-CS-RPB B1 attention"
+        base_attention, b1_attention, "checkpoint base-vs-zero-CS-RPB B1 attention"
     )
 
     b1.train()
@@ -295,20 +275,20 @@ def attention_mask_check(device):
 
 
 def parameter_check():
-    b0 = PilotModel("B0", 666)
+    base = PilotModel("B", 666)
     b1 = PilotModel("B1", 666)
     count = sum(parameter.numel() for parameter in b1.multi.relative_bias)
     if count != 280:
         raise AssertionError(count)
-    if hasattr(b0.multi, "relative_bias") and b0.multi.relative_bias is not None:
-        raise AssertionError("B0 unexpectedly has a trainable relative bias")
-    total0 = sum(parameter.numel() for parameter in b0.parameters())
+    if hasattr(base.multi, "relative_bias") and base.multi.relative_bias is not None:
+        raise AssertionError("Base attention unexpectedly has a trainable relative bias")
+    total0 = sum(parameter.numel() for parameter in base.parameters())
     total1 = sum(parameter.numel() for parameter in b1.parameters())
     if total1 - total0 != 280:
         raise AssertionError((total0, total1))
     return {
         "relative_bias_parameters": count,
-        "b0_total_parameters": total0,
+        "base_total_parameters": total0,
         "b1_total_parameters": total1,
         "difference": total1 - total0,
         "table_shapes": [list(parameter.shape) for parameter in b1.multi.relative_bias],
@@ -426,7 +406,7 @@ def main():
         "environment": environment_summary(),
         "parameter_check": parameter_check(),
         "relative_index_check": relative_index_check(),
-        "paired_initialization": paired_initialization(seeds),
+        "b1_initialization": b1_initialization(seeds),
         "original_snapshot_equivalence": original_equivalence(
             args.reference_model, args.device
         ),

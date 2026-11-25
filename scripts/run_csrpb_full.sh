@@ -59,19 +59,12 @@ train_all() {
     exit 2
   fi
   for seed in 666 667 668; do
-    METHOD=B0 SEED="$seed" ROOT="$ROOT" CONFIG="$CONFIG" CACHE="$CACHE" RUNS="$RUNS" \
-      "$ROOT/scripts/run_csrpb_job.sh" B0 "$seed" \
-      >"$RUNS/logs/B0_${seed}.outer.log" 2>&1 &
-    pid_b0=$!
     METHOD=B1 SEED="$seed" ROOT="$ROOT" CONFIG="$CONFIG" CACHE="$CACHE" RUNS="$RUNS" \
       "$ROOT/scripts/run_csrpb_job.sh" B1 "$seed" \
       >"$RUNS/logs/B1_${seed}.outer.log" 2>&1 &
-    pid_b1=$!
-    wait "$pid_b0"
-    wait "$pid_b1"
+    wait "$!"
   done
   for seed in 666 667 668; do
-    test -f "$RUNS/B0_${seed}/complete.json"
     test -f "$RUNS/B1_${seed}/complete.json"
   done
 }

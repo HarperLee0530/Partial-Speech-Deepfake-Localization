@@ -32,13 +32,8 @@
       "seeds": [666, 667, 668, 669, 670],
       "result_dir": "results/full_ab"
     },
-    "B0": {
-      "name": "Multi-scale local cross-attention without temporal bias",
-      "seeds": [666, 667, 668],
-      "result_dir": "results/csrpb_full_20261125"
-    },
     "B1": {
-      "name": "B0 plus cross-scale relative position bias",
+      "name": "Canonical multi-scale local cross-attention with CS-RPB",
       "seeds": [666, 667, 668],
       "relative_bias_parameters": 280,
       "result_dir": "results/csrpb_full_20261125"

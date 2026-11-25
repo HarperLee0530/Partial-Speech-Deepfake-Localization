@@ -115,7 +115,7 @@ class LocalScaleCrossAttention(nn.Module):
         nn.init.zeros_(self.residual.weight)
         nn.init.zeros_(self.residual.bias)
         if self.temporal_bias:
-            # Zero initialization preserves B0 exactly and consumes no RNG samples.
+            # Zero initialization preserves the base attention output and consumes no RNG samples.
             self.relative_bias = nn.ParameterList(
                 nn.Parameter(torch.zeros(heads, (2 * radius + 1) * factor))
                 for factor in SCALE_FACTORS
@@ -203,7 +203,7 @@ class PilotModel(nn.Module):
         temporal_bias=None,
     ):
         super().__init__()
-        if method not in ("A", "B", "B0", "B1"):
+        if method not in ("A", "B", "B1"):
             raise ValueError(method)
         from salf.model import AdaptiveCNN
 
@@ -211,9 +211,8 @@ class PilotModel(nn.Module):
         base_method = "A" if method == "A" else "B"
         if temporal_bias is None:
             temporal_bias = method == "B1"
-        elif method in ("B0", "B1"):
-            if temporal_bias != (method == "B1"):
-                raise ValueError("B0/B1 temporal_bias does not match method")
+        elif method == "B1" and temporal_bias is not True:
+            raise ValueError("B1 requires temporal_bias=True")
         self.salf = AdaptiveCNN("G2", seed)
         options = dict(LEGACY_ARMS["fusion6_9_12"])
         self.adapter = make_adapter(options, seed, "cpu")
