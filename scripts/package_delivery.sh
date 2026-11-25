@@ -51,11 +51,13 @@ for seed in 666 667 668 669 670; do
     cp "$source_file" "$STAGE/weights/B1/B1_${seed}_best.pt"
   fi
   source_file="$ROOT/results/rebr_full/A_${seed}/rebr_best.pt"
+  rebr_target="$STAGE/weights/REBR/A_${seed}_rebr_best.pt"
   if [[ ! -f "$source_file" && "$seed" == "666" ]]; then
     source_file="$ROOT/results/rebr_pilot/A/rebr_best.pt"
+    rebr_target="$STAGE/weights/REBR/A_666_rebr_pilot_best.pt"
   fi
   if [[ -f "$source_file" ]]; then
-    cp "$source_file" "$STAGE/weights/REBR/A_${seed}_rebr_best.pt"
+    cp "$source_file" "$rebr_target"
   fi
 done
 

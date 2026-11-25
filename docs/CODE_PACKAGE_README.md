@@ -137,15 +137,14 @@ bash scripts/rebr_full_ab.sh
 
 ## 7. 已包含的权重
 
-交付包会包含当前工作区中可核验的正式权重：
+当前可核验并实际打包的权重为：
 
-- `weights/A/`：A 动态尺度权重；
-- `weights/B1/`：当前正式 Cross-Attention + CS-RPB；
-- `weights/REBR/`：与 A 检测器对应的 REBR 修正器；
-- `weights/M/`、`weights/W0/`、`weights/G2/`：可从完整服务器结果补充的基础权重。
+- `weights/A/A_666_best.pt`、`A_667_best.pt`、`A_668_best.pt`；
+- `weights/B1/B1_666_best.pt`、`B1_667_best.pt`、`B1_668_best.pt`；
+- `weights/REBR/A_666_rebr_pilot_best.pt`，这是 non-OOF 轻量预实验权重。
 
-若交付环境还能访问完整服务器结果，应同时补齐 M/W0/G2 的五 seed 权重和其余 seed；
-这些权重仍按同一目录规则存放。无有权重的 seed 不会伪造占位文件。
+服务器上还存在 M/W0/G2 五 seed 和 A/REBR 完整实验权重；若交付环境可以访问服务器，
+应按同一目录规则补充。无有权重的 seed 不会生成伪造占位文件。
 
 权重是模型文件，不应使用普通 Git 文本接口修改；请以压缩包内 SHA256 和
 checkpoint 自带的协议字段核验来源。
