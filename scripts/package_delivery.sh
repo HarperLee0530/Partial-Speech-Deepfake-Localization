@@ -31,8 +31,42 @@ rsync -a \
   "$STAGE/experiments/wavlm_ablation_ab_20261119/"
 
 find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf -- {} +
-find "$STAGE" -type f \( -name '*.pyc' -o -name '*.log' -o -name '*.pt' -o -name '*.npz' \) -delete
+find "$STAGE" -type f \( -name '*.pyc' -o -name '*.log' -o -name '*.npz' \) -delete
 find "$STAGE" -type f -name '*.md' ! -path "$STAGE/README.md" -delete
+
+mkdir -p \
+  "$STAGE/weights/A" \
+  "$STAGE/weights/B1" \
+  "$STAGE/weights/REBR" \
+  "$STAGE/weights/M" \
+  "$STAGE/weights/W0" \
+  "$STAGE/weights/G2"
+for seed in 666 667 668 669 670; do
+  source_file="$ROOT/results/full_ab/A_${seed}/best.pt"
+  if [[ -f "$source_file" ]]; then
+    cp "$source_file" "$STAGE/weights/A/A_${seed}_best.pt"
+  fi
+  source_file="$ROOT/results/csrpb_full_20261125/B1_${seed}/best.pt"
+  if [[ -f "$source_file" ]]; then
+    cp "$source_file" "$STAGE/weights/B1/B1_${seed}_best.pt"
+  fi
+  source_file="$ROOT/results/rebr_full/A_${seed}/rebr_best.pt"
+  if [[ ! -f "$source_file" && "$seed" == "666" ]]; then
+    source_file="$ROOT/results/rebr_pilot/A/rebr_best.pt"
+  fi
+  if [[ -f "$source_file" ]]; then
+    cp "$source_file" "$STAGE/weights/REBR/A_${seed}_rebr_best.pt"
+  fi
+done
+
+for method in M W0 G2; do
+  for seed in 666 667 668 669 670; do
+    source_file="$ROOT/results/baselines_20only/${method}_${seed}/best.pt"
+    if [[ -f "$source_file" ]]; then
+      cp "$source_file" "$STAGE/weights/$method/${method}_${seed}_best.pt"
+    fi
+  done
+done
 
 (
   cd "$WORK"

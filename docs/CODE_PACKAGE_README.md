@@ -1,7 +1,7 @@
 # PS Partial Speech Deepfake Localization 代码说明
 
-本压缩包只包含可运行代码、配置、脚本和一个说明文档。原始音频、WavLM 权重、
-特征缓存、训练权重、逐 epoch 状态、结果、图表和演示材料均未打包。
+本压缩包包含可运行代码、配置、脚本、一个说明文档和正式实验权重。原始音频、
+WavLM 预训练大权重、特征缓存、逐 epoch 状态、预测数组、图表和演示材料未打包。
 
 ## 1. 当前实验口径
 
@@ -43,10 +43,14 @@ ps20/
 salf/
 scripts/
 experiments/wavlm_ablation_ab_20261119/code/
+weights/
 ```
 
 `experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 是当前代码实际导入的
 CNN-BiGRU、WavLM 缓存和评价依赖。路径中的日期是历史来源，不表示该目录可以删除。
+
+`weights/` 中的每个 `.pt` 都包含对应方法的模型状态、训练协议、选中 epoch 和
+DEV 冻结阈值。权重按方法、seed 命名；不包含逐 epoch 副本。
 
 ## 4. 环境
 
@@ -131,13 +135,31 @@ bash scripts/full_ab_train_all.sh
 bash scripts/rebr_full_ab.sh
 ```
 
-## 7. 已得到的最终 B1 指标
+## 7. 已包含的权重
+
+交付包会包含当前工作区中可核验的正式权重：
+
+- `weights/A/`：A 动态尺度权重；
+- `weights/B1/`：当前正式 Cross-Attention + CS-RPB；
+- `weights/REBR/`：与 A 检测器对应的 REBR 修正器；
+- `weights/M/`、`weights/W0/`、`weights/G2/`：可从完整服务器结果补充的基础权重。
+
+若交付环境还能访问完整服务器结果，应同时补齐 M/W0/G2 的五 seed 权重和其余 seed；
+这些权重仍按同一目录规则存放。无有权重的 seed 不会伪造占位文件。
+
+权重是模型文件，不应使用普通 Git 文本接口修改；请以压缩包内 SHA256 和
+checkpoint 自带的协议字段核验来源。
+
+当前没有以 B1 为检测器重新训练 REBR，因此不能用历史 B+REBR checkpoint 冒充
+B1+REBR。需要该组合时应按正式入口重新训练。
+
+## 8. 已得到的最终 B1 指标
 
 以下信息只用于说明代码对应结果，压缩包不包含权重或结果文件。B1 使用三个训练
 seed，冻结 EVAL Event-F1@IoU0.5 均值为 `74.1654%`，样本标准差为 `1.2541`；
 Real-duration FPR 为 `6.5499%`。
 
-## 8. 重要边界
+## 9. 重要边界
 
 - 不使用旧 160 ms 标签作为细粒度监督。
 - 不能使用 EVAL 选择 epoch、seed 或阈值。
