@@ -1,0 +1,69 @@
+{
+  "schema": "ps20_csrpb_full_paired_v1",
+  "created": "2026-11-25",
+  "source_commit": "882a079f0faa70464a2b352491552db5099a9540",
+  "data": {
+    "name": "Fixed PS native20 detector split",
+    "audit_path": "data/ps20_full/sample_audit.json",
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "eval_recordings": 3562,
+    "train_uid_order_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+    "dev_uid_order_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+    "eval_uid_order_sha256": "203792d5718e75e54614ad005386a3037cd9ddb83dd6dc7a93266dfc9c4252b1",
+    "eval_policy": "DEV selection and freeze before EVAL"
+  },
+  "base": {
+    "wavlm_id": "microsoft/wavlm-base-plus",
+    "wavlm_revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "wavlm_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "layers": [6, 9, 12],
+    "salf": "unchanged G2 per-20ms dynamic layer fusion",
+    "backbone": "unchanged CNN-BiGRU",
+    "augmentation": "clean / white-noise-20dB / mild-EQ epoch rotation"
+  },
+  "training": {
+    "methods": ["B0", "B1"],
+    "seeds": [666, 667, 668],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "scheduler": null
+  },
+  "selection": {
+    "max_real_fpr": 0.05,
+    "threshold_source": "DEV genuine-labelled durations only",
+    "checkpoint_metric": "DEV Event-F1@IoU0.5",
+    "ties": "earliest epoch"
+  },
+  "losses": {
+    "main20": 1.0,
+    "main160": 0.0,
+    "coarse160_aux": 0.5,
+    "boundary": 0.1,
+    "consistency": 0.05
+  },
+  "methods": {
+    "B0": {
+      "name": "Multi-Scale Local Cross-Attention",
+      "scales_ms": [40, 80, 160],
+      "mechanism": "shared 20ms query; independent local cross-attention; no temporal bias",
+      "width": 64,
+      "heads": 4,
+      "local_radius_tokens": 2,
+      "temporal_bias": false
+    },
+    "B1": {
+      "name": "Multi-Scale Local Cross-Attention + CS-RPB",
+      "scales_ms": [40, 80, 160],
+      "mechanism": "B0 plus scale/head relative-time bias before masking",
+      "width": 64,
+      "heads": 4,
+      "local_radius_tokens": 2,
+      "temporal_bias": true,
+      "relative_bias_parameters": 280
+    }
+  }
+}

@@ -95,12 +95,13 @@ class DynamicScaleWeighting(nn.Module):
 class LocalScaleCrossAttention(nn.Module):
     """Shared 20ms queries against independent 40/80/160ms key/value tokens."""
 
-    def __init__(self, width=64, heads=4, radius=2):
+    def __init__(self, width=64, heads=4, radius=2, temporal_bias=False):
         super().__init__()
         if width % heads:
             raise ValueError("width must be divisible by heads")
         self.scale_features = ScaleFeatures(width)
         self.width, self.heads, self.radius = width, heads, radius
+        self.temporal_bias = bool(temporal_bias)
         self.query = nn.Linear(256, width)
         self.keys = nn.ModuleList(nn.Linear(width, width) for _ in SCALE_FACTORS)
         self.values = nn.ModuleList(nn.Linear(width, width) for _ in SCALE_FACTORS)
@@ -113,6 +114,21 @@ class LocalScaleCrossAttention(nn.Module):
         self.residual = nn.Linear(width, 1)
         nn.init.zeros_(self.residual.weight)
         nn.init.zeros_(self.residual.bias)
+        if self.temporal_bias:
+            # Zero initialization preserves B0 exactly and consumes no RNG samples.
+            self.relative_bias = nn.ParameterList(
+                nn.Parameter(torch.zeros(heads, (2 * radius + 1) * factor))
+                for factor in SCALE_FACTORS
+            )
+        else:
+            self.register_parameter("relative_bias", None)
+
+    @staticmethod
+    def relative_indices(time, factor, radius, device=None):
+        """Map each query phase and local token offset to the CS-RPB table."""
+        offsets = torch.arange(-radius, radius + 1, device=device)
+        phase = torch.arange(time, device=device) % factor
+        return (offsets[None, :] + radius) * factor + factor - 1 - phase[:, None]
 
     def forward(self, features, weights, lengths):
         normalized, _, tokens, token_masks, valid, _ = self.scale_features(
@@ -121,7 +137,7 @@ class LocalScaleCrossAttention(nn.Module):
         batch, time, _ = normalized.shape
         head_dim = self.width // self.heads
         query = self.query(normalized).reshape(batch, time, self.heads, head_dim)
-        outputs, attention_maps = [], []
+        outputs, attention_maps, allowed_maps = [], [], []
         offsets = torch.arange(
             -self.radius, self.radius + 1, device=normalized.device
         )
@@ -151,6 +167,12 @@ class LocalScaleCrossAttention(nn.Module):
             gathered_values = value_states[:, gathered_indices]
             scores = torch.einsum("bthd,btkhd->bhtk", query, gathered_keys)
             scores = scores / math.sqrt(head_dim)
+            if self.temporal_bias:
+                relative_index = self.relative_indices(
+                    time, factor, self.radius, normalized.device
+                )
+                position_bias = self.relative_bias[index][:, relative_index]
+                scores = scores + position_bias.unsqueeze(0).to(scores.dtype)
             masked = scores.masked_fill(~allowed[:, None, :, :], -torch.inf)
             safe = torch.where(
                 allowed.any(-1)[:, None, :, None],
@@ -163,19 +185,35 @@ class LocalScaleCrossAttention(nn.Module):
             context = context.reshape(batch, time, self.width)
             outputs.append(output(context) * valid[..., None])
             attention_maps.append(attention)
+            allowed_maps.append(allowed)
         combined = self.combine(torch.cat(outputs, dim=-1))
         residual = self.residual(combined).squeeze(-1) * valid
+        self.last_allowed = torch.stack(allowed_maps, dim=1).detach()
         return residual, torch.stack(attention_maps, dim=1)
 
 
 class PilotModel(nn.Module):
-    def __init__(self, method, seed, width=64, heads=4, radius=2):
+    def __init__(
+        self,
+        method,
+        seed,
+        width=64,
+        heads=4,
+        radius=2,
+        temporal_bias=None,
+    ):
         super().__init__()
-        if method not in ("A", "B"):
+        if method not in ("A", "B", "B0", "B1"):
             raise ValueError(method)
         from salf.model import AdaptiveCNN
 
         self.method = method
+        base_method = "A" if method == "A" else "B"
+        if temporal_bias is None:
+            temporal_bias = method == "B1"
+        elif method in ("B0", "B1"):
+            if temporal_bias != (method == "B1"):
+                raise ValueError("B0/B1 temporal_bias does not match method")
         self.salf = AdaptiveCNN("G2", seed)
         options = dict(LEGACY_ARMS["fusion6_9_12"])
         self.adapter = make_adapter(options, seed, "cpu")
@@ -184,8 +222,13 @@ class PilotModel(nn.Module):
             torch.random.default_generator.manual_seed(seed + 3100)
             self.multi = (
                 DynamicScaleWeighting(width)
-                if method == "A"
-                else LocalScaleCrossAttention(width, heads, radius)
+                if base_method == "A"
+                else LocalScaleCrossAttention(
+                    width,
+                    heads,
+                    radius,
+                    temporal_bias=temporal_bias,
+                )
             )
 
     def forward(self, batch, collect_weights=False, return_context=False):

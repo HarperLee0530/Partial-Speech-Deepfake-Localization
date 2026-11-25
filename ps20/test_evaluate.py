@@ -62,7 +62,7 @@ def main():
         if (folder / "test_metrics.json").exists():
             results[name] = read_json(folder / "test_metrics.json")
             continue
-        report, scores, auxiliary, metadata = evaluate_run(
+        report, scores, auxiliary, allowed, metadata = evaluate_run(
             name, record, data, config, args.device, args.threads
         )
         per_recording = report.pop("per_recording")
@@ -84,15 +84,19 @@ def main():
                 scales_ms=np.asarray([40, 80, 160], dtype=np.int64),
             )
         else:
+            config_b = config["methods"][record["method"]]
             np.savez_compressed(
                 folder / "test_attention_weights.npz",
                 att_40=np.concatenate([block[0].transpose(1, 0, 2) for block in auxiliary], axis=0),
                 att_80=np.concatenate([block[1].transpose(1, 0, 2) for block in auxiliary], axis=0),
                 att_160=np.concatenate([block[2].transpose(1, 0, 2) for block in auxiliary], axis=0),
+                allowed_40=np.concatenate([block[0] for block in allowed], axis=0),
+                allowed_80=np.concatenate([block[1] for block in allowed], axis=0),
+                allowed_160=np.concatenate([block[2] for block in allowed], axis=0),
                 offsets=np.r_[0, np.cumsum([block.shape[2] for block in auxiliary])],
                 uids=np.asarray(metadata["uids"]),
-                heads=int(config["methods"]["B"]["heads"]),
-                local_radius_tokens=int(config["methods"]["B"]["local_radius_tokens"]),
+                heads=int(config_b["heads"]),
+                local_radius_tokens=int(config_b["local_radius_tokens"]),
                 scales_ms=np.asarray([40, 80, 160], dtype=np.int64),
             )
         results[name] = report

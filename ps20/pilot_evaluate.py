@@ -91,7 +91,7 @@ def evaluate_run(name, record, data, config, device, threads):
     model.load_state_dict(payload["model_state_dict"], strict=True)
     model.to(device).eval()
     rows, losses, score_blocks = [], [], []
-    auxiliary_blocks = []
+    auxiliary_blocks, allowed_blocks = [], []
     uids, lengths, durations = [], [], []
     for batch in DataLoader(data, batch_size=1, shuffle=False, collate_fn=fine_collate):
         final, outputs, auxiliary, layer_weights = model(batch, collect_weights=True)
@@ -123,6 +123,9 @@ def evaluate_run(name, record, data, config, device, threads):
             auxiliary_blocks.append(
                 auxiliary[0, :, :, :valid_count].float().cpu().numpy().copy()
             )
+            allowed_blocks.append(
+                model.multi.last_allowed[0, :, :valid_count].cpu().numpy().copy()
+            )
 
     benchmark_batches = [
         fine_collate([data.get_record(index, 0)])
@@ -150,7 +153,7 @@ def evaluate_run(name, record, data, config, device, threads):
     report["inference_device"] = device
     report["training_seconds"] = record["total_seconds"]
     report["training_peak_reserved_mib"] = record["training_peak_reserved_mib"]
-    return report, score_blocks, auxiliary_blocks, {
+    return report, score_blocks, auxiliary_blocks, allowed_blocks, {
         "uids": uids,
         "lengths": lengths,
         "durations": durations,
@@ -178,7 +181,7 @@ def evaluate(args, config):
         ):
             results[name] = read_json(folder / "dev_final_metrics.json")
             continue
-        report, scores, auxiliary, metadata = evaluate_run(
+        report, scores, auxiliary, allowed, metadata = evaluate_run(
             name, record, data, config, args.device, args.threads
         )
         per_recording = report.pop("per_recording")
@@ -200,12 +203,15 @@ def evaluate(args, config):
                 scales_ms=np.asarray([40, 80, 160], dtype=np.int64),
             )
         else:
-            config_b = config["methods"]["B"]
+            config_b = config["methods"][record["method"]]
             np.savez_compressed(
                 folder / "attention_weights.npz",
                 att_40=np.concatenate([block[0].transpose(1, 0, 2) for block in auxiliary], axis=0),
                 att_80=np.concatenate([block[1].transpose(1, 0, 2) for block in auxiliary], axis=0),
                 att_160=np.concatenate([block[2].transpose(1, 0, 2) for block in auxiliary], axis=0),
+                allowed_40=np.concatenate([block[0] for block in allowed], axis=0),
+                allowed_80=np.concatenate([block[1] for block in allowed], axis=0),
+                allowed_160=np.concatenate([block[2] for block in allowed], axis=0),
                 offsets=np.r_[0, np.cumsum([block.shape[2] for block in auxiliary])],
                 uids=np.asarray(metadata["uids"]),
                 heads=int(config_b["heads"]),
