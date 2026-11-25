@@ -32,6 +32,7 @@ rsync -a \
 
 find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf -- {} +
 find "$STAGE" -type f \( -name '*.pyc' -o -name '*.log' -o -name '*.pt' -o -name '*.npz' \) -delete
+find "$STAGE" -type f -name '*.md' ! -path "$STAGE/README.md" -delete
 
 (
   cd "$WORK"
