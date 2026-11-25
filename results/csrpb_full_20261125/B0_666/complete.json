@@ -1,0 +1,23 @@
+{
+  "epoch": 12,
+  "threshold": -0.4375977516174316,
+  "event_f1_iou05_percent": 84.79447071662423,
+  "real_fpr_percent": 4.999594223950259,
+  "status": "complete",
+  "method": "B0",
+  "method_name": "Multi-Scale Local Cross-Attention",
+  "seed": 666,
+  "trained_epochs": 20,
+  "checkpoint_sha256": "8e71049588ff202c12dbba88f27d91a959da9e47639f92447b6b5867eb03b090",
+  "protocol_sha256": "d5c0d8cac4d51375a3ed977e4591d9fccc6ea24622941550388837cf814ec052",
+  "history_sha256": "716bc509893fb750ddfd3d1e2a7bdb6769b05738b468073eddc7366e843a550d",
+  "parameter_breakdown": {
+    "total": 1412426,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 116929
+  },
+  "total_seconds": 2329.8577187880874,
+  "gpu_peak_reserved_mib": 1922.0,
+  "eval_read": false
+}

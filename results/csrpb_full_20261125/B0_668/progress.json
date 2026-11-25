@@ -1,0 +1,10 @@
+{
+  "phase": "training",
+  "method": "B0",
+  "seed": 668,
+  "epoch": 20,
+  "batch": 794,
+  "batches": 794,
+  "loss": 0.02568342350423336,
+  "pid": 5586
+}
