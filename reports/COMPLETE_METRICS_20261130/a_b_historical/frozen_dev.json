@@ -1,0 +1,117 @@
+{
+  "schema": "ps20_pilot_frozen_dev_v1",
+  "records": {
+    "A_666": {
+      "method": "A",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/A_666/best.pt",
+      "checkpoint_sha256": "711f54dc82fcaf3955dd5ca427d3bf08d6de35f800a770f1b9947ddd2c5702b8",
+      "epoch": 12,
+      "threshold": -0.5935897827148436,
+      "dev_event_f1_iou05_percent": 84.76424420346295,
+      "dev_real_fpr_percent": 4.999798654849861,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 2258.46602871269,
+      "training_peak_reserved_mib": 1910.0
+    },
+    "A_667": {
+      "method": "A",
+      "seed": 667,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/A_667/best.pt",
+      "checkpoint_sha256": "7bea9ebbfa73487bfdfc4e90c4d242cb0d47c39e8834d7868e52b78a4f31cd1c",
+      "epoch": 14,
+      "threshold": -0.6098946928977965,
+      "dev_event_f1_iou05_percent": 85.00791620996225,
+      "dev_real_fpr_percent": 4.9996906536198775,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 2264.2393278852105,
+      "training_peak_reserved_mib": 1854.0
+    },
+    "A_668": {
+      "method": "A",
+      "seed": 668,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/A_668/best.pt",
+      "checkpoint_sha256": "f143ff94c0be8bfd144652ced62761e602685ce116bb89bc41ae7fda3bd9ff1f",
+      "epoch": 17,
+      "threshold": -0.9593636393547057,
+      "dev_event_f1_iou05_percent": 84.81074481074481,
+      "dev_real_fpr_percent": 4.999900227435195,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 2244.443290218711,
+      "training_peak_reserved_mib": 1742.0
+    },
+    "B_666": {
+      "method": "B",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/B_666/best.pt",
+      "checkpoint_sha256": "273c084f8ae52c9c331e54fcf6ebaa4900f1df9ddc5faea8cc3592e4dac958dd",
+      "epoch": 12,
+      "threshold": -0.4375977516174316,
+      "dev_event_f1_iou05_percent": 84.79447071662423,
+      "dev_real_fpr_percent": 4.999594223950259,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 2359.792250983417,
+      "training_peak_reserved_mib": 1922.0
+    },
+    "B_667": {
+      "method": "B",
+      "seed": 667,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/B_667/best.pt",
+      "checkpoint_sha256": "34eae99aaf03920c0a2038d3fb3903e762888ce16f1d3a264e98ec65b7766bcb",
+      "epoch": 20,
+      "threshold": -0.7973323464393615,
+      "dev_event_f1_iou05_percent": 85.58280351195883,
+      "dev_real_fpr_percent": 4.9996945108066635,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 2397.390855386853,
+      "training_peak_reserved_mib": 1866.0
+    },
+    "B_668": {
+      "method": "B",
+      "seed": 668,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/full_ab/B_668/best.pt",
+      "checkpoint_sha256": "b444220f177f33791271dbc6021b37470170085689533a3db3ad60e0db9aa341",
+      "epoch": 8,
+      "threshold": -0.6260856389999389,
+      "dev_event_f1_iou05_percent": 84.34883578805842,
+      "dev_real_fpr_percent": 4.9998603698384265,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 2383.7456523776054,
+      "training_peak_reserved_mib": 1754.0
+    }
+  },
+  "train_uid_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+  "dev_uid_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+  "eval_read": false,
+  "calibration": "DEV only; no EVAL cache or label was read"
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "ps20_pilot_checkpoint_v1",
+  "method": "A",
+  "method_name": "Dynamic multi-scale weighting",
+  "seed": 666,
+  "epochs": 20,
+  "batch_size": 8,
+  "updates_per_epoch": 333,
+  "method_config": {
+    "name": "Dynamic multi-scale weighting",
+    "scales_ms": [
+      40,
+      80,
+      160
+    ],
+    "mechanism": "per-20ms MLP softmax scale weights",
+    "width": 64,
+    "hidden": 96
+  },
+  "losses": {
+    "main20": 1.0,
+    "main160": 0.0,
+    "coarse160_aux": 0.5,
+    "boundary": 0.1,
+    "consistency": 0.05
+  },
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 5.0,
+  "train_recordings": 2660,
+  "dev_recordings": 570,
+  "train_uid_sha256": "02a35092f5d604ca2befc0e6dfaf44b1ab810d2f92ca2ad251817078183d4d58",
+  "dev_uid_sha256": "1bb6265f3545a2a1f75f8e0f0372b3c77132bd32c921acaf8956e8885ff9825c",
+  "train_cache_sha256": "a5ec96242c935a78624b9155c3941b0d57101da64d96da757522348d38ee5d64",
+  "dev_cache_sha256": "e93fc3916252eabfdd51163d536d207111b3708f4f735484f09c1f873ee3fb59",
+  "train_ssl": {
+    "schema": "ps_frozen_wavlm_multilayer_cache_v1",
+    "split": "train",
+    "layers": [
+      6,
+      9,
+      12
+    ],
+    "frozen": true,
+    "model_id": "microsoft/wavlm-base-plus",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "reference": "/dev/shm/lps_external_retrain_20261126/cache/reference/train",
+    "reference_sha256": "a5ec96242c935a78624b9155c3941b0d57101da64d96da757522348d38ee5d64",
+    "recordings": 2660,
+    "channels": 3,
+    "dtype": "float32",
+    "source_sha256": "0c7b22d55f402cbb287a944dcfe527ff8780f493b94656554f4468061c844d22",
+    "test_read": false,
+    "normalization": "none; unchanged official preprocessor",
+    "grid": "stride320/receptive400/sidepad40; unchanged full recording storage grid",
+    "extraction_workers": 2,
+    "status": "complete",
+    "shape": [
+      3,
+      811360,
+      3,
+      768
+    ],
+    "features_sha256": "3690a135ab56000ad31761356db273773329c72f8baa7ba8274a96ed76550394",
+    "elapsed_seconds": 93.38267772644758,
+    "source_unchanged": true
+  },
+  "dev_ssl": {
+    "schema": "ps_frozen_wavlm_multilayer_cache_v1",
+    "split": "dev",
+    "layers": [
+      6,
+      9,
+      12
+    ],
+    "frozen": true,
+    "model_id": "microsoft/wavlm-base-plus",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+    "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "reference": "/dev/shm/lps_external_retrain_20261126/cache/reference/dev",
+    "reference_sha256": "e93fc3916252eabfdd51163d536d207111b3708f4f735484f09c1f873ee3fb59",
+    "recordings": 570,
+    "channels": 1,
+    "dtype": "float32",
+    "source_sha256": "0c7b22d55f402cbb287a944dcfe527ff8780f493b94656554f4468061c844d22",
+    "test_read": false,
+    "normalization": "none; unchanged official preprocessor",
+    "grid": "stride320/receptive400/sidepad40; unchanged full recording storage grid",
+    "extraction_workers": 2,
+    "status": "complete",
+    "shape": [
+      1,
+      198160,
+      3,
+      768
+    ],
+    "features_sha256": "c0aabea720f39ce49b09a527a7204de8be2ab34e1de31dda72176ea486e8f785",
+    "elapsed_seconds": 8.640781231224537,
+    "source_unchanged": true
+  },
+  "initial_model_sha256": "ff08a9d98583d81e1e3dc82901ee11cc37e3e1ee18118acf06da9ca2ba289ebb",
+  "parameter_breakdown": {
+    "total": 1390093,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 94596
+  },
+  "selection": "DEV duration FPR<=5%; max Event-F1@IoU0.5; earliest tie",
+  "eval_read": false,
+  "code_sha256": {
+    "common.py": "bb2c03c97113d6881096ac7169a34c48475af2f613adfc42eee653308d24f659",
+    "data_build.py": "22e7a04afec2320b495b7853f7e6cc5ce1f82a9f37bb4a6ed902beeb0ba65e0e",
+    "losses.py": "31b03537be238bc768e259f7c4420d8212dac8d17fc158bc4dfed42ffcf008ce",
+    "model.py": "0d5be6d081425ab79a58a4ed8c0fd1276647ae9bc9f59f2ddee2e7eb9f7dbe6e",
+    "train.py": "2d15e961975d94d7c6c086d8e53c69223cf15f6ed1bd5a6a2efc9b272ed397a4",
+    "salf/model.py": "b16c3ceb460287faf3c655dfb54346a4e9532b94ef0f8aba83d8cb860db73390",
+    "cnn_ps/train_wavlm_multilayer.py": "1dfe771284b9e76a0e1ee98df2c87a8a41f7299885d821e2d199872960ef5a0b",
+    "cnn_ps/wavlm_multilayer.py": "0c7b22d55f402cbb287a944dcfe527ff8780f493b94656554f4468061c844d22",
+    "cnn_ps/wavlm_frontend.py": "644c4abcd3e65f31472cc74b5951ebe962b0ba1e600ac9f34ddb7f084f5a9008",
+    "cnn_ps/wavlm_backend.py": "c56776104a242292e0917ac9ec759f6c4d18eb29b10c7f9251dd4c7fdb62d09b",
+    "cnn_ps/dual_resolution.py": "6e71e877d6a26084493402794c79118e8fd5525bf7be686a5bffac6cb6e2f229",
+    "cnn_ps/backbone.py": "41f5b196ea4da0d16b7c1194ef9d3f72b8e11342583c1f57f10823414d797f61",
+    "cnn_ps/finetune.py": "ef03f3224dab65713f6ca23000029b9381cd2105afa052cf2bca2208ef75a18e"
+  },
+  "pilot_code_sha256": {
+    "pilot_model.py": "2cd81725d4c512393999018e9f6bdb17dea2d818069af346627508d9ef1b732d",
+    "pilot_train.py": "af75167805799ea95d283a4b4fa854850ab3c58a138a4fbb5c3902c900700b21",
+    "losses.py": "31b03537be238bc768e259f7c4420d8212dac8d17fc158bc4dfed42ffcf008ce"
+  },
+  "environment": {
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "device_count": 1,
+    "device_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "cwd": "/root/autodl-tmp/ps20_csrpb_full_20261125"
+  }
+}

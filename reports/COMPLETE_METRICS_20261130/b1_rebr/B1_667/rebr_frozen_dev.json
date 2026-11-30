@@ -1,0 +1,13 @@
+{
+  "detector": "B1",
+  "seed": 667,
+  "best_epoch": 3,
+  "threshold": -0.2021164298057556,
+  "r1_offsets_frames": {
+    "start": 0.0,
+    "end": 0.0
+  },
+  "rebr_checkpoint_sha256": "9c31e6e24e4e35a79e05a00e0b38a38a1ee22806354974b35651bedc69b9b071",
+  "dev_only_selection_complete": true,
+  "eval_read": false
+}

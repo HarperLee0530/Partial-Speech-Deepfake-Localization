@@ -1,0 +1,63 @@
+{
+  "schema": "ps20_pilot_frozen_dev_v1",
+  "records": {
+    "B1_666": {
+      "method": "B1",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/csrpb_full_20261125/B1_666/best.pt",
+      "checkpoint_sha256": "2861ea4dd486ccecee23a302b7bfaa8f699028871c44ce883d1a8c313372c663",
+      "epoch": 14,
+      "threshold": -0.5748043060302733,
+      "dev_event_f1_iou05_percent": 85.693359375,
+      "dev_real_fpr_percent": 4.999837226717713,
+      "parameter_breakdown": {
+        "total": 1412706,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 117209
+      },
+      "total_seconds": 2216.4519603028893,
+      "training_peak_reserved_mib": 1922.0
+    },
+    "B1_667": {
+      "method": "B1",
+      "seed": 667,
+      "best_path": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/csrpb_full_20261125/B1_667/best.pt",
+      "checkpoint_sha256": "10304dabb639546dfdc7021547d4f25b10ea903c5dc2423930ca8b1a646aa5be",
+      "epoch": 18,
+      "threshold": -0.2021164298057556,
+      "dev_event_f1_iou05_percent": 84.89199878308489,
+      "dev_real_fpr_percent": 4.999918227640188,
+      "parameter_breakdown": {
+        "total": 1412706,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 117209
+      },
+      "total_seconds": 2375.5581280589104,
+      "training_peak_reserved_mib": 1866.0
+    },
+    "B1_668": {
+      "method": "B1",
+      "seed": 668,
+      "best_path": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/csrpb_full_20261125/B1_668/best.pt",
+      "checkpoint_sha256": "c60dbdd9e33bbab684a8d1a274033617022c9e95dae72320af25156f3365b86a",
+      "epoch": 18,
+      "threshold": -0.5488131642341613,
+      "dev_event_f1_iou05_percent": 84.14729380669189,
+      "dev_real_fpr_percent": 4.999964513881623,
+      "parameter_breakdown": {
+        "total": 1412706,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 117209
+      },
+      "total_seconds": 2401.767416909337,
+      "training_peak_reserved_mib": 1754.0
+    }
+  },
+  "train_uid_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+  "dev_uid_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+  "eval_read": false,
+  "calibration": "DEV only; no EVAL cache or label was read"
+}

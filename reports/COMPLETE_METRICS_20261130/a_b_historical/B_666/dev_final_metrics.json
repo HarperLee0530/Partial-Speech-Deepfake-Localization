@@ -1,0 +1,182 @@
+{
+  "recordings": 2484,
+  "frames": 434150,
+  "threshold": -0.4375977516174316,
+  "resolution_seconds": 0.02,
+  "positive_label": "fake",
+  "duration_f1_percent": 95.2453578401853,
+  "duration_precision_percent": 93.79475500571706,
+  "duration_recall_percent": 96.7415347263697,
+  "duration_accuracy_percent": 95.76401082408451,
+  "real_fpr_percent": 4.999594223950259,
+  "spoof_fnr_percent": 3.258465273630298,
+  "confusion_seconds_tp_fp_fn_tn": [
+    3673.5417499999844,
+    243.03306250000168,
+    123.7328749999996,
+    4618.0226874999935
+  ],
+  "fake_seconds": 3797.274624999984,
+  "real_seconds": 4861.055749999995,
+  "fp_seconds": 243.03306250000168,
+  "fn_seconds": 123.7328749999996,
+  "audio_seconds": 8658.330375,
+  "event_f1_iou05_percent": 84.79447071662423,
+  "event_precision_percent": 85.07299270072993,
+  "event_recall_percent": 84.51776649746193,
+  "event_counts": {
+    "matched": 6993,
+    "predicted": 8220,
+    "truth": 8274,
+    "unmatched_predictions": 1227,
+    "missed_truth": 1281
+  },
+  "short_event_recall_le320ms_percent": 78.78902554399244,
+  "short_event_counts": {
+    "matched": 4164,
+    "truth": 5285
+  },
+  "unmatched_fp_events_per_hour": 510.16764303129287,
+  "fully_genuine": {
+    "recordings": 255,
+    "false_alarm_recordings": 17,
+    "audio_seconds": 866.4188125000007,
+    "fp_seconds": 12.953000000000008,
+    "predicted_events": 32,
+    "false_alarm_recording_rate_percent": 6.666666666666667,
+    "duration_fpr_percent": 1.4950044727935772,
+    "unmatched_fp_events_per_hour": 132.96110188050645
+  },
+  "metric_note": "Duration metrics use clipped real 20ms reference; event TP is maximum-cardinality one-to-one IoU>=0.5 matching, then total-IoU tie-break.",
+  "fp_event_rate_denominator": "All evaluated audio duration; an unmatched predicted event is an FP event even if it partially overlaps a true fake event.",
+  "event_duration_bins": {
+    "le80ms": {
+      "truth": 3689,
+      "matched": 2814,
+      "recall_percent": 76.280834914611
+    },
+    "gt80_le160ms": {
+      "truth": 501,
+      "matched": 393,
+      "recall_percent": 78.44311377245509
+    },
+    "gt160_le320ms": {
+      "truth": 1095,
+      "matched": 957,
+      "recall_percent": 87.3972602739726
+    },
+    "gt320_le640ms": {
+      "truth": 1172,
+      "matched": 1074,
+      "recall_percent": 91.6382252559727
+    },
+    "gt640ms": {
+      "truth": 1817,
+      "matched": 1755,
+      "recall_percent": 96.58778205833792
+    }
+  },
+  "event_recall_le80ms_percent": 76.280834914611,
+  "event_recall_le160ms_percent": 76.53937947494033,
+  "event_recall_le320ms_percent": 78.78902554399244,
+  "event_recall_le640ms_percent": 81.12126374477312,
+  "metric_protocol_version": "ps_native20_event_v2",
+  "evaluation_only": true,
+  "selection_note": "Fixed supplied checkpoint and threshold; no checkpoint or threshold selection is performed here.",
+  "real_duration_fpr_percent": 4.999594223950259,
+  "active_20ms_frames": 434150,
+  "frame_confusion_tp_fp_fn_tn": [
+    184695,
+    12170,
+    6196,
+    231089
+  ],
+  "frame_f1_percent": 95.26351623185715,
+  "eer_percent": 4.07970879078769,
+  "supplementary_native20": {
+    "duration_f1_percent": 95.2453578401853,
+    "frame_confusion_tp_fp_fn_tn": [
+      184695,
+      12170,
+      6196,
+      231089
+    ],
+    "frame_f1_percent": 95.26351623185715,
+    "eer_percent": 4.07970879078769,
+    "eer_rule": "fake_positive_frame_ROC_nearest_crossing_mean_FPR_FNR",
+    "frame_rule": "Each positive-duration20ms cell counts once, including the fractional final cell."
+  },
+  "undefined_metrics": {},
+  "event_bins": {
+    "0_40ms": {
+      "truth": 3353,
+      "matched": 2588,
+      "recall_percent": 77.18461079630183
+    },
+    "40_80ms": {
+      "truth": 336,
+      "matched": 226,
+      "recall_percent": 67.26190476190476
+    },
+    "80_160ms": {
+      "truth": 501,
+      "matched": 393,
+      "recall_percent": 78.44311377245509
+    },
+    "160_320ms": {
+      "truth": 1095,
+      "matched": 957,
+      "recall_percent": 87.3972602739726
+    },
+    "320_640ms": {
+      "truth": 1172,
+      "matched": 1074,
+      "recall_percent": 91.6382252559727
+    },
+    "640_1000ms": {
+      "truth": 626,
+      "matched": 590,
+      "recall_percent": 94.24920127795527
+    },
+    "gt_1000ms": {
+      "truth": 1191,
+      "matched": 1165,
+      "recall_percent": 97.81696053736356
+    }
+  },
+  "overall": {
+    "matched": 6993,
+    "predicted": 8220,
+    "truth": 8274,
+    "unmatched_fp_events": 1227,
+    "event_f1_iou05_percent": 84.79447071662423
+  },
+  "boundary_localization_error": {
+    "available": false,
+    "reason": "The frozen native20 evaluation protocol does not define a boundary MAE."
+  },
+  "event_error_diagnosis": {
+    "matched": 6993,
+    "predicted": 8220,
+    "truth": 8274,
+    "unmatched_predictions": 1227,
+    "missed_truth": 1281,
+    "unmatched_pred_no_truth_overlap": 399,
+    "unmatched_pred_with_truth_overlap": 828,
+    "unmatched_pred_overlap_below_iou_threshold": 828,
+    "unmatched_pred_eligible_but_unmatched": 0,
+    "truth_with_multiple_overlapping_predictions": 220,
+    "prediction_with_multiple_overlapping_truths": 317
+  },
+  "dev_loss": 0.18183539087982242,
+  "median_inference_ms": 7.584132254123688,
+  "parameter_breakdown": {
+    "total": 1412426,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 116929
+  },
+  "inference_device": "cuda",
+  "training_seconds": 2359.792250983417,
+  "training_peak_reserved_mib": 1922.0
+}

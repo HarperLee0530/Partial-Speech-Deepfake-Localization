@@ -1,0 +1,7 @@
+{
+  "schema": "lps20_external_test_open_v1",
+  "frozen_dev_sha256": "494bf158247191b196fd65182a49018d7fe2b54e38cfb3b2c5ae961595fe719d",
+  "test_summary_sha256": "168a13a84f7c5a7de868b7a94ea8e32c7a4163f20884329bbbe116af83b397f0",
+  "threshold_recalibration": false,
+  "model_selection_after_eval": false
+}

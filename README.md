@@ -87,6 +87,27 @@ PS 阈值时：
 这是明显的负向跨域结果，说明 PS 上学到的阈值和声学先验不能直接迁移到 LPS；
 不能据此宣称可靠泛化。详细报告见 `reports/LPS_GENERALIZATION_20261125/`。
 
+### LPS 内部重训练实验
+
+另外按说话人和来源组隔离重新划分 LPS，并在目标域 Train/Dev/Test 上从头训练
+G2、A、B0 和 B1。单 seed Test 结果：
+
+| 方法 | Event-F1@0.5 | Real-duration FPR |
+|---|---:|---:|
+| G2-only | 70.5435 | 3.4528 |
+| A | 66.5635 | 11.9316 |
+| B0 | 68.2748 | 6.6197 |
+| B1 | 68.0422 | 9.0946 |
+| B1+REBR | 68.0422 | 9.0946 |
+
+B1+REBR 在 DEV 上没有找到满足 5% FPR 且优于 B1 的修正 epoch，按预设规则回退
+到 epoch 0。该实验只有一个 seed，且 LPS Test 不含 0–40 ms 事件，不能据此判断
+短事件能力或普遍优越性。详细报告见
+`reports/LPS_EXTERNAL_RETRAIN_20261126/`。
+
+最终报告使用的全部指标、逐 seed 文件和来源索引集中在
+`reports/COMPLETE_METRICS_20261130/`。原始音频、WavLM 权重和特征缓存仍不提交。
+
 ## 3. 规范结果目录
 
 服务器结果统一保留在：
@@ -98,6 +119,7 @@ results/csrpb_full_20261125  # B1
 results/rebr_b1_full_20261125 # B1 + REBR
 results/lps_generalization_20261125 # PS→LPS frozen evaluation
 results/rebr_full/           # A/B + REBR
+reports/COMPLETE_METRICS_20261130/ # 最终报告完整指标与来源索引
 ```
 
 历史结果目录不删除、不覆盖，也不与新基线混合计算提升幅度。

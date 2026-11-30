@@ -1,0 +1,23 @@
+{
+  "epoch": 19,
+  "threshold": 3.4391882419586186,
+  "event_f1_iou05_percent": 77.78730703259005,
+  "real_fpr_percent": 4.9995631025543945,
+  "status": "complete",
+  "method": "B1",
+  "method_name": "Local cross-attention with CS-RPB",
+  "seed": 666,
+  "trained_epochs": 20,
+  "checkpoint_sha256": "c9ea548df239e9ae1536aba6247db0cc237b500fa9d83eb46602474e68ee5747",
+  "protocol_sha256": "08cc0679d69d8891658f6dc3a2a6593e63b2bb064c9b23508efb022bf3d5e2f8",
+  "history_sha256": "865e677c4d9658b44d099c89262ed1625af7135acc368d2b2258b7f00b80d69f",
+  "parameter_breakdown": {
+    "total": 1412706,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 117209
+  },
+  "total_seconds": 1116.9382156059146,
+  "gpu_peak_reserved_mib": 1858.0,
+  "eval_read": false
+}

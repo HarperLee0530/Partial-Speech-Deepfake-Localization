@@ -1,0 +1,1958 @@
+[
+  {
+    "epoch": 0,
+    "loss": null,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.009081147611141205
+  },
+  {
+    "epoch": 1,
+    "loss": 1.093967600689306,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 80.59570740254051,
+        "main_mask_event_f1_iou075": 73.67498904949628,
+        "main_mask_event_f1_iou09": 64.82698204117389,
+        "event_precision_iou05": 81.77777777777777,
+        "event_recall_iou05": 79.44732297063904,
+        "duration_f1": 94.26881124052504,
+        "frame_f1": 94.26881124052504,
+        "duration_recall": 92.06789081574173,
+        "real_duration_fpr": 6.052485946465501,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 188.2201716935225,
+        "short_fp_per_hour": 46.825506128632426,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 54,
+            "recall": 67.5
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 199,
+            "recall": 72.89377289377289
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 171,
+            "recall": 77.72727272727273
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 482,
+            "recall": 87.47731397459165
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 78.73070325900514,
+          "candidate_event_f1_iou075": 72.12692967409949,
+          "candidate_event_f1_iou09": 62.77873070325901,
+          "event_precision_iou05": 78.19420783645656,
+          "event_recall_iou05": 79.27461139896373,
+          "duration_f1": 94.26881124052504,
+          "frame_f1": 94.26881124052504,
+          "duration_recall": 92.06789081574173,
+          "real_duration_fpr": 6.052485946465501,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 235.04567782215491,
+          "short_fp_per_hour": 65.18844970848828,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 200,
+              "recall": 73.26007326007326
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 170,
+              "recall": 77.27272727272727
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 479,
+              "recall": 86.9328493647913
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.009513668715953827
+  },
+  {
+    "epoch": 2,
+    "loss": 0.9300151583436248,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 81.89116859946476,
+        "main_mask_event_f1_iou075": 73.41659232827833,
+        "main_mask_event_f1_iou09": 64.58519179304193,
+        "event_precision_iou05": 84.68634686346863,
+        "event_recall_iou05": 79.27461139896373,
+        "duration_f1": 94.3767767767768,
+        "frame_f1": 94.3767767767768,
+        "duration_recall": 92.52007756258783,
+        "real_duration_fpr": 6.576762881193025,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 152.41243171280357,
+        "short_fp_per_hour": 23.871826653812608,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 53,
+            "recall": 66.25
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 169,
+            "recall": 76.81818181818181
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 488,
+            "recall": 88.56624319419238
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 79.84562607204117,
+          "candidate_event_f1_iou075": 71.95540308747856,
+          "candidate_event_f1_iou09": 62.692967409948544,
+          "event_precision_iou05": 79.3015332197615,
+          "event_recall_iou05": 80.3972366148532,
+          "duration_f1": 94.3767767767768,
+          "frame_f1": 94.3767767767768,
+          "duration_recall": 92.52007756258783,
+          "real_duration_fpr": 6.576762881193025,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 223.1097644952486,
+          "short_fp_per_hour": 37.6440343387045,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 206,
+              "recall": 75.45787545787546
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 172,
+              "recall": 78.18181818181819
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 485,
+              "recall": 88.02177858439201
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.010175012052059174
+  },
+  {
+    "epoch": 3,
+    "loss": 0.8015011053580743,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 81.9919964428635,
+        "main_mask_event_f1_iou075": 74.25522454424188,
+        "main_mask_event_f1_iou09": 65.36238328145842,
+        "event_precision_iou05": 84.5096241979835,
+        "event_recall_iou05": 79.62003454231433,
+        "duration_f1": 94.37688690025138,
+        "frame_f1": 94.37688690025138,
+        "duration_recall": 92.39682527221484,
+        "real_duration_fpr": 6.320449713104011,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 155.16687324978196,
+        "short_fp_per_hour": 25.708121011798195,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 53,
+            "recall": 66.25
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 198,
+            "recall": 72.52747252747253
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 169,
+            "recall": 76.81818181818181
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 489,
+            "recall": 88.74773139745916
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 79.7598627787307,
+          "candidate_event_f1_iou075": 72.21269296740995,
+          "candidate_event_f1_iou09": 62.86449399656947,
+          "event_precision_iou05": 79.21635434412266,
+          "event_recall_iou05": 80.31088082901555,
+          "duration_f1": 94.37688690025138,
+          "frame_f1": 94.37688690025138,
+          "duration_recall": 92.39682527221484,
+          "real_duration_fpr": 6.320449713104011,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 224.0279116742414,
+          "short_fp_per_hour": 38.56218151769729,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 205,
+              "recall": 75.0915750915751
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 172,
+              "recall": 78.18181818181819
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 485,
+              "recall": 88.02177858439201
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.008059024810791016
+  },
+  {
+    "epoch": 4,
+    "loss": 0.7453186475224309,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 82.16503992901508,
+        "main_mask_event_f1_iou075": 74.8890860692103,
+        "main_mask_event_f1_iou09": 66.8145519077196,
+        "event_precision_iou05": 84.48905109489051,
+        "event_recall_iou05": 79.96545768566494,
+        "duration_f1": 94.3837615885542,
+        "frame_f1": 94.3837615885542,
+        "duration_recall": 92.39132994716637,
+        "real_duration_fpr": 6.282585267818138,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 156.08502042877475,
+        "short_fp_per_hour": 27.544415369783778,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 54,
+            "recall": 67.5
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 203,
+            "recall": 74.35897435897436
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 168,
+            "recall": 76.36363636363636
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 488,
+            "recall": 88.56624319419238
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 79.58833619210978,
+          "candidate_event_f1_iou075": 72.38421955403088,
+          "candidate_event_f1_iou09": 63.7221269296741,
+          "event_precision_iou05": 79.04599659284497,
+          "event_recall_iou05": 80.13816925734024,
+          "duration_f1": 94.3837615885542,
+          "frame_f1": 94.3837615885542,
+          "duration_recall": 92.39132994716637,
+          "real_duration_fpr": 6.282585267818138,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 225.864206032227,
+          "short_fp_per_hour": 43.15291741266125,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 205,
+              "recall": 75.0915750915751
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 171,
+              "recall": 77.72727272727273
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 484,
+              "recall": 87.84029038112523
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.009278543293476105
+  },
+  {
+    "epoch": 5,
+    "loss": 0.7001255189443564,
+    "metrics": {
+      "R0": {
+        "main_mask_event_f1_iou05": 77.78730703259005,
+        "main_mask_event_f1_iou075": 69.21097770154374,
+        "main_mask_event_f1_iou09": 54.20240137221269,
+        "event_precision_iou05": 77.25724020442931,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.70203187785168,
+        "frame_f1": 93.70203187785168,
+        "duration_recall": 90.52605961642632,
+        "real_duration_fpr": 4.9995631025543945,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 245.14529679107562,
+        "short_fp_per_hour": 92.73286507827206,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 166,
+            "recall": 75.45454545454545
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.78730703259005,
+          "candidate_event_f1_iou075": 69.21097770154374,
+          "candidate_event_f1_iou09": 54.20240137221269,
+          "event_precision_iou05": 77.25724020442931,
+          "event_recall_iou05": 78.32469775474956,
+          "duration_f1": 93.70203187785168,
+          "frame_f1": 93.70203187785168,
+          "duration_recall": 90.52605961642632,
+          "real_duration_fpr": 4.9995631025543945,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 245.14529679107562,
+          "short_fp_per_hour": 92.73286507827206,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R1": {
+        "main_mask_event_f1_iou05": 78.1896551724138,
+        "main_mask_event_f1_iou075": 70.77586206896552,
+        "main_mask_event_f1_iou09": 58.44827586206897,
+        "event_precision_iou05": 78.05507745266782,
+        "event_recall_iou05": 78.32469775474956,
+        "duration_f1": 93.93685386979604,
+        "frame_f1": 93.93685386979604,
+        "duration_recall": 91.05675100682204,
+        "real_duration_fpr": 5.215099175720154,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 234.12753064316212,
+        "short_fp_per_hour": 79.87880457237296,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 13,
+            "recall": 44.827586206896555
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 55,
+            "recall": 68.75
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 195,
+            "recall": 71.42857142857143
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 165,
+            "recall": 75.0
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 478,
+            "recall": 86.7513611615245
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 77.87307032590051,
+          "candidate_event_f1_iou075": 70.41166380789022,
+          "candidate_event_f1_iou09": 58.06174957118353,
+          "event_precision_iou05": 77.34241908006814,
+          "event_recall_iou05": 78.41105354058722,
+          "duration_f1": 93.93685386979604,
+          "frame_f1": 93.93685386979604,
+          "duration_recall": 91.05675100682204,
+          "real_duration_fpr": 5.215099175720154,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 244.22714961208285,
+          "short_fp_per_hour": 86.3058348253225,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 13,
+              "recall": 44.827586206896555
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 195,
+              "recall": 71.42857142857143
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 166,
+              "recall": 75.45454545454545
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 478,
+              "recall": 86.7513611615245
+            }
+          }
+        }
+      },
+      "R2": {
+        "main_mask_event_f1_iou05": 82.27454464682363,
+        "main_mask_event_f1_iou075": 74.54464682363394,
+        "main_mask_event_f1_iou09": 66.45935139937805,
+        "event_precision_iou05": 84.72095150960659,
+        "event_recall_iou05": 79.96545768566494,
+        "duration_f1": 94.38259921080491,
+        "frame_f1": 94.38259921080491,
+        "duration_recall": 92.38426452924689,
+        "real_duration_fpr": 6.272390994087322,
+        "fully_genuine_false_alarm_recording_rate": 5.0,
+        "fully_genuine_recordings": 120,
+        "fully_genuine_alarm_recordings": 6,
+        "unmatched_fp_per_hour": 153.33057889179636,
+        "short_fp_per_hour": 27.544415369783778,
+        "event_bins": {
+          "0_40ms": {
+            "truth": 0,
+            "matched": 0,
+            "recall": 0.0
+          },
+          "40_80ms": {
+            "truth": 5,
+            "matched": 1,
+            "recall": 20.0
+          },
+          "80_160ms": {
+            "truth": 29,
+            "matched": 12,
+            "recall": 41.37931034482759
+          },
+          "160_320ms": {
+            "truth": 80,
+            "matched": 54,
+            "recall": 67.5
+          },
+          "320_640ms": {
+            "truth": 273,
+            "matched": 202,
+            "recall": 73.99267399267399
+          },
+          "640_1000ms": {
+            "truth": 220,
+            "matched": 168,
+            "recall": 76.36363636363636
+          },
+          "gt_1000ms": {
+            "truth": 551,
+            "matched": 489,
+            "recall": 88.74773139745916
+          }
+        },
+        "candidates_only": {
+          "candidate_event_f1_iou05": 79.67409948542024,
+          "candidate_event_f1_iou075": 72.29845626072041,
+          "candidate_event_f1_iou09": 63.7221269296741,
+          "event_precision_iou05": 79.13117546848382,
+          "event_recall_iou05": 80.22452504317789,
+          "duration_f1": 94.38259921080491,
+          "frame_f1": 94.38259921080491,
+          "duration_recall": 92.38426452924689,
+          "real_duration_fpr": 6.272390994087322,
+          "fully_genuine_false_alarm_recording_rate": 5.0,
+          "fully_genuine_recordings": 120,
+          "fully_genuine_alarm_recordings": 6,
+          "unmatched_fp_per_hour": 224.9460588532342,
+          "short_fp_per_hour": 41.31662305467567,
+          "event_bins": {
+            "0_40ms": {
+              "truth": 0,
+              "matched": 0,
+              "recall": 0.0
+            },
+            "40_80ms": {
+              "truth": 5,
+              "matched": 1,
+              "recall": 20.0
+            },
+            "80_160ms": {
+              "truth": 29,
+              "matched": 12,
+              "recall": 41.37931034482759
+            },
+            "160_320ms": {
+              "truth": 80,
+              "matched": 55,
+              "recall": 68.75
+            },
+            "320_640ms": {
+              "truth": 273,
+              "matched": 205,
+              "recall": 75.0915750915751
+            },
+            "640_1000ms": {
+              "truth": 220,
+              "matched": 171,
+              "recall": 77.72727272727273
+            },
+            "gt_1000ms": {
+              "truth": 551,
+              "matched": 485,
+              "recall": 88.02177858439201
+            }
+          }
+        }
+      }
+    },
+    "r2_fallback": 0,
+    "dev_correction_inference_seconds": 0.009324826300144196
+  }
+]

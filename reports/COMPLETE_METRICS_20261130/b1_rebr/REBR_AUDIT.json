@@ -1,0 +1,46 @@
+{
+  "schema": "ps20_rebr_full_audit_v1",
+  "methods": {
+    "B1_666": {
+      "training_source": "Same detector predictions on 6345 train UIDs; non-OOF. The detector was trained on the full official TRAIN split.",
+      "r0_reconstructed_original_mask": true,
+      "fixed_threshold": -0.5748043060302733,
+      "frozen_checkpoint_sha256": "9798722bb7975a49934f80c31b463d9ad0528acb5e828badf5187ed122c4fa1a",
+      "checkpoint_sha256": "9798722bb7975a49934f80c31b463d9ad0528acb5e828badf5187ed122c4fa1a",
+      "eval_open_after_dev_freeze": true,
+      "checkpoint_unchanged_at_eval": true,
+      "threshold_recalibration": false,
+      "model_selection_after_eval": false,
+      "candidate_count_preserved": true,
+      "eval_summary_present": true
+    },
+    "B1_667": {
+      "training_source": "Same detector predictions on 6345 train UIDs; non-OOF. The detector was trained on the full official TRAIN split.",
+      "r0_reconstructed_original_mask": true,
+      "fixed_threshold": -0.2021164298057556,
+      "frozen_checkpoint_sha256": "9c31e6e24e4e35a79e05a00e0b38a38a1ee22806354974b35651bedc69b9b071",
+      "checkpoint_sha256": "9c31e6e24e4e35a79e05a00e0b38a38a1ee22806354974b35651bedc69b9b071",
+      "eval_open_after_dev_freeze": true,
+      "checkpoint_unchanged_at_eval": true,
+      "threshold_recalibration": false,
+      "model_selection_after_eval": false,
+      "candidate_count_preserved": true,
+      "eval_summary_present": true
+    },
+    "B1_668": {
+      "training_source": "Same detector predictions on 6345 train UIDs; non-OOF. The detector was trained on the full official TRAIN split.",
+      "r0_reconstructed_original_mask": true,
+      "fixed_threshold": -0.5488131642341613,
+      "frozen_checkpoint_sha256": "3d91bd5fb4482081e89168408cdeee451f8de9fe7c69b13783626d980f4cceea",
+      "checkpoint_sha256": "3d91bd5fb4482081e89168408cdeee451f8de9fe7c69b13783626d980f4cceea",
+      "eval_open_after_dev_freeze": true,
+      "checkpoint_unchanged_at_eval": true,
+      "threshold_recalibration": false,
+      "model_selection_after_eval": false,
+      "candidate_count_preserved": true,
+      "eval_summary_present": true
+    }
+  },
+  "train_source_non_oof": true,
+  "passed": true
+}

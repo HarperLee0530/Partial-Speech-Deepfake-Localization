@@ -1,0 +1,21 @@
+{
+  "epoch": 20,
+  "threshold": 2.749022722244263,
+  "event_f1_iou05_percent": 73.23556370302475,
+  "real_fpr_percent": 4.999563102554381,
+  "status": "complete",
+  "method": "G2",
+  "seed": 666,
+  "trained_epochs": 20,
+  "checkpoint_sha256": "65f698b1270cb66b756eb23f7fc5f0e6ca6763103ad945c051bb56279baed9ab",
+  "protocol_sha256": "a5953139b6baf621acde04bc49f694cf73c8c905d9073af3a866047ff49a37ab",
+  "history_sha256": "ce27af3c019305993ef1bf6c08686c3fe1b90d57a5af31968c101492726abe14",
+  "parameter_breakdown": {
+    "total": 1278806,
+    "backbone": 1270004,
+    "adapter": 8802
+  },
+  "total_seconds": 914.5246789976954,
+  "gpu_peak_reserved_mib": 1652.0,
+  "eval_read": false
+}

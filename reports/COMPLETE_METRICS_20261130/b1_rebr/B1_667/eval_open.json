@@ -1,0 +1,7 @@
+{
+  "frozen_dev_sha256": "e57fb790843f5ed930477bf71326d1d839f27a53d912e4ef07816e1b8e39749e",
+  "rebr_checkpoint_sha256": "9c31e6e24e4e35a79e05a00e0b38a38a1ee22806354974b35651bedc69b9b071",
+  "eval_audit_sha256": "9bdc7b21bf263750ac4dffac16edd3db8a7223220a253a0ca2479b328015aad6",
+  "threshold_recalibration": false,
+  "model_selection_after_eval": false
+}

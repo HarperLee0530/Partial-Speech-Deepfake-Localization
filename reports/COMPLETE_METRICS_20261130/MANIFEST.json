@@ -1,0 +1,24 @@
+{
+  "schema": "ps20_complete_metrics_publish_v1",
+  "created": "2026-11-30",
+  "source_base_commit": "a555880111d5d269888e6cd8a4d57f2c064454bc",
+  "purpose": "Publish all machine-readable metrics used by the final PS/LPS reports",
+  "contains_raw_audio": false,
+  "contains_wavlm_weights": false,
+  "contains_feature_cache": false,
+  "contains_model_weights": false,
+  "sections": {
+    "baselines_5seed": "M/W0/G2/A five-seed DEV and EVAL metrics",
+    "b1_csrpb": "B1 three-seed DEV/EVAL, attention bias, latency and audit metrics",
+    "b1_rebr": "B1+REBR three-seed DEV/EVAL, R0/R1/R2 and boundary diagnostics",
+    "a_b_historical": "Historical A/B full-run metrics and bootstrap files",
+    "ps_to_lps_zero_shot": "Frozen PS B1/B1+REBR evaluation on LPS",
+    "lps_internal_retrain": "Single-seed G2/A/B0/B1/B1+REBR retraining on a speaker-disjoint LPS split"
+  },
+  "important_notes": [
+    "B1+REBR training uses train predictions from the same detector and is non-OOF.",
+    "LPS zero-shot evaluation reuses PS-Dev thresholds without LPS calibration.",
+    "LPS internal retraining is one seed and its test split has no 0-40ms events.",
+    "LPS internal B1+REBR selected epoch 0 under the DEV FPR constraint and equals B1 on Test."
+  ]
+}

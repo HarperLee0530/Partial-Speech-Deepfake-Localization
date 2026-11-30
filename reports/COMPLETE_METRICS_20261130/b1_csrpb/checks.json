@@ -1,0 +1,181 @@
+{
+  "schema": "ps20_csrpb_pretraining_checks_v1",
+  "source_commit": "882a079f0faa70464a2b352491552db5099a9540",
+  "source_hashes": {
+    "pilot_model.py": "2ec88e5e7564d096513a249517b68ca37bde7e9f7397c01d89ed14948bd7f190",
+    "pilot_train.py": "50f460080fd135940f321cd0dc9497eccdd4bd4744ec9d3741fe93b9f2498c60",
+    "pilot_evaluate.py": "cc8c7317d52d2e504cee0dac1ac04b6bcbd3b4a243d99395f45086f0041a7d64",
+    "test_evaluate.py": "45fb1d6626dc132dc76285bca8cca235deb4f3d41e681ac0cf35c6d6eaaad529",
+    "reference_pilot_model.py": "392b71c98dfb6b4a328da9aba04901002cdd9ac868449f00a02f105d35e754ca",
+    "salf_model.py": "b16c3ceb460287faf3c655dfb54346a4e9532b94ef0f8aba83d8cb860db73390"
+  },
+  "environment": {
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91002,
+    "device_count": 1,
+    "device_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "cwd": "/root/autodl-tmp/ps20_csrpb_full_20261125"
+  },
+  "parameter_check": {
+    "relative_bias_parameters": 280,
+    "base_total_parameters": 1412426,
+    "b1_total_parameters": 1412706,
+    "difference": 280,
+    "table_shapes": [
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        40
+      ]
+    ]
+  },
+  "relative_index_check": {
+    "scales": [
+      {
+        "factor": 2,
+        "table_length": 10,
+        "first_position": 0,
+        "last_position": 9,
+        "unique_positions": 10,
+        "physical_min_ms": -90,
+        "physical_max_ms": 90
+      },
+      {
+        "factor": 4,
+        "table_length": 20,
+        "first_position": 0,
+        "last_position": 19,
+        "unique_positions": 20,
+        "physical_min_ms": -190,
+        "physical_max_ms": 190
+      },
+      {
+        "factor": 8,
+        "table_length": 40,
+        "first_position": 0,
+        "last_position": 39,
+        "unique_positions": 40,
+        "physical_min_ms": -390,
+        "physical_max_ms": 390
+      }
+    ],
+    "factor8_first_query_same_token_ms": 70,
+    "factor8_last_query_same_token_ms": -70
+  },
+  "b1_initialization": {
+    "666": {
+      "state_sha256": "873419681bea114a20bcc9be858acd66d78dc010864317d6f17924b7d02cfc1f",
+      "bias_keys": [
+        "multi.relative_bias.0",
+        "multi.relative_bias.1",
+        "multi.relative_bias.2"
+      ],
+      "all_bias_zero": true
+    },
+    "667": {
+      "state_sha256": "d4c43bb467d82f49263e9bbd9ce4c7224600ed8acb4d6de27dc8fe958e926fba",
+      "bias_keys": [
+        "multi.relative_bias.0",
+        "multi.relative_bias.1",
+        "multi.relative_bias.2"
+      ],
+      "all_bias_zero": true
+    },
+    "668": {
+      "state_sha256": "cadbfc059fd2054e17ffd03bcc6469e6d0e65693b564b8be0c54435be380e393",
+      "bias_keys": [
+        "multi.relative_bias.0",
+        "multi.relative_bias.1",
+        "multi.relative_bias.2"
+      ],
+      "all_bias_zero": true
+    }
+  },
+  "original_snapshot_equivalence": {
+    "reference_source_sha256": "392b71c98dfb6b4a328da9aba04901002cdd9ac868449f00a02f105d35e754ca",
+    "load": {
+      "missing": [],
+      "unexpected": []
+    },
+    "final_logit_max_abs_difference": 0.0,
+    "attention_max_abs_difference": 0.0
+  },
+  "historical_checkpoint_zero_bias": {
+    "checkpoint_sha256": "273c084f8ae52c9c331e54fcf6ebaa4900f1df9ddc5faea8cc3592e4dac958dd",
+    "missing_keys": [
+      "multi.relative_bias.0",
+      "multi.relative_bias.1",
+      "multi.relative_bias.2"
+    ],
+    "unexpected_keys": [],
+    "final_logit_max_abs_difference": 0.0,
+    "attention_max_abs_difference": 0.0,
+    "bias_gradient_max_abs": [
+      0.00018906188779510558,
+      2.3845583200454712e-05,
+      0.00026854127645492554
+    ],
+    "bias_gradient_all_zero": false
+  },
+  "duplicate_uid_check": {
+    "train_uid_sha256_expected": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+    "dev_uid_sha256_expected": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1"
+  },
+  "attention_mask_checks": {
+    "cuda": {
+      "device": "cuda",
+      "masked_attention_nonzero": 0,
+      "valid_attention_sum_max_error": 1.1920928955078125e-07,
+      "huge_bias_masked_attention_nonzero": 0,
+      "invalid_query_attention_nonzero": 0,
+      "invalid_query_finite": true,
+      "recording_edge_and_fractional_tail": true
+    },
+    "cpu": {
+      "device": "cpu",
+      "masked_attention_nonzero": 0,
+      "valid_attention_sum_max_error": 1.7881393432617188e-07,
+      "huge_bias_masked_attention_nonzero": 0,
+      "invalid_query_attention_nonzero": 0,
+      "invalid_query_finite": true,
+      "recording_edge_and_fractional_tail": true
+    }
+  },
+  "real_data_smoke": {
+    "recordings": 6345,
+    "batch_size": 8,
+    "loss": 1.1068193912506104,
+    "loss_components": {
+      "total": 1.1068193912506104,
+      "main20": 0.6921707987785339,
+      "main160": 0.6906362771987915,
+      "coarse160_aux": 0.6905803084373474,
+      "boundary": 0.6931471824645996,
+      "consistency": 0.0008744927472434938
+    },
+    "bias_gradients_after_first_step": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bias_gradients_finite": true,
+    "resume_loss": 1.144288420677185,
+    "resume_strict_load": true,
+    "state_path": "results/csrpb_full_20261125/real_smoke_state.pt",
+    "state_sha256": "714f92a1a4956352da0b406bbde39b86b22cbc8d52c0247ea0824f2c06d6b7da",
+    "seconds": 0.20978572964668274,
+    "cuda_peak_reserved_mib": 428.0
+  },
+  "status": "passed"
+}

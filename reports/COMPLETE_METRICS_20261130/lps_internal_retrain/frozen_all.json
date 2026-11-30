@@ -1,0 +1,79 @@
+{
+  "schema": "lps20_external_frozen_dev_v1",
+  "evaluation_role": "Exploratory one-seed LPS external retraining; Test unused before this point",
+  "records": {
+    "G2_666": {
+      "method": "G2",
+      "seed": 666,
+      "best_path": "/dev/shm/lps_external_retrain_20261126/runs/baseline/G2_666/best.pt",
+      "checkpoint_sha256": "65f698b1270cb66b756eb23f7fc5f0e6ca6763103ad945c051bb56279baed9ab",
+      "epoch": 20,
+      "threshold": 2.749022722244263,
+      "dev_event_f1_iou05_percent": 73.23556370302475,
+      "dev_real_fpr_percent": 4.999563102554381,
+      "parameter_breakdown": {
+        "total": 1278806,
+        "backbone": 1270004,
+        "adapter": 8802
+      },
+      "total_seconds": 914.5246789976954,
+      "training_peak_reserved_mib": 1652.0
+    },
+    "A_666": {
+      "method": "A",
+      "seed": 666,
+      "best_path": "/dev/shm/lps_external_retrain_20261126/runs/pilot/A_666/best.pt",
+      "checkpoint_sha256": "823930b8fc3e8adcfc17bee287b9dc7aa918aa21070b35497231854276adf559",
+      "epoch": 9,
+      "threshold": 4.851119995117188,
+      "dev_event_f1_iou05_percent": 71.98917456021651,
+      "dev_real_fpr_percent": 4.999563102554389,
+      "parameter_breakdown": {
+        "total": 1390093,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 94596
+      },
+      "total_seconds": 1047.1940103247762,
+      "training_peak_reserved_mib": 1830.0
+    },
+    "B0_666": {
+      "method": "B0",
+      "seed": 666,
+      "best_path": "/dev/shm/lps_external_retrain_20261126/runs/pilot/B0_666/best.pt",
+      "checkpoint_sha256": "e1c881fc8c10addf1c7c0469d872c79602a8b9be69a44cabb16abca53284d9bd",
+      "epoch": 3,
+      "threshold": 1.273585081100464,
+      "dev_event_f1_iou05_percent": 73.77938517179024,
+      "dev_real_fpr_percent": 4.9995631025543945,
+      "parameter_breakdown": {
+        "total": 1412426,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 116929
+      },
+      "total_seconds": 1087.7273591831326,
+      "training_peak_reserved_mib": 1858.0
+    },
+    "B1_666": {
+      "method": "B1",
+      "seed": 666,
+      "best_path": "/dev/shm/lps_external_retrain_20261126/runs/pilot/B1_666/best.pt",
+      "checkpoint_sha256": "c9ea548df239e9ae1536aba6247db0cc237b500fa9d83eb46602474e68ee5747",
+      "epoch": 19,
+      "threshold": 3.4391882419586186,
+      "dev_event_f1_iou05_percent": 77.78730703259005,
+      "dev_real_fpr_percent": 4.9995631025543945,
+      "parameter_breakdown": {
+        "total": 1412706,
+        "salf_and_backbone": 1270004,
+        "adapter": 25493,
+        "multi_scale": 117209
+      },
+      "total_seconds": 1116.9382156059146,
+      "training_peak_reserved_mib": 1858.0
+    }
+  },
+  "eval_read": false,
+  "calibration": "LPS Dev only"
+}

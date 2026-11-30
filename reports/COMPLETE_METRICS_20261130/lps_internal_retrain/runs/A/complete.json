@@ -1,0 +1,23 @@
+{
+  "epoch": 9,
+  "threshold": 4.851119995117188,
+  "event_f1_iou05_percent": 71.98917456021651,
+  "real_fpr_percent": 4.999563102554389,
+  "status": "complete",
+  "method": "A",
+  "method_name": "Dynamic multi-scale weighting",
+  "seed": 666,
+  "trained_epochs": 20,
+  "checkpoint_sha256": "823930b8fc3e8adcfc17bee287b9dc7aa918aa21070b35497231854276adf559",
+  "protocol_sha256": "1b95fab61c8f6dd399165b57d9650e052764430ffdfaad59bb495c54abcb75f2",
+  "history_sha256": "efd4dee7ce151a1f0b0f710f386607d3c97ad6cefb54b90a73f999f74ad016ae",
+  "parameter_breakdown": {
+    "total": 1390093,
+    "salf_and_backbone": 1270004,
+    "adapter": 25493,
+    "multi_scale": 94596
+  },
+  "total_seconds": 1047.1940103247762,
+  "gpu_peak_reserved_mib": 1830.0,
+  "eval_read": false
+}

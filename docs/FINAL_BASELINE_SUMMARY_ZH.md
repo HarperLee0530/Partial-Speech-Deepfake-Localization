@@ -109,11 +109,42 @@ B1+REBR 在三个 seed 上分别提高 Event-F1 `+0.2749 / +0.2456 / +0.0976`
 个百分点，但绝对性能仍很低，真实语音误报接近一半。当前结论是：PS 模型不能
 直接泛化到 LPS，必须进行目标域适配或重新训练。
 
-## 8. 规范结果入口
+## 8. LPS 内部重训练的单 seed 外部实验
+
+为区分“PS 模型直接迁移”与“同一结构在 LPS 本地重训”，额外按说话人和来源组
+隔离重新划分了 LPS，并在 Train/Dev/Test 上从头训练 G2、A、B0、B1。Test 不参与
+epoch、阈值或结构选择。
+
+| LPS Test | Event-F1@0.5 | Precision | Recall | Real-duration FPR |
+|---|---:|---:|---:|---:|
+| G2-only | 70.5435 | 79.1463 | 63.6275 | 3.4528 |
+| A | 66.5635 | 70.2614 | 63.2353 | 11.9316 |
+| B0 | 68.2748 | 73.3935 | 63.8235 | 6.6197 |
+| B1 | 68.0422 | 66.6353 | 69.5098 | 9.0946 |
+| B1+REBR | 68.0422 | 66.6353 | 69.5098 | 9.0946 |
+
+这是单 seed 结果。G2-only 在该划分上的总体 Event-F1 和误报控制更好；B1 提高了
+召回但精确率和 FPR 变差。B1+REBR 在 DEV 上没有找到满足 5% FPR 且优于原 B1 的
+修正 epoch，按规则回退到 epoch 0，因此 Test 与 B1 相同。LPS Test 没有 0–40 ms
+事件，40–80 ms 只有 7 个事件，本实验不能用于判断短事件优势。
+
+## 9. 完整指标发布入口
+
+最终报告需要的逐 seed、DEV/EVAL 汇总、冻结阈值、时长分桶、REBR 修正前后、
+PS→LPS 和 LPS 内部重训练指标统一收录在：
+
+- `reports/COMPLETE_METRICS_20261130/`
+- `reports/COMPLETE_METRICS_20261130/FINAL_RESULTS.csv`
+
+该目录不包含原始音频、WavLM 权重或特征缓存。
+
+## 10. 规范结果入口
 
 - 五 seed 基线：`reports/BASELINES_5SEED_20261125/`
 - B1 最终结果：`results/csrpb_full_20261125/`
 - B1+REBR：`results/rebr_b1_full_20261125/`
 - LPS：`results/lps_generalization_20261125/`
+- LPS 内部重训练：`reports/LPS_EXTERNAL_RETRAIN_20261126/`
+- 完整指标发布包：`reports/COMPLETE_METRICS_20261130/`
 - A/B 历史结果：`results/full_ab/`
 - REBR：`results/rebr_full/`

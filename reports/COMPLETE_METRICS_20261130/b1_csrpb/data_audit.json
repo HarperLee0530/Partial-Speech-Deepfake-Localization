@@ -1,0 +1,159 @@
+{
+  "schema": "ps20_csrpb_data_audit_v1",
+  "splits": {
+    "train": {
+      "recordings": 6345,
+      "roles": {
+        "train_detector": 5076,
+        "train_edit": 1269
+      },
+      "uid_order_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+      "labels20_sha256": "97ffc5bb4dae6a955ab5cab4967a0e8c06b720a0e4800458200532cb2f159d63",
+      "labels160_derived_sha256": "fbb32adb0f677bcbf4597f67240b51986b0ca451fa6bdc0dea23a083d5fac931",
+      "label_value_domain": [
+        0,
+        1
+      ],
+      "label_direction": "1=fake, 0=real after official 1=real conversion",
+      "event_counts_by_duration": {
+        "0_40": 8093,
+        "160_320": 2597,
+        "320_640": 2933,
+        "40_80": 870,
+        "640_1000": 1542,
+        "80_160": 1280,
+        "gt_1000": 3149
+      },
+      "total_fake_20ms_frames": 482732,
+      "total_valid_20ms_frames": 1088513,
+      "fractional_final_20ms_cells": 6325,
+      "label_length_violations": 0,
+      "audio_header_records_verified_in_existing_audit": 6345,
+      "labels160_source": "any(fake) over each eight-frame group of the same native20 labels"
+    },
+    "dev": {
+      "recordings": 2484,
+      "roles": {
+        "dev": 2484
+      },
+      "uid_order_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+      "labels20_sha256": "30f5daae76de8a7413d94a453e3f585727b48de8f4870884ce30162cf8263e6c",
+      "labels160_derived_sha256": "d9ab9bbcfb2887e60b66e104f9b7831306f8d4e515d0e80a06c2bb4cfc5a1676",
+      "label_value_domain": [
+        0,
+        1
+      ],
+      "label_direction": "1=fake, 0=real after official 1=real conversion",
+      "event_counts_by_duration": {
+        "0_40": 3353,
+        "160_320": 1095,
+        "320_640": 1172,
+        "40_80": 336,
+        "640_1000": 626,
+        "80_160": 501,
+        "gt_1000": 1191
+      },
+      "total_fake_20ms_frames": 190891,
+      "total_valid_20ms_frames": 434150,
+      "fractional_final_20ms_cells": 2476,
+      "label_length_violations": 0,
+      "audio_header_records_verified_in_existing_audit": 2484,
+      "labels160_source": "any(fake) over each eight-frame group of the same native20 labels"
+    },
+    "eval": {
+      "recordings": 3562,
+      "roles": {
+        "eval": 3562
+      },
+      "uid_order_sha256": "203792d5718e75e54614ad005386a3037cd9ddb83dd6dc7a93266dfc9c4252b1",
+      "labels20_sha256": "1ca402a5f33978c6b522553e0b075a134ef6b2248207f1d0f9450031cb6f3d82",
+      "labels160_derived_sha256": "f05611d367b7f306d25630e048c86a7fc83bb186f3b0b44b7b9622896610de46",
+      "label_value_domain": [
+        0,
+        1
+      ],
+      "label_direction": "1=fake, 0=real after official 1=real conversion",
+      "event_counts_by_duration": {
+        "0_40": 5596,
+        "160_320": 959,
+        "320_640": 1345,
+        "40_80": 526,
+        "640_1000": 832,
+        "80_160": 613,
+        "gt_1000": 1556
+      },
+      "total_fake_20ms_frames": 233715,
+      "total_valid_20ms_frames": 603050,
+      "fractional_final_20ms_cells": 3553,
+      "label_length_violations": 0,
+      "audio_header_records_verified_in_existing_audit": 3562,
+      "labels160_source": "any(fake) over each eight-frame group of the same native20 labels"
+    }
+  },
+  "split_overlaps": {
+    "train_dev": 0,
+    "train_eval": 0,
+    "dev_eval": 0
+  },
+  "uses_lps": false,
+  "uses_train_review": false,
+  "eval_used_for_this_audit": "labels and header metadata only; not model selection",
+  "eval_opened_after_frozen_dev": true,
+  "wavlm": {
+    "path": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/work/models/wavlm-base-plus",
+    "sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "expected_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b"
+  },
+  "cache": {
+    "train": {
+      "available": true,
+      "recordings": 6345,
+      "uid_order_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+      "labels20_sha256": "97ffc5bb4dae6a955ab5cab4967a0e8c06b720a0e4800458200532cb2f159d63",
+      "labels20_matches_audit": true,
+      "labels160_derived_sha256_matches_audit": true,
+      "features_sha256": "9954b141261bd99aa508ee89de11cdfecd279e5b814d7515aa10be38ca2b4643",
+      "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "reference_complete_sha256": "5f7a94cdd403c693eadbfae6e49090c64f8498aeff4df801f2ff3cc712d34b38",
+      "layers_complete_sha256": "fa3a01c39c2b4854e01559c53e624958c6862c9cafb838b6bed3578d71338b41",
+      "effective_20ms_frames": 1088513
+    },
+    "dev": {
+      "available": true,
+      "recordings": 2484,
+      "uid_order_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+      "labels20_sha256": "30f5daae76de8a7413d94a453e3f585727b48de8f4870884ce30162cf8263e6c",
+      "labels20_matches_audit": true,
+      "labels160_derived_sha256_matches_audit": true,
+      "features_sha256": "a6a1b977b6e7afee99a0650c7d24cd803ef3a2ea23486ac7b73653fb7351ef5d",
+      "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "reference_complete_sha256": "1a0fe4aefaa9c4bceecf6822666ddc45f91e4df88c148474fb07f595979b1129",
+      "layers_complete_sha256": "66994bd07f915db3bb543f8bd7ee2b34c255da899401e16c95c014beacbc7497",
+      "effective_20ms_frames": 434150
+    },
+    "eval": {
+      "available": true,
+      "recordings": 3562,
+      "uid_order_sha256": "203792d5718e75e54614ad005386a3037cd9ddb83dd6dc7a93266dfc9c4252b1",
+      "labels20_sha256": "1ca402a5f33978c6b522553e0b075a134ef6b2248207f1d0f9450031cb6f3d82",
+      "labels20_matches_audit": true,
+      "labels160_derived_sha256_matches_audit": true,
+      "features_sha256": "44bbce4a39910aa1fd2ed376d3026a91744bcef720a1b837e3e49fb4d7ba15b4",
+      "model_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "reference_complete_sha256": "85a4ffe7d0fa97714c43736ab57cd49ef571ef0044952cd71b3286038dcaf600",
+      "layers_complete_sha256": "9e1afceb3d888ef675939a639a59335d536d0bffdc16c79c2589f17aeef6ffa1",
+      "effective_20ms_frames": 603050
+    }
+  },
+  "source_hashes": {
+    "full_sample_audit": "7049630a37ba7a8321eb89830415da79ff294e2339bb150e20b8dd2d77519470",
+    "full_build_audit": "8a9bd27d355c537cb0f9ec91041a6f8688d59c9e9b191056c6034dd7ad0899b4",
+    "eval_sample_audit": "c8089d88f3c1e6a97b0644d033469c7a146b54efb86269835b92ab72551a5ff0",
+    "eval_build_audit": "9bdc7b21bf263750ac4dffac16edd3db8a7223220a253a0ca2479b328015aad6"
+  },
+  "passed": true
+}
