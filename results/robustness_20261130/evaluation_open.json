@@ -1,0 +1,14 @@
+{
+  "schema": "ps20_robustness_evaluation_open_v1",
+  "conditions": [
+    "clean",
+    "noise20",
+    "noise10",
+    "mp3_128",
+    "mp3_64"
+  ],
+  "sample_size": 300,
+  "threshold_recalibration": false,
+  "checkpoint_selection": false,
+  "test_samples_used_for_selection": false
+}

@@ -128,7 +128,25 @@ epoch、阈值或结构选择。
 修正 epoch，按规则回退到 epoch 0，因此 Test 与 B1 相同。LPS Test 没有 0–40 ms
 事件，40–80 ms 只有 7 个事件，本实验不能用于判断短事件优势。
 
-## 9. 完整指标发布入口
+## 9. 声学扰动鲁棒性
+
+从完整 PS EVAL 中按录音伪造类型和最短原生 20 ms 伪造事件时长分层固定抽取
+300 条，使用 W0、B1、B1+REBR 的 seed 666 冻结 checkpoint 和阈值评价 Clean、
+噪声与 MP3 条件。
+
+| 条件 | W0 Event-F1 | B1 Event-F1 | B1+REBR Event-F1 |
+|---|---:|---:|---:|
+| Clean | 72.1327 | 73.7219 | 74.2035 |
+| Noise 20 dB | 60.3129 | 61.7131 | 62.2798 |
+| Noise 10 dB | 50.5112 | 46.5877 | 47.5000 |
+| MP3 128 kbps | 72.6014 | 73.6950 | 74.1886 |
+| MP3 64 kbps | 72.8261 | 72.8953 | 72.8210 |
+
+Clean、20 dB 噪声和 MP3 128 kbps 下最终模型最高；10 dB 噪声下 W0 反转超过
+B1/B1+REBR，说明强噪声下自主模块的稳定性不足。该 300 条子集只用于鲁棒性分析，
+不能替代正式全量 EVAL。详细报告见 `reports/ROBUSTNESS_20261130/`。
+
+## 10. 完整指标发布入口
 
 最终报告需要的逐 seed、DEV/EVAL 汇总、冻结阈值、时长分桶、REBR 修正前后、
 PS→LPS 和 LPS 内部重训练指标统一收录在：
@@ -138,13 +156,14 @@ PS→LPS 和 LPS 内部重训练指标统一收录在：
 
 该目录不包含原始音频、WavLM 权重或特征缓存。
 
-## 10. 规范结果入口
+## 11. 规范结果入口
 
 - 五 seed 基线：`reports/BASELINES_5SEED_20261125/`
 - B1 最终结果：`results/csrpb_full_20261125/`
 - B1+REBR：`results/rebr_b1_full_20261125/`
 - LPS：`results/lps_generalization_20261125/`
 - LPS 内部重训练：`reports/LPS_EXTERNAL_RETRAIN_20261126/`
+- 声学扰动鲁棒性：`reports/ROBUSTNESS_20261130/`
 - 完整指标发布包：`reports/COMPLETE_METRICS_20261130/`
 - A/B 历史结果：`results/full_ab/`
 - REBR：`results/rebr_full/`

@@ -85,3 +85,33 @@ lps_internal_retrain,A,LPS,test,real_duration_fpr,11.9316,,1,LPS Train/Dev/Test 
 lps_internal_retrain,B0,LPS,test,real_duration_fpr,6.6197,,1,LPS Train/Dev/Test retraining,lps_internal_retrain/report/test_comparison.csv
 lps_internal_retrain,B1,LPS,test,real_duration_fpr,9.0946,,1,LPS Train/Dev/Test retraining,lps_internal_retrain/report/test_comparison.csv
 lps_internal_retrain,B1+REBR,LPS,test,real_duration_fpr,9.0946,,1,REBR selected epoch 0,lps_internal_retrain/report/test_comparison.csv
+robustness,W0,PS robustness,clean,event_f1_iou05,72.1327,,1,fixed 300-recording EVAL subset,robustness/clean/w0_metrics.json
+robustness,B1,PS robustness,clean,event_f1_iou05,73.7219,,1,fixed 300-recording EVAL subset,robustness/clean/b1_metrics.json
+robustness,B1+REBR,PS robustness,clean,event_f1_iou05,74.2035,,1,fixed 300-recording EVAL subset,robustness/clean/b1_rebr_metrics.json
+robustness,W0,PS robustness,noise20,event_f1_iou05,60.3129,,1,SNR 20 dB,robustness/noise20/w0_metrics.json
+robustness,B1,PS robustness,noise20,event_f1_iou05,61.7131,,1,SNR 20 dB,robustness/noise20/b1_metrics.json
+robustness,B1+REBR,PS robustness,noise20,event_f1_iou05,62.2798,,1,SNR 20 dB,robustness/noise20/b1_rebr_metrics.json
+robustness,W0,PS robustness,noise10,event_f1_iou05,50.5112,,1,SNR 10 dB,robustness/noise10/w0_metrics.json
+robustness,B1,PS robustness,noise10,event_f1_iou05,46.5877,,1,SNR 10 dB,robustness/noise10/b1_metrics.json
+robustness,B1+REBR,PS robustness,noise10,event_f1_iou05,47.5000,,1,SNR 10 dB,robustness/noise10/b1_rebr_metrics.json
+robustness,W0,PS robustness,mp3_128,event_f1_iou05,72.6014,,1,MP3 128 kbps,robustness/mp3_128/w0_metrics.json
+robustness,B1,PS robustness,mp3_128,event_f1_iou05,73.6950,,1,MP3 128 kbps,robustness/mp3_128/b1_metrics.json
+robustness,B1+REBR,PS robustness,mp3_128,event_f1_iou05,74.1886,,1,MP3 128 kbps,robustness/mp3_128/b1_rebr_metrics.json
+robustness,W0,PS robustness,mp3_64,event_f1_iou05,72.8261,,1,MP3 64 kbps,robustness/mp3_64/w0_metrics.json
+robustness,B1,PS robustness,mp3_64,event_f1_iou05,72.8953,,1,MP3 64 kbps,robustness/mp3_64/b1_metrics.json
+robustness,B1+REBR,PS robustness,mp3_64,event_f1_iou05,72.8210,,1,MP3 64 kbps,robustness/mp3_64/b1_rebr_metrics.json
+robustness,W0,PS robustness,clean,real_duration_fpr,7.9956,,1,fixed 300-recording EVAL subset,robustness/clean/w0_metrics.json
+robustness,B1,PS robustness,clean,real_duration_fpr,6.4836,,1,fixed 300-recording EVAL subset,robustness/clean/b1_metrics.json
+robustness,B1+REBR,PS robustness,clean,real_duration_fpr,6.0934,,1,fixed 300-recording EVAL subset,robustness/clean/b1_rebr_metrics.json
+robustness,W0,PS robustness,noise20,real_duration_fpr,14.8010,,1,SNR 20 dB,robustness/noise20/w0_metrics.json
+robustness,B1,PS robustness,noise20,real_duration_fpr,13.5521,,1,SNR 20 dB,robustness/noise20/b1_metrics.json
+robustness,B1+REBR,PS robustness,noise20,real_duration_fpr,12.9786,,1,SNR 20 dB,robustness/noise20/b1_rebr_metrics.json
+robustness,W0,PS robustness,noise10,real_duration_fpr,29.1063,,1,SNR 10 dB,robustness/noise10/w0_metrics.json
+robustness,B1,PS robustness,noise10,real_duration_fpr,32.2542,,1,SNR 10 dB,robustness/noise10/b1_metrics.json
+robustness,B1+REBR,PS robustness,noise10,real_duration_fpr,30.8966,,1,SNR 10 dB,robustness/noise10/b1_rebr_metrics.json
+robustness,W0,PS robustness,mp3_128,real_duration_fpr,8.0335,,1,MP3 128 kbps,robustness/mp3_128/w0_metrics.json
+robustness,B1,PS robustness,mp3_128,real_duration_fpr,6.9964,,1,MP3 128 kbps,robustness/mp3_128/b1_metrics.json
+robustness,B1+REBR,PS robustness,mp3_128,real_duration_fpr,6.5723,,1,MP3 128 kbps,robustness/mp3_128/b1_rebr_metrics.json
+robustness,W0,PS robustness,mp3_64,real_duration_fpr,8.3234,,1,MP3 64 kbps,robustness/mp3_64/w0_metrics.json
+robustness,B1,PS robustness,mp3_64,real_duration_fpr,7.1480,,1,MP3 64 kbps,robustness/mp3_64/b1_metrics.json
+robustness,B1+REBR,PS robustness,mp3_64,real_duration_fpr,6.7307,,1,MP3 64 kbps,robustness/mp3_64/b1_rebr_metrics.json

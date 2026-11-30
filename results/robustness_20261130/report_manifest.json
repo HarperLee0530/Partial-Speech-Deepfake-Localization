@@ -1,0 +1,7 @@
+{
+  "schema": "ps20_robustness_report_manifest_v1",
+  "sample_audit_sha256": "fa4c273eab40c2621090d3ea14d70e7262a2daa589418e837ba3f51644aed67c",
+  "audio_audit_sha256": "d5b77b9b39116536063aa59206dceaff02dd811a070ddbbc8edc49b23a02e4a4",
+  "test_summary_sha256": "9d1c83d091de707379ee3b157141cffb10f95fa9891b9e7d213c9e46ffa2d264",
+  "report_sha256": "282e87db68e9b3af31201595a88f08c257edba2b154a7137e99fdf56899ca96d"
+}

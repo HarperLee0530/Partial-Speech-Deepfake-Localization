@@ -108,6 +108,23 @@ B1+REBR 在 DEV 上没有找到满足 5% FPR 且优于 B1 的修正 epoch，按�
 最终报告使用的全部指标、逐 seed 文件和来源索引集中在
 `reports/COMPLETE_METRICS_20261130/`。原始音频、WavLM 权重和特征缓存仍不提交。
 
+### 冻结模型的声学扰动鲁棒性
+
+从完整 EVAL 固定抽取 300 条，对 W0、B1 和 B1+REBR 的 seed 666 checkpoint
+统一评价 Clean、20/10 dB 白噪声和 128/64 kbps MP3：
+
+| 条件 | W0 Event-F1 | B1 Event-F1 | B1+REBR Event-F1 |
+|---|---:|---:|---:|
+| Clean | 72.1327 | 73.7219 | 74.2035 |
+| Noise 20 dB | 60.3129 | 61.7131 | 62.2798 |
+| Noise 10 dB | 50.5112 | 46.5877 | 47.5000 |
+| MP3 128 kbps | 72.6014 | 73.6950 | 74.1886 |
+| MP3 64 kbps | 72.8261 | 72.8953 | 72.8210 |
+
+20 dB 噪声下最终模型仍高于 W0；10 dB 噪声下 W0 反超，说明强噪声下自主模块的
+鲁棒性仍不足。报告和完整指标见 `reports/ROBUSTNESS_20261130/`。该子集不能替代
+完整 EVAL。
+
 ## 3. 规范结果目录
 
 服务器结果统一保留在：
@@ -120,6 +137,7 @@ results/rebr_b1_full_20261125 # B1 + REBR
 results/lps_generalization_20261125 # PS→LPS frozen evaluation
 results/rebr_full/           # A/B + REBR
 reports/COMPLETE_METRICS_20261130/ # 最终报告完整指标与来源索引
+results/robustness_20261130/ # 声学扰动鲁棒性
 ```
 
 历史结果目录不删除、不覆盖，也不与新基线混合计算提升幅度。
@@ -148,6 +166,9 @@ bash scripts/run_csrpb_full.sh report
 
 # REBR
 bash scripts/rebr_b1_full.sh
+
+# 声学扰动鲁棒性
+bash scripts/run_robustness.sh
 
 # 生成只包含代码、最终报告和 B1 权重的交付包
 bash scripts/package_delivery.sh

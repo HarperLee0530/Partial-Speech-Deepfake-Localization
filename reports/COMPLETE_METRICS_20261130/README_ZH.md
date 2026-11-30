@@ -13,6 +13,7 @@
 | `a_b_historical/` | A/B 历史完整运行的逐 seed 汇总、Test、Bootstrap 和报告 |
 | `ps_to_lps_zero_shot/` | PS 冻结模型直接评价 LPS 的逐 seed 指标和报告 |
 | `lps_internal_retrain/` | LPS 内部重新划分后 G2/A/B0/B1/B1+REBR 的 Test 指标 |
+| `robustness/` | W0/B1/B1+REBR 在 Clean、噪声和 MP3 条件下的固定 300 条 EVAL 指标 |
 | `FINAL_RESULTS.csv` | 最终报告关键数值的统一索引，保留来源文件相对路径 |
 
 详细指标优先级如下：
@@ -32,6 +33,7 @@
 - LPS Test 中 0–40 ms 事件为 0，40–80 ms 只有 7 个，不能用于判断短事件优势。
 - LPS 的 B1+REBR 因 DEV 没有找到满足 FPR≤5% 的收益，回退到 epoch 0，因此与
   B1 指标相同。
+- 鲁棒性实验固定使用 300 条 EVAL 录音，只用于扰动分析，不替代正式全量 EVAL。
 
 ## 完整性说明
 

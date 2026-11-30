@@ -1,0 +1,23 @@
+{
+  "schema": "ps20_robustness_evaluation_plan_v1",
+  "condition": "mp3_128",
+  "sample_uid_order_sha256": "f77eb6fdb09b5fdef732cf0be26a326e142459b876c0774ae5aeac44cf126b01",
+  "w0": {
+    "checkpoint": "/root/autodl-tmp/ps20_four_resolution_20261123/results/formal_5seed/baselines/W0_666/best.pt",
+    "checkpoint_sha256": "2e4f7264f4c9d85b6e05b7dc057c008e94739a916cd9b2bda273a51e9d8d7377",
+    "threshold": -0.6694002151489257
+  },
+  "b1": {
+    "checkpoint": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/csrpb_full_20261125/B1_666/best.pt",
+    "checkpoint_sha256": "2861ea4dd486ccecee23a302b7bfaa8f699028871c44ce883d1a8c313372c663",
+    "threshold": -0.5748043060302733
+  },
+  "rebr": {
+    "folder": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/rebr_b1_full_20261125/B1_666",
+    "checkpoint_sha256": "9798722bb7975a49934f80c31b463d9ad0528acb5e828badf5187ed122c4fa1a",
+    "threshold": -0.5748043060302733,
+    "training_source": "non-OOF PS train predictions"
+  },
+  "threshold_recalibration": false,
+  "checkpoint_selection": false
+}

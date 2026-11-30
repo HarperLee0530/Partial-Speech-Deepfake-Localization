@@ -1,0 +1,52 @@
+{
+  "clean": {
+    "condition": "clean",
+    "recordings": 300,
+    "w0_event_f1_iou05": 72.132747681796,
+    "b1_event_f1_iou05": 73.72188139059304,
+    "b1_rebr_event_f1_iou05": 74.20349434737923,
+    "w0_real_duration_fpr": 7.99562397218257,
+    "b1_real_duration_fpr": 6.4835600673072,
+    "b1_rebr_real_duration_fpr": 6.0934428632684075
+  },
+  "noise20": {
+    "condition": "noise20",
+    "recordings": 300,
+    "w0_event_f1_iou05": 60.31294452347084,
+    "b1_event_f1_iou05": 61.713106295149636,
+    "b1_rebr_event_f1_iou05": 62.27979274611399,
+    "w0_real_duration_fpr": 14.801020740065551,
+    "b1_real_duration_fpr": 13.552126063816361,
+    "b1_rebr_real_duration_fpr": 12.978561840521824
+  },
+  "noise10": {
+    "condition": "noise10",
+    "recordings": 300,
+    "w0_event_f1_iou05": 50.511247443762784,
+    "b1_event_f1_iou05": 46.58770445572476,
+    "b1_rebr_event_f1_iou05": 47.5,
+    "w0_real_duration_fpr": 29.106270864250497,
+    "b1_real_duration_fpr": 32.25422890946351,
+    "b1_rebr_real_duration_fpr": 30.89664302347227
+  },
+  "mp3_128": {
+    "condition": "mp3_128",
+    "recordings": 300,
+    "w0_event_f1_iou05": 72.60138476755688,
+    "b1_event_f1_iou05": 73.6949846468782,
+    "b1_rebr_event_f1_iou05": 74.1885625965997,
+    "w0_real_duration_fpr": 8.033526496642585,
+    "b1_real_duration_fpr": 6.9964083036207,
+    "b1_rebr_real_duration_fpr": 6.572285750059775
+  },
+  "mp3_64": {
+    "condition": "mp3_64",
+    "recordings": 300,
+    "w0_event_f1_iou05": 72.82608695652173,
+    "b1_event_f1_iou05": 72.8952772073922,
+    "b1_rebr_event_f1_iou05": 72.82104177411037,
+    "w0_real_duration_fpr": 8.323386377215162,
+    "b1_real_duration_fpr": 7.14800840870452,
+    "b1_rebr_real_duration_fpr": 6.730680929394271
+  }
+}

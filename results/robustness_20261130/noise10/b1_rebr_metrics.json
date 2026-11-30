@@ -1,0 +1,2513 @@
+{
+  "main_mask_event_f1_iou05": 47.5,
+  "main_mask_event_f1_iou075": 31.022727272727273,
+  "main_mask_event_f1_iou09": 25.34090909090909,
+  "event_precision_iou05": 52.446675031367626,
+  "event_recall_iou05": 43.40602284527518,
+  "duration_f1": 72.98799660738898,
+  "frame_f1": 72.98799660738898,
+  "duration_recall": 86.15005450281036,
+  "real_duration_fpr": 30.89664302347227,
+  "fully_genuine_false_alarm_recording_rate": 76.66666666666667,
+  "fully_genuine_recordings": 30,
+  "fully_genuine_alarm_recordings": 23,
+  "unmatched_fp_per_hour": 1347.4370310019033,
+  "short_fp_per_hour": 622.1674945259448,
+  "event_bins": {
+    "0_40ms": {
+      "truth": 474,
+      "matched": 137,
+      "recall": 28.90295358649789
+    },
+    "40_80ms": {
+      "truth": 40,
+      "matched": 17,
+      "recall": 42.5
+    },
+    "80_160ms": {
+      "truth": 45,
+      "matched": 26,
+      "recall": 57.77777777777778
+    },
+    "160_320ms": {
+      "truth": 78,
+      "matched": 34,
+      "recall": 43.58974358974359
+    },
+    "320_640ms": {
+      "truth": 132,
+      "matched": 65,
+      "recall": 49.24242424242424
+    },
+    "640_1000ms": {
+      "truth": 64,
+      "matched": 42,
+      "recall": 65.625
+    },
+    "gt_1000ms": {
+      "truth": 130,
+      "matched": 97,
+      "recall": 74.61538461538461
+    }
+  },
+  "candidate_only": {
+    "candidate_event_f1_iou05": 47.151720248166946,
+    "candidate_event_f1_iou075": 30.795262267343485,
+    "candidate_event_f1_iou09": 25.26790750141004,
+    "event_precision_iou05": 51.60493827160494,
+    "event_recall_iou05": 43.40602284527518,
+    "duration_f1": 72.98799660738898,
+    "frame_f1": 72.98799660738898,
+    "duration_recall": 86.15005450281036,
+    "real_duration_fpr": 30.89664302347227,
+    "fully_genuine_false_alarm_recording_rate": 80.0,
+    "fully_genuine_recordings": 30,
+    "fully_genuine_alarm_recordings": 24,
+    "unmatched_fp_per_hour": 1393.6551877381164,
+    "short_fp_per_hour": 668.3856512621578,
+    "event_bins": {
+      "0_40ms": {
+        "truth": 474,
+        "matched": 137,
+        "recall": 28.90295358649789
+      },
+      "40_80ms": {
+        "truth": 40,
+        "matched": 17,
+        "recall": 42.5
+      },
+      "80_160ms": {
+        "truth": 45,
+        "matched": 26,
+        "recall": 57.77777777777778
+      },
+      "160_320ms": {
+        "truth": 78,
+        "matched": 34,
+        "recall": 43.58974358974359
+      },
+      "320_640ms": {
+        "truth": 132,
+        "matched": 65,
+        "recall": 49.24242424242424
+      },
+      "640_1000ms": {
+        "truth": 64,
+        "matched": 42,
+        "recall": 65.625
+      },
+      "gt_1000ms": {
+        "truth": 130,
+        "matched": 97,
+        "recall": 74.61538461538461
+      }
+    },
+    "per_recording": [
+      {
+        "uid": "CON_E_0000230",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0000431",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 85.8799112574251
+      },
+      {
+        "uid": "CON_E_0000473",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 2.2000687521485056
+      },
+      {
+        "uid": "CON_E_0000577",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 89.31005387161683
+      },
+      {
+        "uid": "CON_E_0000805",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 71.07601184600196
+      },
+      {
+        "uid": "CON_E_0000899",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 62.865600947306085
+      },
+      {
+        "uid": "CON_E_0001001",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0001417",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 93.79935086954417
+      },
+      {
+        "uid": "CON_E_0001770",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 43.579766536965
+      },
+      {
+        "uid": "CON_E_0002286",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 59.701492537313435
+      },
+      {
+        "uid": "CON_E_0002298",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 88.01418006234336
+      },
+      {
+        "uid": "CON_E_0002331",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 95.43231804925115
+      },
+      {
+        "uid": "CON_E_0002570",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 48.29996822370512
+      },
+      {
+        "uid": "CON_E_0002870",
+        "predicted_events": 6,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 6,
+        "real_duration_fpr": 79.15200792223706
+      },
+      {
+        "uid": "CON_E_0003021",
+        "predicted_events": 3,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 100.00000000000001
+      },
+      {
+        "uid": "CON_E_0003122",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 92.98553266111352
+      },
+      {
+        "uid": "CON_E_0003197",
+        "predicted_events": 4,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 67.74647227040457
+      },
+      {
+        "uid": "CON_E_0003212",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 21.941185433490787
+      },
+      {
+        "uid": "CON_E_0003242",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 76.6244603272503
+      },
+      {
+        "uid": "CON_E_0003523",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 22.950977559472218
+      },
+      {
+        "uid": "CON_E_0003565",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 48.327939590075545
+      },
+      {
+        "uid": "CON_E_0003705",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 8.024273427117029
+      },
+      {
+        "uid": "CON_E_0004751",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 60.58693594193755
+      },
+      {
+        "uid": "CON_E_0004870",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 81.26169473402834
+      },
+      {
+        "uid": "CON_E_0004959",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 49.50634300019691
+      },
+      {
+        "uid": "CON_E_0005171",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 17.910271894423655
+      },
+      {
+        "uid": "CON_E_0005280",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 94.08584761816753
+      },
+      {
+        "uid": "CON_E_0005298",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 87.526526762556
+      },
+      {
+        "uid": "CON_E_0005701",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 63.76811594202898
+      },
+      {
+        "uid": "CON_E_0005739",
+        "predicted_events": 4,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0005908",
+        "predicted_events": 2,
+        "truth_events": 6,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 2.673796791443855
+      },
+      {
+        "uid": "CON_E_0006068",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 42.857142857142854
+      },
+      {
+        "uid": "CON_E_0006235",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0006324",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 3.225806451612903
+      },
+      {
+        "uid": "CON_E_0007669",
+        "predicted_events": 2,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 86.36363636363659
+      },
+      {
+        "uid": "CON_E_0007755",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 35.849056603773576
+      },
+      {
+        "uid": "CON_E_0009552",
+        "predicted_events": 5,
+        "truth_events": 8,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 51.034482758620705
+      },
+      {
+        "uid": "CON_E_0009810",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0010212",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 5.194805194805192
+      },
+      {
+        "uid": "CON_E_0010655",
+        "predicted_events": 8,
+        "truth_events": 7,
+        "matched_events": 2,
+        "unmatched_fp_events": 6,
+        "real_duration_fpr": 6.481481481481482
+      },
+      {
+        "uid": "CON_E_0010830",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 44.44444444444445
+      },
+      {
+        "uid": "CON_E_0010893",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 60.992907801418426
+      },
+      {
+        "uid": "CON_E_0011128",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.0869565217391304
+      },
+      {
+        "uid": "CON_E_0011243",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.8064516129032258
+      },
+      {
+        "uid": "CON_E_0012094",
+        "predicted_events": 8,
+        "truth_events": 10,
+        "matched_events": 5,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 12.499999999999845
+      },
+      {
+        "uid": "CON_E_0012347",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 58.76288659793815
+      },
+      {
+        "uid": "CON_E_0012634",
+        "predicted_events": 8,
+        "truth_events": 12,
+        "matched_events": 3,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 13.986013986013829
+      },
+      {
+        "uid": "CON_E_0013782",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0013873",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0014008",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0014094",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.1235955056179776
+      },
+      {
+        "uid": "CON_E_0014241",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 6.4516129032258025
+      },
+      {
+        "uid": "CON_E_0014594",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 3.2258064516129017
+      },
+      {
+        "uid": "CON_E_0016002",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.3513513513513513
+      },
+      {
+        "uid": "CON_E_0016522",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 10.144927536231874
+      },
+      {
+        "uid": "CON_E_0016599",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 21.551724137931032
+      },
+      {
+        "uid": "CON_E_0016747",
+        "predicted_events": 6,
+        "truth_events": 5,
+        "matched_events": 5,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 4.109589041095905
+      },
+      {
+        "uid": "CON_E_0017209",
+        "predicted_events": 9,
+        "truth_events": 7,
+        "matched_events": 4,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 20.670391061452683
+      },
+      {
+        "uid": "CON_E_0017649",
+        "predicted_events": 3,
+        "truth_events": 6,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 40.0
+      },
+      {
+        "uid": "CON_E_0017903",
+        "predicted_events": 5,
+        "truth_events": 4,
+        "matched_events": 4,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.7857142857142858
+      },
+      {
+        "uid": "CON_E_0018027",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 47.31182795698925
+      },
+      {
+        "uid": "CON_E_0018143",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 84.99999999999999
+      },
+      {
+        "uid": "CON_E_0018233",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 92.05298013245034
+      },
+      {
+        "uid": "CON_E_0018684",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 6.666666666666664
+      },
+      {
+        "uid": "CON_E_0019148",
+        "predicted_events": 2,
+        "truth_events": 5,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 55.02958579881637
+      },
+      {
+        "uid": "CON_E_0019393",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 2.4793388429752046
+      },
+      {
+        "uid": "CON_E_0019661",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 43.548387096774185
+      },
+      {
+        "uid": "CON_E_0019799",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 20.57416267942586
+      },
+      {
+        "uid": "CON_E_0020409",
+        "predicted_events": 2,
+        "truth_events": 6,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 17.0588235294117
+      },
+      {
+        "uid": "CON_E_0020752",
+        "predicted_events": 5,
+        "truth_events": 8,
+        "matched_events": 0,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 47.49999999999982
+      },
+      {
+        "uid": "CON_E_0020836",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 36.58536585365852
+      },
+      {
+        "uid": "CON_E_0020907",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 29.729729729729733
+      },
+      {
+        "uid": "CON_E_0020986",
+        "predicted_events": 3,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 90.0
+      },
+      {
+        "uid": "CON_E_0021040",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 5.263157894736842
+      },
+      {
+        "uid": "CON_E_0021408",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 4.571428571428573
+      },
+      {
+        "uid": "CON_E_0021415",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 19.99999999999999
+      },
+      {
+        "uid": "CON_E_0021446",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 6.25
+      },
+      {
+        "uid": "CON_E_0021555",
+        "predicted_events": 7,
+        "truth_events": 5,
+        "matched_events": 3,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 5.421686746987917
+      },
+      {
+        "uid": "CON_E_0021561",
+        "predicted_events": 4,
+        "truth_events": 6,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 10.714285714285584
+      },
+      {
+        "uid": "CON_E_0021733",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0021911",
+        "predicted_events": 6,
+        "truth_events": 10,
+        "matched_events": 4,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 29.292929292929102
+      },
+      {
+        "uid": "CON_E_0021919",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0022169",
+        "predicted_events": 3,
+        "truth_events": 6,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 59.21052631578948
+      },
+      {
+        "uid": "CON_E_0022486",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 81.24999999999999
+      },
+      {
+        "uid": "CON_E_0023107",
+        "predicted_events": 4,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0023555",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 14.414414414414415
+      },
+      {
+        "uid": "CON_E_0023935",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 21.264367816091625
+      },
+      {
+        "uid": "CON_E_0024260",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 33.60655737704917
+      },
+      {
+        "uid": "CON_E_0024596",
+        "predicted_events": 4,
+        "truth_events": 6,
+        "matched_events": 4,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0025197",
+        "predicted_events": 6,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 3.347233179307975
+      },
+      {
+        "uid": "CON_E_0025376",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 3.3557046979865746
+      },
+      {
+        "uid": "CON_E_0025672",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 25.287356321839084
+      },
+      {
+        "uid": "CON_E_0026148",
+        "predicted_events": 4,
+        "truth_events": 8,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 7.784431137724545
+      },
+      {
+        "uid": "CON_E_0026886",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 44.44444444444444
+      },
+      {
+        "uid": "CON_E_0027148",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 5.000000000000003
+      },
+      {
+        "uid": "CON_E_0027151",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 7.2000000000000295
+      },
+      {
+        "uid": "CON_E_0027337",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 6.4102564102564035
+      },
+      {
+        "uid": "CON_E_0027789",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 51.92307692307691
+      },
+      {
+        "uid": "CON_E_0028087",
+        "predicted_events": 2,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 13.333333333333332
+      },
+      {
+        "uid": "CON_E_0028508",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 36.92307692307692
+      },
+      {
+        "uid": "CON_E_0028570",
+        "predicted_events": 5,
+        "truth_events": 5,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 16.666666666666668
+      },
+      {
+        "uid": "CON_E_0028662",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 35.95505617977528
+      },
+      {
+        "uid": "CON_E_0028845",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0028870",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0029052",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 71.42857142857142
+      },
+      {
+        "uid": "CON_E_0029084",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0029274",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.7092198581560284
+      },
+      {
+        "uid": "CON_E_0029385",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 47.01986754966884
+      },
+      {
+        "uid": "CON_E_0029520",
+        "predicted_events": 4,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 6.666666666666666
+      },
+      {
+        "uid": "CON_E_0029638",
+        "predicted_events": 1,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0029796",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0030262",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 1.7543859649122806
+      },
+      {
+        "uid": "CON_E_0030364",
+        "predicted_events": 5,
+        "truth_events": 8,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 19.91869918699199
+      },
+      {
+        "uid": "CON_E_0030540",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 39.999999999999986
+      },
+      {
+        "uid": "CON_E_0030830",
+        "predicted_events": 6,
+        "truth_events": 7,
+        "matched_events": 1,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 57.82312925170075
+      },
+      {
+        "uid": "CON_E_0031574",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 93.87755102040816
+      },
+      {
+        "uid": "CON_E_0031755",
+        "predicted_events": 5,
+        "truth_events": 6,
+        "matched_events": 1,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 36.888888888888815
+      },
+      {
+        "uid": "CON_E_0032195",
+        "predicted_events": 5,
+        "truth_events": 5,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 18.181818181818183
+      },
+      {
+        "uid": "CON_E_0032258",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 34.48275862068966
+      },
+      {
+        "uid": "CON_E_0032730",
+        "predicted_events": 3,
+        "truth_events": 8,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 27.6315789473682
+      },
+      {
+        "uid": "CON_E_0032854",
+        "predicted_events": 3,
+        "truth_events": 5,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 79.73568281938324
+      },
+      {
+        "uid": "CON_E_0032997",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 100.00000000000001
+      },
+      {
+        "uid": "CON_E_0033366",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 6.7114093959731544
+      },
+      {
+        "uid": "CON_E_0033921",
+        "predicted_events": 8,
+        "truth_events": 9,
+        "matched_events": 4,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 1.4164305949008675
+      },
+      {
+        "uid": "CON_E_0034398",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0034478",
+        "predicted_events": 1,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0034579",
+        "predicted_events": 4,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 5.555555555555559
+      },
+      {
+        "uid": "CON_E_0034676",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 5.555555555555557
+      },
+      {
+        "uid": "CON_E_0034701",
+        "predicted_events": 4,
+        "truth_events": 7,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 17.616580310880835
+      },
+      {
+        "uid": "CON_E_0035306",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0035353",
+        "predicted_events": 2,
+        "truth_events": 6,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 60.6896551724138
+      },
+      {
+        "uid": "CON_E_0035405",
+        "predicted_events": 4,
+        "truth_events": 6,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 18.487394957982886
+      },
+      {
+        "uid": "CON_E_0035675",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0035720",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 1.694915254237288
+      },
+      {
+        "uid": "CON_E_0035821",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0036250",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0036475",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0036537",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 23.636363636363633
+      },
+      {
+        "uid": "CON_E_0036736",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 90.9090909090909
+      },
+      {
+        "uid": "CON_E_0036787",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 3.007518796992481
+      },
+      {
+        "uid": "CON_E_0037384",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 6.741573033707865
+      },
+      {
+        "uid": "CON_E_0037424",
+        "predicted_events": 1,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0037496",
+        "predicted_events": 4,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 32.29166666666667
+      },
+      {
+        "uid": "CON_E_0037696",
+        "predicted_events": 7,
+        "truth_events": 8,
+        "matched_events": 7,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 3.04347826086953
+      },
+      {
+        "uid": "CON_E_0037810",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 35.71428571428571
+      },
+      {
+        "uid": "CON_E_0037954",
+        "predicted_events": 5,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 27.011494252873554
+      },
+      {
+        "uid": "CON_E_0038116",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0038146",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 2.459016393442622
+      },
+      {
+        "uid": "CON_E_0038273",
+        "predicted_events": 4,
+        "truth_events": 5,
+        "matched_events": 4,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0038389",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 20.000000000000004
+      },
+      {
+        "uid": "CON_E_0038513",
+        "predicted_events": 4,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 7.291666666666667
+      },
+      {
+        "uid": "CON_E_0038520",
+        "predicted_events": 3,
+        "truth_events": 8,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 3.3707865168538893
+      },
+      {
+        "uid": "CON_E_0038700",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 29.069767441860463
+      },
+      {
+        "uid": "CON_E_0039121",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 42.10526315789446
+      },
+      {
+        "uid": "CON_E_0039722",
+        "predicted_events": 4,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 11.904761904761905
+      },
+      {
+        "uid": "CON_E_0039857",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 75.0
+      },
+      {
+        "uid": "CON_E_0040715",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 91.42857142857142
+      },
+      {
+        "uid": "CON_E_0040802",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 19.54022988505746
+      },
+      {
+        "uid": "CON_E_0040825",
+        "predicted_events": 7,
+        "truth_events": 8,
+        "matched_events": 6,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 10.526315789473704
+      },
+      {
+        "uid": "CON_E_0040872",
+        "predicted_events": 3,
+        "truth_events": 6,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 24.793388429752056
+      },
+      {
+        "uid": "CON_E_0041006",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 23.18840579710144
+      },
+      {
+        "uid": "CON_E_0041582",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 50.000000000000014
+      },
+      {
+        "uid": "CON_E_0041672",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 89.24731182795699
+      },
+      {
+        "uid": "CON_E_0041872",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0041954",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 2.325581395348837
+      },
+      {
+        "uid": "CON_E_0042509",
+        "predicted_events": 5,
+        "truth_events": 4,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 8.571428571428584
+      },
+      {
+        "uid": "CON_E_0042587",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 10.169491525423728
+      },
+      {
+        "uid": "CON_E_0043192",
+        "predicted_events": 6,
+        "truth_events": 6,
+        "matched_events": 5,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 4.3478260869565215
+      },
+      {
+        "uid": "CON_E_0043203",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 37.79527559055118
+      },
+      {
+        "uid": "CON_E_0043212",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 9.16030534351145
+      },
+      {
+        "uid": "CON_E_0043436",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 29.347826086956516
+      },
+      {
+        "uid": "CON_E_0043461",
+        "predicted_events": 9,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 8,
+        "real_duration_fpr": 41.37931034482762
+      },
+      {
+        "uid": "CON_E_0043602",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 47.88732394366197
+      },
+      {
+        "uid": "CON_E_0043888",
+        "predicted_events": 7,
+        "truth_events": 8,
+        "matched_events": 5,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 12.12121212121218
+      },
+      {
+        "uid": "CON_E_0043938",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0043998",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0044077",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 74.64788732394368
+      },
+      {
+        "uid": "CON_E_0044578",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0045125",
+        "predicted_events": 1,
+        "truth_events": 1,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 20.000000000000004
+      },
+      {
+        "uid": "CON_E_0045445",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 4,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.7092198581560284
+      },
+      {
+        "uid": "CON_E_0045591",
+        "predicted_events": 5,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 8.181818181818173
+      },
+      {
+        "uid": "CON_E_0045593",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 97.93103448275863
+      },
+      {
+        "uid": "CON_E_0045645",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 12.5
+      },
+      {
+        "uid": "CON_E_0045857",
+        "predicted_events": 4,
+        "truth_events": 6,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 35.84905660377358
+      },
+      {
+        "uid": "CON_E_0045984",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 14.754098360655727
+      },
+      {
+        "uid": "CON_E_0046078",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0046222",
+        "predicted_events": 6,
+        "truth_events": 8,
+        "matched_events": 6,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 17.730496453900557
+      },
+      {
+        "uid": "CON_E_0046341",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 18.181818181818183
+      },
+      {
+        "uid": "CON_E_0046375",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0046874",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 2.4390243902439024
+      },
+      {
+        "uid": "CON_E_0046998",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 27.777777777777775
+      },
+      {
+        "uid": "CON_E_0047992",
+        "predicted_events": 4,
+        "truth_events": 5,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 22.093023255813954
+      },
+      {
+        "uid": "CON_E_0048359",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 28.947368421052634
+      },
+      {
+        "uid": "CON_E_0049311",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 5.633802816901408
+      },
+      {
+        "uid": "CON_E_0049449",
+        "predicted_events": 1,
+        "truth_events": 9,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0049739",
+        "predicted_events": 1,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 95.95959595959597
+      },
+      {
+        "uid": "CON_E_0049816",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 9.090909090909092
+      },
+      {
+        "uid": "CON_E_0050209",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0050225",
+        "predicted_events": 2,
+        "truth_events": 5,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 51.971326164874235
+      },
+      {
+        "uid": "CON_E_0050299",
+        "predicted_events": 4,
+        "truth_events": 8,
+        "matched_events": 3,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 63.25301204819286
+      },
+      {
+        "uid": "CON_E_0050424",
+        "predicted_events": 4,
+        "truth_events": 10,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 54.889589905362726
+      },
+      {
+        "uid": "CON_E_0050438",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 89.6551724137931
+      },
+      {
+        "uid": "CON_E_0050481",
+        "predicted_events": 3,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 82.02247191011256
+      },
+      {
+        "uid": "CON_E_0050594",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0050624",
+        "predicted_events": 4,
+        "truth_events": 8,
+        "matched_events": 2,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 48.33333333333333
+      },
+      {
+        "uid": "CON_E_0050825",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 62.72727272727273
+      },
+      {
+        "uid": "CON_E_0052334",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 92.3076923076923
+      },
+      {
+        "uid": "CON_E_0052498",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 1.1363636363636365
+      },
+      {
+        "uid": "CON_E_0052694",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 4.347826086956521
+      },
+      {
+        "uid": "CON_E_0053351",
+        "predicted_events": 5,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0053666",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0053780",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 34.285714285714285
+      },
+      {
+        "uid": "CON_E_0053908",
+        "predicted_events": 5,
+        "truth_events": 7,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 1.40845070422536
+      },
+      {
+        "uid": "CON_E_0053950",
+        "predicted_events": 7,
+        "truth_events": 8,
+        "matched_events": 3,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 32.432432432432286
+      },
+      {
+        "uid": "CON_E_0053969",
+        "predicted_events": 5,
+        "truth_events": 5,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 3.2258064516129035
+      },
+      {
+        "uid": "CON_E_0053996",
+        "predicted_events": 7,
+        "truth_events": 8,
+        "matched_events": 6,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 3.048780487804855
+      },
+      {
+        "uid": "CON_E_0054024",
+        "predicted_events": 6,
+        "truth_events": 8,
+        "matched_events": 0,
+        "unmatched_fp_events": 6,
+        "real_duration_fpr": 85.45454545454537
+      },
+      {
+        "uid": "CON_E_0054429",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0055259",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 5.405405405405404
+      },
+      {
+        "uid": "CON_E_0055398",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 17.857142857142858
+      },
+      {
+        "uid": "CON_E_0055736",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0055819",
+        "predicted_events": 8,
+        "truth_events": 8,
+        "matched_events": 3,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 35.580524344569056
+      },
+      {
+        "uid": "CON_E_0055969",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 92.10526315789474
+      },
+      {
+        "uid": "CON_E_0056179",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 2.083333333333332
+      },
+      {
+        "uid": "CON_E_0056346",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.639344262295082
+      },
+      {
+        "uid": "CON_E_0056703",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 8.620689655172407
+      },
+      {
+        "uid": "CON_E_0056905",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 87.67123287671234
+      },
+      {
+        "uid": "CON_E_0057010",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 22.222222222222225
+      },
+      {
+        "uid": "CON_E_0057261",
+        "predicted_events": 8,
+        "truth_events": 7,
+        "matched_events": 5,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 2.5380710659898393
+      },
+      {
+        "uid": "CON_E_0057714",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.3333333333333335
+      },
+      {
+        "uid": "CON_E_0057722",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 72.52747252747253
+      },
+      {
+        "uid": "CON_E_0057948",
+        "predicted_events": 0,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0058274",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 54.761904761904766
+      },
+      {
+        "uid": "CON_E_0058641",
+        "predicted_events": 6,
+        "truth_events": 7,
+        "matched_events": 2,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 10.25641025641022
+      },
+      {
+        "uid": "CON_E_0059357",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 7.407407407407401
+      },
+      {
+        "uid": "CON_E_0059543",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 32.352941176470594
+      },
+      {
+        "uid": "CON_E_0060525",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0060612",
+        "predicted_events": 4,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 63.970588235294116
+      },
+      {
+        "uid": "CON_E_0061392",
+        "predicted_events": 3,
+        "truth_events": 5,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 9.160305343511443
+      },
+      {
+        "uid": "CON_E_0061415",
+        "predicted_events": 5,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 9.225092250922536
+      },
+      {
+        "uid": "CON_E_0061645",
+        "predicted_events": 2,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 10.497237569060776
+      },
+      {
+        "uid": "CON_E_0062254",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 1.25
+      },
+      {
+        "uid": "CON_E_0062348",
+        "predicted_events": 6,
+        "truth_events": 3,
+        "matched_events": 1,
+        "unmatched_fp_events": 5,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0062735",
+        "predicted_events": 3,
+        "truth_events": 5,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.9607843137254901
+      },
+      {
+        "uid": "CON_E_0062736",
+        "predicted_events": 4,
+        "truth_events": 4,
+        "matched_events": 1,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 12.345679012345679
+      },
+      {
+        "uid": "CON_E_0062848",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 94.11764705882352
+      },
+      {
+        "uid": "CON_E_0062902",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0063012",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 2.0
+      },
+      {
+        "uid": "CON_E_0063879",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.7964071856287414
+      },
+      {
+        "uid": "CON_E_0064088",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 6.451612903225809
+      },
+      {
+        "uid": "CON_E_0064199",
+        "predicted_events": 3,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 2.7777777777777777
+      },
+      {
+        "uid": "CON_E_0064480",
+        "predicted_events": 2,
+        "truth_events": 5,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 86.20689655172413
+      },
+      {
+        "uid": "CON_E_0064979",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 1,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 100.0
+      },
+      {
+        "uid": "CON_E_0066017",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 23.076923076923077
+      },
+      {
+        "uid": "CON_E_0066091",
+        "predicted_events": 0,
+        "truth_events": 4,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0066111",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 4.166666666666669
+      },
+      {
+        "uid": "CON_E_0066427",
+        "predicted_events": 3,
+        "truth_events": 3,
+        "matched_events": 3,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 1.9867549668874172
+      },
+      {
+        "uid": "CON_E_0066599",
+        "predicted_events": 5,
+        "truth_events": 6,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 45.64102564102588
+      },
+      {
+        "uid": "CON_E_0066738",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 93.75
+      },
+      {
+        "uid": "CON_E_0066739",
+        "predicted_events": 2,
+        "truth_events": 2,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 68.75
+      },
+      {
+        "uid": "CON_E_0066764",
+        "predicted_events": 2,
+        "truth_events": 7,
+        "matched_events": 1,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 61.904761904761905
+      },
+      {
+        "uid": "CON_E_0067082",
+        "predicted_events": 5,
+        "truth_events": 6,
+        "matched_events": 3,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 22.807017543859647
+      },
+      {
+        "uid": "CON_E_0067428",
+        "predicted_events": 3,
+        "truth_events": 7,
+        "matched_events": 1,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 27.459954233409338
+      },
+      {
+        "uid": "CON_E_0067599",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 29.16666666666667
+      },
+      {
+        "uid": "CON_E_0067694",
+        "predicted_events": 5,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 5.0
+      },
+      {
+        "uid": "CON_E_0068004",
+        "predicted_events": 1,
+        "truth_events": 3,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 99.11504424778761
+      },
+      {
+        "uid": "CON_E_0068088",
+        "predicted_events": 3,
+        "truth_events": 4,
+        "matched_events": 2,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 1.098901098901099
+      },
+      {
+        "uid": "CON_E_0068158",
+        "predicted_events": 2,
+        "truth_events": 3,
+        "matched_events": 2,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "CON_E_0068603",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 3.5460992907801425
+      },
+      {
+        "uid": "CON_E_0069231",
+        "predicted_events": 1,
+        "truth_events": 2,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 93.61702127659575
+      },
+      {
+        "uid": "LA_E_1106135",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 93.84497018657436
+      },
+      {
+        "uid": "LA_E_1357107",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 55.53948510269021
+      },
+      {
+        "uid": "LA_E_1649471",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 96.87087468830978
+      },
+      {
+        "uid": "LA_E_1651255",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 64.22935297211994
+      },
+      {
+        "uid": "LA_E_2124225",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_2396059",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_2972010",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 8.014741399359536
+      },
+      {
+        "uid": "LA_E_3204059",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 55.97784218056422
+      },
+      {
+        "uid": "LA_E_3623417",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 6.9484026816491555
+      },
+      {
+        "uid": "LA_E_3792896",
+        "predicted_events": 3,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 3,
+        "real_duration_fpr": 70.09733939000638
+      },
+      {
+        "uid": "LA_E_3958143",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 32.424039154306705
+      },
+      {
+        "uid": "LA_E_4075490",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 25.250767187285284
+      },
+      {
+        "uid": "LA_E_4256442",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 66.09634588940736
+      },
+      {
+        "uid": "LA_E_4425345",
+        "predicted_events": 4,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 4,
+        "real_duration_fpr": 16.638811513463324
+      },
+      {
+        "uid": "LA_E_5139157",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_5287603",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 51.80819662255778
+      },
+      {
+        "uid": "LA_E_5317035",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 63.495124534861596
+      },
+      {
+        "uid": "LA_E_6066881",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_6544372",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_6799052",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 52.80582514258575
+      },
+      {
+        "uid": "LA_E_6869220",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 6.599561396588996
+      },
+      {
+        "uid": "LA_E_7696620",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 92.39460194581022
+      },
+      {
+        "uid": "LA_E_7989827",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_8041591",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 46.00146735143066
+      },
+      {
+        "uid": "LA_E_8855620",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 43.45749761222542
+      },
+      {
+        "uid": "LA_E_8881352",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 79.38297776374546
+      },
+      {
+        "uid": "LA_E_9124182",
+        "predicted_events": 0,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 0,
+        "real_duration_fpr": 0.0
+      },
+      {
+        "uid": "LA_E_9161471",
+        "predicted_events": 1,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 1,
+        "real_duration_fpr": 8.958566629339296
+      },
+      {
+        "uid": "LA_E_9419760",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 3.061859122585995
+      },
+      {
+        "uid": "LA_E_9990851",
+        "predicted_events": 2,
+        "truth_events": 0,
+        "matched_events": 0,
+        "unmatched_fp_events": 2,
+        "real_duration_fpr": 24.10595320577733
+      }
+    ]
+  },
+  "fallback_count": 12,
+  "r1_offsets_frames": {
+    "start": 0.0,
+    "end": 0.0
+  }
+}

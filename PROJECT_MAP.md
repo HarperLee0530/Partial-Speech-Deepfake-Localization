@@ -41,6 +41,8 @@
 | `results/lps_generalization_20261125/` | PS→LPS 冻结跨数据集评测 |
 | `reports/LPS_EXTERNAL_RETRAIN_20261126/` | LPS 内部重训练单 seed 指标与报告 |
 | `reports/COMPLETE_METRICS_20261130/` | 最终报告全部指标、逐 seed 文件与来源索引 |
+| `reports/ROBUSTNESS_20261130/` | W0/B1/B1+REBR 的 Clean、噪声与 MP3 鲁棒性指标 |
+| `results/robustness_20261130/` | 300 条固定 EVAL 子集的逐条件、逐录音鲁棒性结果 |
 | `results/full_ab/` | A/B 历史完整运行结果 |
 | `results/rebr_full/` | REBR 完整结果；训练预测为 non-OOF |
 | `reports/presentation/` | 同学 B、C 的中文方法说明和 PPT 文字 |

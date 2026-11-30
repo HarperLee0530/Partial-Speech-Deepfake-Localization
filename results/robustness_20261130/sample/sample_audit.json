@@ -1,0 +1,3979 @@
+{
+  "schema": "ps20_robustness_eval_sample_v1",
+  "selection_unit": "recording",
+  "selection_seed": 20261130,
+  "sample_size": 300,
+  "source_eval_recordings": 3562,
+  "source_uid_order_sha256": "203792d5718e75e54614ad005386a3037cd9ddb83dd6dc7a93266dfc9c4252b1",
+  "selected_uid_order_sha256": "f77eb6fdb09b5fdef732cf0be26a326e142459b876c0774ae5aeac44cf126b01",
+  "uids": [
+    "CON_E_0000230",
+    "CON_E_0000431",
+    "CON_E_0000473",
+    "CON_E_0000577",
+    "CON_E_0000805",
+    "CON_E_0000899",
+    "CON_E_0001001",
+    "CON_E_0001417",
+    "CON_E_0001770",
+    "CON_E_0002286",
+    "CON_E_0002298",
+    "CON_E_0002331",
+    "CON_E_0002570",
+    "CON_E_0002870",
+    "CON_E_0003021",
+    "CON_E_0003122",
+    "CON_E_0003197",
+    "CON_E_0003212",
+    "CON_E_0003242",
+    "CON_E_0003523",
+    "CON_E_0003565",
+    "CON_E_0003705",
+    "CON_E_0004751",
+    "CON_E_0004870",
+    "CON_E_0004959",
+    "CON_E_0005171",
+    "CON_E_0005280",
+    "CON_E_0005298",
+    "CON_E_0005701",
+    "CON_E_0005739",
+    "CON_E_0005908",
+    "CON_E_0006068",
+    "CON_E_0006235",
+    "CON_E_0006324",
+    "CON_E_0007669",
+    "CON_E_0007755",
+    "CON_E_0009552",
+    "CON_E_0009810",
+    "CON_E_0010212",
+    "CON_E_0010655",
+    "CON_E_0010830",
+    "CON_E_0010893",
+    "CON_E_0011128",
+    "CON_E_0011243",
+    "CON_E_0012094",
+    "CON_E_0012347",
+    "CON_E_0012634",
+    "CON_E_0013782",
+    "CON_E_0013873",
+    "CON_E_0014008",
+    "CON_E_0014094",
+    "CON_E_0014241",
+    "CON_E_0014594",
+    "CON_E_0016002",
+    "CON_E_0016522",
+    "CON_E_0016599",
+    "CON_E_0016747",
+    "CON_E_0017209",
+    "CON_E_0017649",
+    "CON_E_0017903",
+    "CON_E_0018027",
+    "CON_E_0018143",
+    "CON_E_0018233",
+    "CON_E_0018684",
+    "CON_E_0019148",
+    "CON_E_0019393",
+    "CON_E_0019661",
+    "CON_E_0019799",
+    "CON_E_0020409",
+    "CON_E_0020752",
+    "CON_E_0020836",
+    "CON_E_0020907",
+    "CON_E_0020986",
+    "CON_E_0021040",
+    "CON_E_0021408",
+    "CON_E_0021415",
+    "CON_E_0021446",
+    "CON_E_0021555",
+    "CON_E_0021561",
+    "CON_E_0021733",
+    "CON_E_0021911",
+    "CON_E_0021919",
+    "CON_E_0022169",
+    "CON_E_0022486",
+    "CON_E_0023107",
+    "CON_E_0023555",
+    "CON_E_0023935",
+    "CON_E_0024260",
+    "CON_E_0024596",
+    "CON_E_0025197",
+    "CON_E_0025376",
+    "CON_E_0025672",
+    "CON_E_0026148",
+    "CON_E_0026886",
+    "CON_E_0027148",
+    "CON_E_0027151",
+    "CON_E_0027337",
+    "CON_E_0027789",
+    "CON_E_0028087",
+    "CON_E_0028508",
+    "CON_E_0028570",
+    "CON_E_0028662",
+    "CON_E_0028845",
+    "CON_E_0028870",
+    "CON_E_0029052",
+    "CON_E_0029084",
+    "CON_E_0029274",
+    "CON_E_0029385",
+    "CON_E_0029520",
+    "CON_E_0029638",
+    "CON_E_0029796",
+    "CON_E_0030262",
+    "CON_E_0030364",
+    "CON_E_0030540",
+    "CON_E_0030830",
+    "CON_E_0031574",
+    "CON_E_0031755",
+    "CON_E_0032195",
+    "CON_E_0032258",
+    "CON_E_0032730",
+    "CON_E_0032854",
+    "CON_E_0032997",
+    "CON_E_0033366",
+    "CON_E_0033921",
+    "CON_E_0034398",
+    "CON_E_0034478",
+    "CON_E_0034579",
+    "CON_E_0034676",
+    "CON_E_0034701",
+    "CON_E_0035306",
+    "CON_E_0035353",
+    "CON_E_0035405",
+    "CON_E_0035675",
+    "CON_E_0035720",
+    "CON_E_0035821",
+    "CON_E_0036250",
+    "CON_E_0036475",
+    "CON_E_0036537",
+    "CON_E_0036736",
+    "CON_E_0036787",
+    "CON_E_0037384",
+    "CON_E_0037424",
+    "CON_E_0037496",
+    "CON_E_0037696",
+    "CON_E_0037810",
+    "CON_E_0037954",
+    "CON_E_0038116",
+    "CON_E_0038146",
+    "CON_E_0038273",
+    "CON_E_0038389",
+    "CON_E_0038513",
+    "CON_E_0038520",
+    "CON_E_0038700",
+    "CON_E_0039121",
+    "CON_E_0039722",
+    "CON_E_0039857",
+    "CON_E_0040715",
+    "CON_E_0040802",
+    "CON_E_0040825",
+    "CON_E_0040872",
+    "CON_E_0041006",
+    "CON_E_0041582",
+    "CON_E_0041672",
+    "CON_E_0041872",
+    "CON_E_0041954",
+    "CON_E_0042509",
+    "CON_E_0042587",
+    "CON_E_0043192",
+    "CON_E_0043203",
+    "CON_E_0043212",
+    "CON_E_0043436",
+    "CON_E_0043461",
+    "CON_E_0043602",
+    "CON_E_0043888",
+    "CON_E_0043938",
+    "CON_E_0043998",
+    "CON_E_0044077",
+    "CON_E_0044578",
+    "CON_E_0045125",
+    "CON_E_0045445",
+    "CON_E_0045591",
+    "CON_E_0045593",
+    "CON_E_0045645",
+    "CON_E_0045857",
+    "CON_E_0045984",
+    "CON_E_0046078",
+    "CON_E_0046222",
+    "CON_E_0046341",
+    "CON_E_0046375",
+    "CON_E_0046874",
+    "CON_E_0046998",
+    "CON_E_0047992",
+    "CON_E_0048359",
+    "CON_E_0049311",
+    "CON_E_0049449",
+    "CON_E_0049739",
+    "CON_E_0049816",
+    "CON_E_0050209",
+    "CON_E_0050225",
+    "CON_E_0050299",
+    "CON_E_0050424",
+    "CON_E_0050438",
+    "CON_E_0050481",
+    "CON_E_0050594",
+    "CON_E_0050624",
+    "CON_E_0050825",
+    "CON_E_0052334",
+    "CON_E_0052498",
+    "CON_E_0052694",
+    "CON_E_0053351",
+    "CON_E_0053666",
+    "CON_E_0053780",
+    "CON_E_0053908",
+    "CON_E_0053950",
+    "CON_E_0053969",
+    "CON_E_0053996",
+    "CON_E_0054024",
+    "CON_E_0054429",
+    "CON_E_0055259",
+    "CON_E_0055398",
+    "CON_E_0055736",
+    "CON_E_0055819",
+    "CON_E_0055969",
+    "CON_E_0056179",
+    "CON_E_0056346",
+    "CON_E_0056703",
+    "CON_E_0056905",
+    "CON_E_0057010",
+    "CON_E_0057261",
+    "CON_E_0057714",
+    "CON_E_0057722",
+    "CON_E_0057948",
+    "CON_E_0058274",
+    "CON_E_0058641",
+    "CON_E_0059357",
+    "CON_E_0059543",
+    "CON_E_0060525",
+    "CON_E_0060612",
+    "CON_E_0061392",
+    "CON_E_0061415",
+    "CON_E_0061645",
+    "CON_E_0062254",
+    "CON_E_0062348",
+    "CON_E_0062735",
+    "CON_E_0062736",
+    "CON_E_0062848",
+    "CON_E_0062902",
+    "CON_E_0063012",
+    "CON_E_0063879",
+    "CON_E_0064088",
+    "CON_E_0064199",
+    "CON_E_0064480",
+    "CON_E_0064979",
+    "CON_E_0066017",
+    "CON_E_0066091",
+    "CON_E_0066111",
+    "CON_E_0066427",
+    "CON_E_0066599",
+    "CON_E_0066738",
+    "CON_E_0066739",
+    "CON_E_0066764",
+    "CON_E_0067082",
+    "CON_E_0067428",
+    "CON_E_0067599",
+    "CON_E_0067694",
+    "CON_E_0068004",
+    "CON_E_0068088",
+    "CON_E_0068158",
+    "CON_E_0068603",
+    "CON_E_0069231",
+    "LA_E_1106135",
+    "LA_E_1357107",
+    "LA_E_1649471",
+    "LA_E_1651255",
+    "LA_E_2124225",
+    "LA_E_2396059",
+    "LA_E_2972010",
+    "LA_E_3204059",
+    "LA_E_3623417",
+    "LA_E_3792896",
+    "LA_E_3958143",
+    "LA_E_4075490",
+    "LA_E_4256442",
+    "LA_E_4425345",
+    "LA_E_5139157",
+    "LA_E_5287603",
+    "LA_E_5317035",
+    "LA_E_6066881",
+    "LA_E_6544372",
+    "LA_E_6799052",
+    "LA_E_6869220",
+    "LA_E_7696620",
+    "LA_E_7989827",
+    "LA_E_8041591",
+    "LA_E_8855620",
+    "LA_E_8881352",
+    "LA_E_9124182",
+    "LA_E_9161471",
+    "LA_E_9419760",
+    "LA_E_9990851"
+  ],
+  "strata": {
+    "fully_fake:gt_1000ms": {
+      "population": 7,
+      "selected": 1
+    },
+    "genuine:none": {
+      "population": 365,
+      "selected": 30
+    },
+    "partial:0_40ms": {
+      "population": 2285,
+      "selected": 192
+    },
+    "partial:160_320ms": {
+      "population": 171,
+      "selected": 14
+    },
+    "partial:320_640ms": {
+      "population": 225,
+      "selected": 19
+    },
+    "partial:40_80ms": {
+      "population": 118,
+      "selected": 10
+    },
+    "partial:640_1000ms": {
+      "population": 87,
+      "selected": 8
+    },
+    "partial:80_160ms": {
+      "population": 102,
+      "selected": 9
+    },
+    "partial:gt_1000ms": {
+      "population": 202,
+      "selected": 17
+    }
+  },
+  "selected_by_stratum": {
+    "fully_fake:gt_1000ms": [
+      "CON_E_0021733"
+    ],
+    "genuine:none": [
+      "LA_E_1106135",
+      "LA_E_1357107",
+      "LA_E_1649471",
+      "LA_E_1651255",
+      "LA_E_2124225",
+      "LA_E_2396059",
+      "LA_E_2972010",
+      "LA_E_3204059",
+      "LA_E_3623417",
+      "LA_E_3792896",
+      "LA_E_3958143",
+      "LA_E_4075490",
+      "LA_E_4256442",
+      "LA_E_4425345",
+      "LA_E_5139157",
+      "LA_E_5287603",
+      "LA_E_5317035",
+      "LA_E_6066881",
+      "LA_E_6544372",
+      "LA_E_6799052",
+      "LA_E_6869220",
+      "LA_E_7696620",
+      "LA_E_7989827",
+      "LA_E_8041591",
+      "LA_E_8855620",
+      "LA_E_8881352",
+      "LA_E_9124182",
+      "LA_E_9161471",
+      "LA_E_9419760",
+      "LA_E_9990851"
+    ],
+    "partial:0_40ms": [
+      "CON_E_0005701",
+      "CON_E_0005908",
+      "CON_E_0006235",
+      "CON_E_0006324",
+      "CON_E_0007669",
+      "CON_E_0007755",
+      "CON_E_0009552",
+      "CON_E_0009810",
+      "CON_E_0010212",
+      "CON_E_0010655",
+      "CON_E_0010830",
+      "CON_E_0010893",
+      "CON_E_0011128",
+      "CON_E_0011243",
+      "CON_E_0012094",
+      "CON_E_0012347",
+      "CON_E_0012634",
+      "CON_E_0013873",
+      "CON_E_0014094",
+      "CON_E_0014241",
+      "CON_E_0014594",
+      "CON_E_0016002",
+      "CON_E_0016599",
+      "CON_E_0017209",
+      "CON_E_0017649",
+      "CON_E_0017903",
+      "CON_E_0018027",
+      "CON_E_0018143",
+      "CON_E_0018233",
+      "CON_E_0019148",
+      "CON_E_0019393",
+      "CON_E_0019661",
+      "CON_E_0019799",
+      "CON_E_0020409",
+      "CON_E_0020752",
+      "CON_E_0020836",
+      "CON_E_0020907",
+      "CON_E_0020986",
+      "CON_E_0021040",
+      "CON_E_0021408",
+      "CON_E_0021415",
+      "CON_E_0021446",
+      "CON_E_0021555",
+      "CON_E_0021561",
+      "CON_E_0021911",
+      "CON_E_0021919",
+      "CON_E_0022169",
+      "CON_E_0022486",
+      "CON_E_0023555",
+      "CON_E_0023935",
+      "CON_E_0024260",
+      "CON_E_0024596",
+      "CON_E_0025197",
+      "CON_E_0025376",
+      "CON_E_0025672",
+      "CON_E_0026148",
+      "CON_E_0026886",
+      "CON_E_0027337",
+      "CON_E_0027789",
+      "CON_E_0028508",
+      "CON_E_0028570",
+      "CON_E_0028662",
+      "CON_E_0028870",
+      "CON_E_0029052",
+      "CON_E_0029084",
+      "CON_E_0029274",
+      "CON_E_0029385",
+      "CON_E_0029520",
+      "CON_E_0029638",
+      "CON_E_0030262",
+      "CON_E_0030364",
+      "CON_E_0030540",
+      "CON_E_0030830",
+      "CON_E_0031574",
+      "CON_E_0031755",
+      "CON_E_0032195",
+      "CON_E_0032258",
+      "CON_E_0032730",
+      "CON_E_0032854",
+      "CON_E_0033366",
+      "CON_E_0033921",
+      "CON_E_0034398",
+      "CON_E_0034478",
+      "CON_E_0034579",
+      "CON_E_0034676",
+      "CON_E_0034701",
+      "CON_E_0035353",
+      "CON_E_0035405",
+      "CON_E_0035720",
+      "CON_E_0035821",
+      "CON_E_0036250",
+      "CON_E_0036537",
+      "CON_E_0036736",
+      "CON_E_0036787",
+      "CON_E_0037384",
+      "CON_E_0037424",
+      "CON_E_0037496",
+      "CON_E_0037696",
+      "CON_E_0037810",
+      "CON_E_0037954",
+      "CON_E_0038116",
+      "CON_E_0038146",
+      "CON_E_0038273",
+      "CON_E_0038520",
+      "CON_E_0039857",
+      "CON_E_0040715",
+      "CON_E_0040802",
+      "CON_E_0040825",
+      "CON_E_0040872",
+      "CON_E_0041006",
+      "CON_E_0041582",
+      "CON_E_0041954",
+      "CON_E_0042587",
+      "CON_E_0043192",
+      "CON_E_0043203",
+      "CON_E_0043212",
+      "CON_E_0043436",
+      "CON_E_0043461",
+      "CON_E_0043602",
+      "CON_E_0043888",
+      "CON_E_0043998",
+      "CON_E_0045445",
+      "CON_E_0045591",
+      "CON_E_0045593",
+      "CON_E_0045857",
+      "CON_E_0045984",
+      "CON_E_0046222",
+      "CON_E_0046341",
+      "CON_E_0046375",
+      "CON_E_0046998",
+      "CON_E_0047992",
+      "CON_E_0048359",
+      "CON_E_0049311",
+      "CON_E_0049449",
+      "CON_E_0049739",
+      "CON_E_0050209",
+      "CON_E_0050225",
+      "CON_E_0050299",
+      "CON_E_0050424",
+      "CON_E_0050438",
+      "CON_E_0050481",
+      "CON_E_0050594",
+      "CON_E_0050624",
+      "CON_E_0050825",
+      "CON_E_0052334",
+      "CON_E_0053666",
+      "CON_E_0053908",
+      "CON_E_0053950",
+      "CON_E_0053969",
+      "CON_E_0053996",
+      "CON_E_0054024",
+      "CON_E_0055259",
+      "CON_E_0055819",
+      "CON_E_0055969",
+      "CON_E_0056179",
+      "CON_E_0056703",
+      "CON_E_0056905",
+      "CON_E_0057010",
+      "CON_E_0057261",
+      "CON_E_0057714",
+      "CON_E_0057722",
+      "CON_E_0058641",
+      "CON_E_0059543",
+      "CON_E_0060525",
+      "CON_E_0060612",
+      "CON_E_0061392",
+      "CON_E_0061415",
+      "CON_E_0061645",
+      "CON_E_0062254",
+      "CON_E_0062735",
+      "CON_E_0062736",
+      "CON_E_0062848",
+      "CON_E_0062902",
+      "CON_E_0063879",
+      "CON_E_0064088",
+      "CON_E_0064199",
+      "CON_E_0064480",
+      "CON_E_0066017",
+      "CON_E_0066091",
+      "CON_E_0066427",
+      "CON_E_0066599",
+      "CON_E_0066738",
+      "CON_E_0066764",
+      "CON_E_0067082",
+      "CON_E_0067428",
+      "CON_E_0067599",
+      "CON_E_0067694",
+      "CON_E_0068004",
+      "CON_E_0068088",
+      "CON_E_0068158",
+      "CON_E_0068603",
+      "CON_E_0069231"
+    ],
+    "partial:160_320ms": [
+      "CON_E_0003197",
+      "CON_E_0003705",
+      "CON_E_0004870",
+      "CON_E_0023107",
+      "CON_E_0027151",
+      "CON_E_0028845",
+      "CON_E_0035675",
+      "CON_E_0039121",
+      "CON_E_0041672",
+      "CON_E_0043938",
+      "CON_E_0045645",
+      "CON_E_0054429",
+      "CON_E_0064979",
+      "CON_E_0066739"
+    ],
+    "partial:320_640ms": [
+      "CON_E_0001001",
+      "CON_E_0001417",
+      "CON_E_0002331",
+      "CON_E_0003523",
+      "CON_E_0005280",
+      "CON_E_0014008",
+      "CON_E_0016747",
+      "CON_E_0029796",
+      "CON_E_0032997",
+      "CON_E_0035306",
+      "CON_E_0039722",
+      "CON_E_0044077",
+      "CON_E_0046078",
+      "CON_E_0052498",
+      "CON_E_0053780",
+      "CON_E_0056346",
+      "CON_E_0058274",
+      "CON_E_0062348",
+      "CON_E_0063012"
+    ],
+    "partial:40_80ms": [
+      "CON_E_0000230",
+      "CON_E_0016522",
+      "CON_E_0018684",
+      "CON_E_0027148",
+      "CON_E_0036475",
+      "CON_E_0038513",
+      "CON_E_0042509",
+      "CON_E_0052694",
+      "CON_E_0059357",
+      "CON_E_0066111"
+    ],
+    "partial:640_1000ms": [
+      "CON_E_0000431",
+      "CON_E_0000473",
+      "CON_E_0000899",
+      "CON_E_0003212",
+      "CON_E_0004959",
+      "CON_E_0005739",
+      "CON_E_0028087",
+      "CON_E_0038700"
+    ],
+    "partial:80_160ms": [
+      "CON_E_0002870",
+      "CON_E_0013782",
+      "CON_E_0041872",
+      "CON_E_0046874",
+      "CON_E_0049816",
+      "CON_E_0053351",
+      "CON_E_0055398",
+      "CON_E_0055736",
+      "CON_E_0057948"
+    ],
+    "partial:gt_1000ms": [
+      "CON_E_0000577",
+      "CON_E_0000805",
+      "CON_E_0001770",
+      "CON_E_0002286",
+      "CON_E_0002298",
+      "CON_E_0002570",
+      "CON_E_0003021",
+      "CON_E_0003122",
+      "CON_E_0003242",
+      "CON_E_0003565",
+      "CON_E_0004751",
+      "CON_E_0005171",
+      "CON_E_0005298",
+      "CON_E_0006068",
+      "CON_E_0038389",
+      "CON_E_0044578",
+      "CON_E_0045125"
+    ]
+  },
+  "mixture_counts": {
+    "fully_fake": 1,
+    "genuine": 30,
+    "partial": 269
+  },
+  "event_counts_by_native20_duration": {
+    "0_40ms": 474,
+    "40_80ms": 40,
+    "80_160ms": 45,
+    "160_320ms": 78,
+    "320_640ms": 132,
+    "640_1000ms": 64,
+    "gt_1000ms": 130
+  },
+  "profiles": {
+    "CON_E_0000230": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8021978139877319
+    },
+    "CON_E_0000431": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5981734991073608
+    },
+    "CON_E_0000473": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.5106382966041565
+    },
+    "CON_E_0000577": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.7215909361839294
+    },
+    "CON_E_0000805": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.6867470145225525
+    },
+    "CON_E_0000899": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.22807016968727112
+    },
+    "CON_E_0001001": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.20353981852531433
+    },
+    "CON_E_0001417": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5779221057891846
+    },
+    "CON_E_0001770": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.6526315808296204
+    },
+    "CON_E_0002286": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.6118420958518982
+    },
+    "CON_E_0002298": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.6338028311729431
+    },
+    "CON_E_0002331": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.11728394776582718
+    },
+    "CON_E_0002570": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.7647058963775635
+    },
+    "CON_E_0002870": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "gt_1000ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5102040767669678
+    },
+    "CON_E_0003021": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.5979381203651428
+    },
+    "CON_E_0003122": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.8619047403335571
+    },
+    "CON_E_0003197": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.29842931032180786
+    },
+    "CON_E_0003212": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.5116279125213623
+    },
+    "CON_E_0003242": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.3916083872318268
+    },
+    "CON_E_0003523": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.2461538463830948
+    },
+    "CON_E_0003565": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.7283950448036194
+    },
+    "CON_E_0003705": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.10071942210197449
+    },
+    "CON_E_0004751": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.6894409656524658
+    },
+    "CON_E_0004870": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8153846263885498
+    },
+    "CON_E_0004959": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4455445408821106
+    },
+    "CON_E_0005171": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.32278481125831604
+    },
+    "CON_E_0005280": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5177304744720459
+    },
+    "CON_E_0005298": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.5649350881576538
+    },
+    "CON_E_0005701": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "160_320ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.2886597812175751
+    },
+    "CON_E_0005739": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "640_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6609686613082886
+    },
+    "CON_E_0005908": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 3,
+        "40_80ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.1538461595773697
+    },
+    "CON_E_0006068": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.9176470637321472
+    },
+    "CON_E_0006235": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.649289071559906
+    },
+    "CON_E_0006324": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.43119266629219055
+    },
+    "CON_E_0007669": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "320_640ms": 2,
+        "gt_1000ms": 2
+      },
+      "event_count": 5,
+      "fake_ratio": 0.7471264600753784
+    },
+    "CON_E_0007755": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.1782945692539215
+    },
+    "CON_E_0009552": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 7,
+        "320_640ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.1807909607887268
+    },
+    "CON_E_0009810": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.7256637215614319
+    },
+    "CON_E_0010212": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.13483145833015442
+    },
+    "CON_E_0010655": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4,
+        "320_640ms": 2,
+        "640_1000ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.46000000834465027
+    },
+    "CON_E_0010830": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9256198406219482
+    },
+    "CON_E_0010893": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1,
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.33175355195999146
+    },
+    "CON_E_0011128": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.2977099120616913
+    },
+    "CON_E_0011243": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.22981366515159607
+    },
+    "CON_E_0012094": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 8,
+        "40_80ms": 1
+      },
+      "event_count": 10,
+      "fake_ratio": 0.08359133452177048
+    },
+    "CON_E_0012347": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.5872340202331543
+    },
+    "CON_E_0012634": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "80_160ms": 1,
+        "0_40ms": 10,
+        "320_640ms": 1
+      },
+      "event_count": 12,
+      "fake_ratio": 0.13855421543121338
+    },
+    "CON_E_0013782": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "80_160ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.6086956262588501
+    },
+    "CON_E_0013873": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.477477490901947
+    },
+    "CON_E_0014008": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9928571581840515
+    },
+    "CON_E_0014094": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.5741626620292664
+    },
+    "CON_E_0014241": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.18421052396297455
+    },
+    "CON_E_0014594": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.607594907283783
+    },
+    "CON_E_0016002": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.3303167521953583
+    },
+    "CON_E_0016522": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4051724076271057
+    },
+    "CON_E_0016599": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.3176470696926117
+    },
+    "CON_E_0016747": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "gt_1000ms": 3,
+        "320_640ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.8344671130180359
+    },
+    "CON_E_0017209": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "320_640ms": 1,
+        "0_40ms": 3,
+        "160_320ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.4207119643688202
+    },
+    "CON_E_0017649": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 3,
+        "160_320ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.37172773480415344
+    },
+    "CON_E_0017903": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 2,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.6455696225166321
+    },
+    "CON_E_0018027": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.25
+    },
+    "CON_E_0018143": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8639456033706665
+    },
+    "CON_E_0018233": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.03821656107902527
+    },
+    "CON_E_0018684": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7857142686843872
+    },
+    "CON_E_0019148": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "80_160ms": 1,
+        "640_1000ms": 2,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.4271186292171478
+    },
+    "CON_E_0019393": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3
+      },
+      "event_count": 3,
+      "fake_ratio": 0.03200000151991844
+    },
+    "CON_E_0019661": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4038461446762085
+    },
+    "CON_E_0019799": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.095238097012043
+    },
+    "CON_E_0020409": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "40_80ms": 2,
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.23076923191547394
+    },
+    "CON_E_0020752": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "320_640ms": 2
+      },
+      "event_count": 8,
+      "fake_ratio": 0.19354838132858276
+    },
+    "CON_E_0020836": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.10869564861059189
+    },
+    "CON_E_0020907": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.5515151619911194
+    },
+    "CON_E_0020986": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1,
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.8082191944122314
+    },
+    "CON_E_0021040": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4
+      },
+      "event_count": 4,
+      "fake_ratio": 0.08064515888690948
+    },
+    "CON_E_0021408": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.22566372156143188
+    },
+    "CON_E_0021415": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.33510637283325195
+    },
+    "CON_E_0021446": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4
+      },
+      "event_count": 4,
+      "fake_ratio": 0.07246376574039459
+    },
+    "CON_E_0021555": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "80_160ms": 1,
+        "640_1000ms": 1,
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.46794870495796204
+    },
+    "CON_E_0021561": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4,
+        "160_320ms": 2
+      },
+      "event_count": 6,
+      "fake_ratio": 0.10256410390138626
+    },
+    "CON_E_0021733": {
+      "mixture": "fully_fake",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 1.0
+    },
+    "CON_E_0021911": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "40_80ms": 2,
+        "0_40ms": 6,
+        "160_320ms": 1
+      },
+      "event_count": 10,
+      "fake_ratio": 0.17499999701976776
+    },
+    "CON_E_0021919": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.898876428604126
+    },
+    "CON_E_0022169": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 4,
+        "gt_1000ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.6020942330360413
+    },
+    "CON_E_0022486": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8072289228439331
+    },
+    "CON_E_0023107": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "160_320ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.45108696818351746
+    },
+    "CON_E_0023555": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 2,
+        "640_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.3901098966598511
+    },
+    "CON_E_0023935": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 2,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.3851590156555176
+    },
+    "CON_E_0024260": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "640_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.2469135820865631
+    },
+    "CON_E_0024596": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 5,
+        "160_320ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.14388489723205566
+    },
+    "CON_E_0025197": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 3,
+        "320_640ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.434959352016449
+    },
+    "CON_E_0025376": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.07453416287899017
+    },
+    "CON_E_0025672": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "40_80ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.12999999523162842
+    },
+    "CON_E_0026148": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 7,
+        "160_320ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.09239130467176437
+    },
+    "CON_E_0026886": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.44897958636283875
+    },
+    "CON_E_0027148": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7530864477157593
+    },
+    "CON_E_0027151": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5860927104949951
+    },
+    "CON_E_0027337": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.19170984625816345
+    },
+    "CON_E_0027789": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.1746031790971756
+    },
+    "CON_E_0028087": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.577464759349823
+    },
+    "CON_E_0028508": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6348314881324768
+    },
+    "CON_E_0028570": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "160_320ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.18446601927280426
+    },
+    "CON_E_0028662": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 2,
+        "80_160ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.23931623995304108
+    },
+    "CON_E_0028845": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4482758641242981
+    },
+    "CON_E_0028870": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.3129771053791046
+    },
+    "CON_E_0029052": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9663461446762085
+    },
+    "CON_E_0029084": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.4578947424888611
+    },
+    "CON_E_0029274": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.48161765933036804
+    },
+    "CON_E_0029385": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.29767441749572754
+    },
+    "CON_E_0029520": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7222222089767456
+    },
+    "CON_E_0029638": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.4691357910633087
+    },
+    "CON_E_0029796": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "640_1000ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.7763158082962036
+    },
+    "CON_E_0030262": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.4000000059604645
+    },
+    "CON_E_0030364": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 6,
+        "160_320ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.1428571492433548
+    },
+    "CON_E_0030540": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9719101190567017
+    },
+    "CON_E_0030830": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "80_160ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.04234527796506882
+    },
+    "CON_E_0031574": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5504587292671204
+    },
+    "CON_E_0031755": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4,
+        "640_1000ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.19354838132858276
+    },
+    "CON_E_0032195": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "320_640ms": 1,
+        "0_40ms": 2,
+        "80_160ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.5352112650871277
+    },
+    "CON_E_0032258": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.4170854389667511
+    },
+    "CON_E_0032730": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 6,
+        "gt_1000ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.2715654969215393
+    },
+    "CON_E_0032854": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 3
+      },
+      "event_count": 5,
+      "fake_ratio": 0.1498127281665802
+    },
+    "CON_E_0032997": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8307692408561707
+    },
+    "CON_E_0033366": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4
+      },
+      "event_count": 4,
+      "fake_ratio": 0.03870967775583267
+    },
+    "CON_E_0033921": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 6,
+        "80_160ms": 2
+      },
+      "event_count": 9,
+      "fake_ratio": 0.14111922681331635
+    },
+    "CON_E_0034398": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.2014925330877304
+    },
+    "CON_E_0034478": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "320_640ms": 1,
+        "gt_1000ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.5719178318977356
+    },
+    "CON_E_0034579": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.837837815284729
+    },
+    "CON_E_0034676": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.47058823704719543
+    },
+    "CON_E_0034701": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 5,
+        "gt_1000ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.26893940567970276
+    },
+    "CON_E_0035306": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9583333134651184
+    },
+    "CON_E_0035353": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 4,
+        "160_320ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.19889502227306366
+    },
+    "CON_E_0035405": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6
+      },
+      "event_count": 6,
+      "fake_ratio": 0.02857142873108387
+    },
+    "CON_E_0035675": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7454545497894287
+    },
+    "CON_E_0035720": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.0923076942563057
+    },
+    "CON_E_0035821": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.47783252596855164
+    },
+    "CON_E_0036250": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 1,
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.8407079577445984
+    },
+    "CON_E_0036475": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5284552574157715
+    },
+    "CON_E_0036537": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.10569106042385101
+    },
+    "CON_E_0036736": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8211382031440735
+    },
+    "CON_E_0036787": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 3
+      },
+      "event_count": 4,
+      "fake_ratio": 0.2771739065647125
+    },
+    "CON_E_0037384": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.3819444477558136
+    },
+    "CON_E_0037424": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "0_40ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.8496732115745544
+    },
+    "CON_E_0037496": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.2195121943950653
+    },
+    "CON_E_0037696": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 2,
+        "0_40ms": 5,
+        "160_320ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.3195266127586365
+    },
+    "CON_E_0037810": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8813559412956238
+    },
+    "CON_E_0037954": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "40_80ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.07446808367967606
+    },
+    "CON_E_0038116": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9710744023323059
+    },
+    "CON_E_0038146": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.06870228797197342
+    },
+    "CON_E_0038273": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 3,
+        "160_320ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.21764706075191498
+    },
+    "CON_E_0038389": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.965753436088562
+    },
+    "CON_E_0038513": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.29411765933036804
+    },
+    "CON_E_0038520": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1,
+        "160_320ms": 1,
+        "0_40ms": 4,
+        "40_80ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.1834862381219864
+    },
+    "CON_E_0038700": {
+      "mixture": "partial",
+      "shortest_event_bin": "640_1000ms",
+      "event_bins": {
+        "640_1000ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5924170613288879
+    },
+    "CON_E_0039121": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 2,
+        "gt_1000ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.7285714149475098
+    },
+    "CON_E_0039722": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5670102834701538
+    },
+    "CON_E_0039857": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.32673266530036926
+    },
+    "CON_E_0040715": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.71074378490448
+    },
+    "CON_E_0040802": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.42763158679008484
+    },
+    "CON_E_0040825": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "160_320ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.170634925365448
+    },
+    "CON_E_0040872": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 5,
+        "40_80ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.0833333358168602
+    },
+    "CON_E_0041006": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.42016807198524475
+    },
+    "CON_E_0041582": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.6363636255264282
+    },
+    "CON_E_0041672": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.290076345205307
+    },
+    "CON_E_0041872": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.21212121844291687
+    },
+    "CON_E_0041954": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3
+      },
+      "event_count": 3,
+      "fake_ratio": 0.03731343150138855
+    },
+    "CON_E_0042509": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "40_80ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.8571428656578064
+    },
+    "CON_E_0042587": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.24358974397182465
+    },
+    "CON_E_0043192": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 3,
+        "160_320ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.3907284736633301
+    },
+    "CON_E_0043203": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "40_80ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.05223880708217621
+    },
+    "CON_E_0043212": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.21084336936473846
+    },
+    "CON_E_0043436": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.12380952388048172
+    },
+    "CON_E_0043461": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "0_40ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.6013745665550232
+    },
+    "CON_E_0043602": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "160_320ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.1744185984134674
+    },
+    "CON_E_0043888": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "320_640ms": 2
+      },
+      "event_count": 8,
+      "fake_ratio": 0.2006920427083969
+    },
+    "CON_E_0043938": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "160_320ms": 2
+      },
+      "event_count": 3,
+      "fake_ratio": 0.7029703259468079
+    },
+    "CON_E_0043998": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.7933884263038635
+    },
+    "CON_E_0044077": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "gt_1000ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6619047522544861
+    },
+    "CON_E_0044578": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.6748971343040466
+    },
+    "CON_E_0045125": {
+      "mixture": "partial",
+      "shortest_event_bin": "gt_1000ms",
+      "event_bins": {
+        "gt_1000ms": 1
+      },
+      "event_count": 1,
+      "fake_ratio": 0.9390243887901306
+    },
+    "CON_E_0045445": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.26178011298179626
+    },
+    "CON_E_0045591": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.29936304688453674
+    },
+    "CON_E_0045593": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.1369047611951828
+    },
+    "CON_E_0045645": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5428571701049805
+    },
+    "CON_E_0045857": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 4,
+        "640_1000ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.35757574439048767
+    },
+    "CON_E_0045984": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4134615361690521
+    },
+    "CON_E_0046078": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9816513657569885
+    },
+    "CON_E_0046222": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 5,
+        "640_1000ms": 2,
+        "40_80ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.3705357015132904
+    },
+    "CON_E_0046341": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8735632300376892
+    },
+    "CON_E_0046375": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.25833332538604736
+    },
+    "CON_E_0046874": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4533333480358124
+    },
+    "CON_E_0046998": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.032258063554763794
+    },
+    "CON_E_0047992": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "80_160ms": 1,
+        "0_40ms": 3
+      },
+      "event_count": 5,
+      "fake_ratio": 0.42281877994537354
+    },
+    "CON_E_0048359": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.703125
+    },
+    "CON_E_0049311": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.5670731663703918
+    },
+    "CON_E_0049449": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "0_40ms": 6,
+        "320_640ms": 1
+      },
+      "event_count": 9,
+      "fake_ratio": 0.5808383226394653
+    },
+    "CON_E_0049739": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 2
+      },
+      "event_count": 4,
+      "fake_ratio": 0.3612903356552124
+    },
+    "CON_E_0049816": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.2450980395078659
+    },
+    "CON_E_0050209": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.3333333432674408
+    },
+    "CON_E_0050225": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 5
+      },
+      "event_count": 5,
+      "fake_ratio": 0.02787456475198269
+    },
+    "CON_E_0050299": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "640_1000ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.23853211104869843
+    },
+    "CON_E_0050424": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 5,
+        "gt_1000ms": 2,
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 10,
+      "fake_ratio": 0.3595959544181824
+    },
+    "CON_E_0050438": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8220859169960022
+    },
+    "CON_E_0050481": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "0_40ms": 2,
+        "640_1000ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.6666666865348816
+    },
+    "CON_E_0050594": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6412213444709778
+    },
+    "CON_E_0050624": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "160_320ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.18367347121238708
+    },
+    "CON_E_0050825": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.45812806487083435
+    },
+    "CON_E_0052334": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8010203838348389
+    },
+    "CON_E_0052498": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5028248429298401
+    },
+    "CON_E_0052694": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7653061151504517
+    },
+    "CON_E_0053351": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "80_160ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.7323943376541138
+    },
+    "CON_E_0053666": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9344262480735779
+    },
+    "CON_E_0053780": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5569620132446289
+    },
+    "CON_E_0053908": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4,
+        "160_320ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.18076923489570618
+    },
+    "CON_E_0053950": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 4,
+        "160_320ms": 3
+      },
+      "event_count": 8,
+      "fake_ratio": 0.27855151891708374
+    },
+    "CON_E_0053969": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4,
+        "160_320ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.1621621549129486
+    },
+    "CON_E_0053996": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "gt_1000ms": 2,
+        "40_80ms": 1,
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.6132075190544128
+    },
+    "CON_E_0054024": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 4,
+        "160_320ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.42105263471603394
+    },
+    "CON_E_0054429": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.34020617604255676
+    },
+    "CON_E_0055259": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.681034505367279
+    },
+    "CON_E_0055398": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "640_1000ms": 1,
+        "80_160ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.7157360315322876
+    },
+    "CON_E_0055736": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.40740740299224854
+    },
+    "CON_E_0055819": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 7,
+        "160_320ms": 1
+      },
+      "event_count": 8,
+      "fake_ratio": 0.06643356382846832
+    },
+    "CON_E_0055969": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.822429895401001
+    },
+    "CON_E_0056179": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "640_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.4606741666793823
+    },
+    "CON_E_0056346": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.47413793206214905
+    },
+    "CON_E_0056703": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.0793650820851326
+    },
+    "CON_E_0056905": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.17977528274059296
+    },
+    "CON_E_0057010": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9126213788986206
+    },
+    "CON_E_0057261": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 5,
+        "80_160ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.07511737197637558
+    },
+    "CON_E_0057714": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.025974025949835777
+    },
+    "CON_E_0057722": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.2890625
+    },
+    "CON_E_0057948": {
+      "mixture": "partial",
+      "shortest_event_bin": "80_160ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.3812499940395355
+    },
+    "CON_E_0058274": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "gt_1000ms": 2,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.8649517893791199
+    },
+    "CON_E_0058641": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 7
+      },
+      "event_count": 7,
+      "fake_ratio": 0.04878048598766327
+    },
+    "CON_E_0059357": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.5680000185966492
+    },
+    "CON_E_0059543": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6633663177490234
+    },
+    "CON_E_0060525": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.2857142984867096
+    },
+    "CON_E_0060612": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 2,
+        "80_160ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.2527472674846649
+    },
+    "CON_E_0061392": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "320_640ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.20121951401233673
+    },
+    "CON_E_0061415": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "320_640ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.07823128998279572
+    },
+    "CON_E_0061645": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "40_80ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.03723404183983803
+    },
+    "CON_E_0062254": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.4285714328289032
+    },
+    "CON_E_0062348": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "320_640ms": 2
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6615384817123413
+    },
+    "CON_E_0062735": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 4
+      },
+      "event_count": 5,
+      "fake_ratio": 0.09467455744743347
+    },
+    "CON_E_0062736": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 2,
+        "0_40ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.4335664212703705
+    },
+    "CON_E_0062848": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7017543911933899
+    },
+    "CON_E_0062902": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "80_160ms": 2,
+        "0_40ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.13084112107753754
+    },
+    "CON_E_0063012": {
+      "mixture": "partial",
+      "shortest_event_bin": "320_640ms",
+      "event_bins": {
+        "320_640ms": 2
+      },
+      "event_count": 2,
+      "fake_ratio": 0.4680851101875305
+    },
+    "CON_E_0063879": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.32931727170944214
+    },
+    "CON_E_0064088": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.7686567306518555
+    },
+    "CON_E_0064199": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "640_1000ms": 1,
+        "0_40ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.3513513505458832
+    },
+    "CON_E_0064480": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "gt_1000ms": 1,
+        "0_40ms": 3,
+        "320_640ms": 1
+      },
+      "event_count": 5,
+      "fake_ratio": 0.747826099395752
+    },
+    "CON_E_0064979": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.9605911374092102
+    },
+    "CON_E_0066017": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4
+      },
+      "event_count": 4,
+      "fake_ratio": 0.11864406615495682
+    },
+    "CON_E_0066091": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 3,
+        "160_320ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.08290155231952667
+    },
+    "CON_E_0066111": {
+      "mixture": "partial",
+      "shortest_event_bin": "40_80ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.6712328791618347
+    },
+    "CON_E_0066427": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.14689265191555023
+    },
+    "CON_E_0066599": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "320_640ms": 2,
+        "160_320ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.2641509473323822
+    },
+    "CON_E_0066738": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.15789473056793213
+    },
+    "CON_E_0066739": {
+      "mixture": "partial",
+      "shortest_event_bin": "160_320ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "gt_1000ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.8297872543334961
+    },
+    "CON_E_0066764": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "160_320ms": 1,
+        "0_40ms": 6
+      },
+      "event_count": 7,
+      "fake_ratio": 0.1463414579629898
+    },
+    "CON_E_0067082": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 5,
+        "160_320ms": 1
+      },
+      "event_count": 6,
+      "fake_ratio": 0.12977099418640137
+    },
+    "CON_E_0067428": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 6,
+        "gt_1000ms": 1
+      },
+      "event_count": 7,
+      "fake_ratio": 0.12948207557201385
+    },
+    "CON_E_0067599": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "gt_1000ms": 1,
+        "320_640ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.5414012670516968
+    },
+    "CON_E_0067694": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "320_640ms": 1,
+        "0_40ms": 1,
+        "gt_1000ms": 1,
+        "640_1000ms": 1
+      },
+      "event_count": 4,
+      "fake_ratio": 0.7727272510528564
+    },
+    "CON_E_0068004": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "40_80ms": 1,
+        "0_40ms": 1,
+        "160_320ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.13076923787593842
+    },
+    "CON_E_0068088": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 4
+      },
+      "event_count": 4,
+      "fake_ratio": 0.026737967506051064
+    },
+    "CON_E_0068158": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 2,
+        "gt_1000ms": 1
+      },
+      "event_count": 3,
+      "fake_ratio": 0.6168224215507507
+    },
+    "CON_E_0068603": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "80_160ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.05999999865889549
+    },
+    "CON_E_0069231": {
+      "mixture": "partial",
+      "shortest_event_bin": "0_40ms",
+      "event_bins": {
+        "0_40ms": 1,
+        "40_80ms": 1
+      },
+      "event_count": 2,
+      "fake_ratio": 0.09615384787321091
+    },
+    "LA_E_1106135": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_1357107": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_1649471": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_1651255": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_2124225": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_2396059": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_2972010": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_3204059": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_3623417": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_3792896": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_3958143": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_4075490": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_4256442": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_4425345": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_5139157": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_5287603": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_5317035": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_6066881": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_6544372": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_6799052": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_6869220": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_7696620": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_7989827": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_8041591": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_8855620": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_8881352": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_9124182": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_9161471": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_9419760": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    },
+    "LA_E_9990851": {
+      "mixture": "genuine",
+      "shortest_event_bin": "none",
+      "event_bins": {},
+      "event_count": 0,
+      "fake_ratio": 0.0
+    }
+  },
+  "source_audio": {
+    "CON_E_0000230": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000230.wav",
+    "CON_E_0000431": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000431.wav",
+    "CON_E_0000473": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000473.wav",
+    "CON_E_0000577": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000577.wav",
+    "CON_E_0000805": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000805.wav",
+    "CON_E_0000899": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0000899.wav",
+    "CON_E_0001001": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0001001.wav",
+    "CON_E_0001417": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0001417.wav",
+    "CON_E_0001770": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0001770.wav",
+    "CON_E_0002286": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0002286.wav",
+    "CON_E_0002298": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0002298.wav",
+    "CON_E_0002331": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0002331.wav",
+    "CON_E_0002570": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0002570.wav",
+    "CON_E_0002870": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0002870.wav",
+    "CON_E_0003021": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003021.wav",
+    "CON_E_0003122": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003122.wav",
+    "CON_E_0003197": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003197.wav",
+    "CON_E_0003212": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003212.wav",
+    "CON_E_0003242": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003242.wav",
+    "CON_E_0003523": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003523.wav",
+    "CON_E_0003565": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003565.wav",
+    "CON_E_0003705": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0003705.wav",
+    "CON_E_0004751": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0004751.wav",
+    "CON_E_0004870": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0004870.wav",
+    "CON_E_0004959": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0004959.wav",
+    "CON_E_0005171": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005171.wav",
+    "CON_E_0005280": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005280.wav",
+    "CON_E_0005298": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005298.wav",
+    "CON_E_0005701": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005701.wav",
+    "CON_E_0005739": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005739.wav",
+    "CON_E_0005908": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0005908.wav",
+    "CON_E_0006068": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0006068.wav",
+    "CON_E_0006235": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0006235.wav",
+    "CON_E_0006324": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0006324.wav",
+    "CON_E_0007669": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0007669.wav",
+    "CON_E_0007755": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0007755.wav",
+    "CON_E_0009552": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0009552.wav",
+    "CON_E_0009810": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0009810.wav",
+    "CON_E_0010212": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0010212.wav",
+    "CON_E_0010655": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0010655.wav",
+    "CON_E_0010830": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0010830.wav",
+    "CON_E_0010893": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0010893.wav",
+    "CON_E_0011128": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0011128.wav",
+    "CON_E_0011243": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0011243.wav",
+    "CON_E_0012094": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0012094.wav",
+    "CON_E_0012347": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0012347.wav",
+    "CON_E_0012634": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0012634.wav",
+    "CON_E_0013782": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0013782.wav",
+    "CON_E_0013873": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0013873.wav",
+    "CON_E_0014008": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0014008.wav",
+    "CON_E_0014094": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0014094.wav",
+    "CON_E_0014241": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0014241.wav",
+    "CON_E_0014594": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0014594.wav",
+    "CON_E_0016002": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0016002.wav",
+    "CON_E_0016522": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0016522.wav",
+    "CON_E_0016599": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0016599.wav",
+    "CON_E_0016747": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0016747.wav",
+    "CON_E_0017209": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0017209.wav",
+    "CON_E_0017649": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0017649.wav",
+    "CON_E_0017903": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0017903.wav",
+    "CON_E_0018027": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0018027.wav",
+    "CON_E_0018143": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0018143.wav",
+    "CON_E_0018233": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0018233.wav",
+    "CON_E_0018684": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0018684.wav",
+    "CON_E_0019148": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0019148.wav",
+    "CON_E_0019393": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0019393.wav",
+    "CON_E_0019661": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0019661.wav",
+    "CON_E_0019799": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0019799.wav",
+    "CON_E_0020409": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0020409.wav",
+    "CON_E_0020752": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0020752.wav",
+    "CON_E_0020836": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0020836.wav",
+    "CON_E_0020907": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0020907.wav",
+    "CON_E_0020986": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0020986.wav",
+    "CON_E_0021040": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021040.wav",
+    "CON_E_0021408": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021408.wav",
+    "CON_E_0021415": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021415.wav",
+    "CON_E_0021446": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021446.wav",
+    "CON_E_0021555": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021555.wav",
+    "CON_E_0021561": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021561.wav",
+    "CON_E_0021733": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021733.wav",
+    "CON_E_0021911": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021911.wav",
+    "CON_E_0021919": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0021919.wav",
+    "CON_E_0022169": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0022169.wav",
+    "CON_E_0022486": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0022486.wav",
+    "CON_E_0023107": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0023107.wav",
+    "CON_E_0023555": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0023555.wav",
+    "CON_E_0023935": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0023935.wav",
+    "CON_E_0024260": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0024260.wav",
+    "CON_E_0024596": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0024596.wav",
+    "CON_E_0025197": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0025197.wav",
+    "CON_E_0025376": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0025376.wav",
+    "CON_E_0025672": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0025672.wav",
+    "CON_E_0026148": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0026148.wav",
+    "CON_E_0026886": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0026886.wav",
+    "CON_E_0027148": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0027148.wav",
+    "CON_E_0027151": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0027151.wav",
+    "CON_E_0027337": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0027337.wav",
+    "CON_E_0027789": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0027789.wav",
+    "CON_E_0028087": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028087.wav",
+    "CON_E_0028508": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028508.wav",
+    "CON_E_0028570": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028570.wav",
+    "CON_E_0028662": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028662.wav",
+    "CON_E_0028845": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028845.wav",
+    "CON_E_0028870": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0028870.wav",
+    "CON_E_0029052": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029052.wav",
+    "CON_E_0029084": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029084.wav",
+    "CON_E_0029274": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029274.wav",
+    "CON_E_0029385": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029385.wav",
+    "CON_E_0029520": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029520.wav",
+    "CON_E_0029638": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029638.wav",
+    "CON_E_0029796": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0029796.wav",
+    "CON_E_0030262": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0030262.wav",
+    "CON_E_0030364": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0030364.wav",
+    "CON_E_0030540": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0030540.wav",
+    "CON_E_0030830": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0030830.wav",
+    "CON_E_0031574": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0031574.wav",
+    "CON_E_0031755": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0031755.wav",
+    "CON_E_0032195": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0032195.wav",
+    "CON_E_0032258": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0032258.wav",
+    "CON_E_0032730": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0032730.wav",
+    "CON_E_0032854": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0032854.wav",
+    "CON_E_0032997": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0032997.wav",
+    "CON_E_0033366": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0033366.wav",
+    "CON_E_0033921": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0033921.wav",
+    "CON_E_0034398": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0034398.wav",
+    "CON_E_0034478": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0034478.wav",
+    "CON_E_0034579": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0034579.wav",
+    "CON_E_0034676": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0034676.wav",
+    "CON_E_0034701": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0034701.wav",
+    "CON_E_0035306": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035306.wav",
+    "CON_E_0035353": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035353.wav",
+    "CON_E_0035405": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035405.wav",
+    "CON_E_0035675": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035675.wav",
+    "CON_E_0035720": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035720.wav",
+    "CON_E_0035821": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0035821.wav",
+    "CON_E_0036250": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0036250.wav",
+    "CON_E_0036475": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0036475.wav",
+    "CON_E_0036537": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0036537.wav",
+    "CON_E_0036736": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0036736.wav",
+    "CON_E_0036787": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0036787.wav",
+    "CON_E_0037384": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037384.wav",
+    "CON_E_0037424": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037424.wav",
+    "CON_E_0037496": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037496.wav",
+    "CON_E_0037696": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037696.wav",
+    "CON_E_0037810": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037810.wav",
+    "CON_E_0037954": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0037954.wav",
+    "CON_E_0038116": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038116.wav",
+    "CON_E_0038146": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038146.wav",
+    "CON_E_0038273": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038273.wav",
+    "CON_E_0038389": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038389.wav",
+    "CON_E_0038513": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038513.wav",
+    "CON_E_0038520": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038520.wav",
+    "CON_E_0038700": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0038700.wav",
+    "CON_E_0039121": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0039121.wav",
+    "CON_E_0039722": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0039722.wav",
+    "CON_E_0039857": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0039857.wav",
+    "CON_E_0040715": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0040715.wav",
+    "CON_E_0040802": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0040802.wav",
+    "CON_E_0040825": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0040825.wav",
+    "CON_E_0040872": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0040872.wav",
+    "CON_E_0041006": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0041006.wav",
+    "CON_E_0041582": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0041582.wav",
+    "CON_E_0041672": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0041672.wav",
+    "CON_E_0041872": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0041872.wav",
+    "CON_E_0041954": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0041954.wav",
+    "CON_E_0042509": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0042509.wav",
+    "CON_E_0042587": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0042587.wav",
+    "CON_E_0043192": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043192.wav",
+    "CON_E_0043203": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043203.wav",
+    "CON_E_0043212": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043212.wav",
+    "CON_E_0043436": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043436.wav",
+    "CON_E_0043461": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043461.wav",
+    "CON_E_0043602": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043602.wav",
+    "CON_E_0043888": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043888.wav",
+    "CON_E_0043938": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043938.wav",
+    "CON_E_0043998": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0043998.wav",
+    "CON_E_0044077": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0044077.wav",
+    "CON_E_0044578": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0044578.wav",
+    "CON_E_0045125": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045125.wav",
+    "CON_E_0045445": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045445.wav",
+    "CON_E_0045591": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045591.wav",
+    "CON_E_0045593": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045593.wav",
+    "CON_E_0045645": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045645.wav",
+    "CON_E_0045857": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045857.wav",
+    "CON_E_0045984": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0045984.wav",
+    "CON_E_0046078": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046078.wav",
+    "CON_E_0046222": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046222.wav",
+    "CON_E_0046341": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046341.wav",
+    "CON_E_0046375": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046375.wav",
+    "CON_E_0046874": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046874.wav",
+    "CON_E_0046998": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0046998.wav",
+    "CON_E_0047992": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0047992.wav",
+    "CON_E_0048359": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0048359.wav",
+    "CON_E_0049311": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0049311.wav",
+    "CON_E_0049449": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0049449.wav",
+    "CON_E_0049739": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0049739.wav",
+    "CON_E_0049816": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0049816.wav",
+    "CON_E_0050209": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050209.wav",
+    "CON_E_0050225": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050225.wav",
+    "CON_E_0050299": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050299.wav",
+    "CON_E_0050424": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050424.wav",
+    "CON_E_0050438": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050438.wav",
+    "CON_E_0050481": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050481.wav",
+    "CON_E_0050594": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050594.wav",
+    "CON_E_0050624": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050624.wav",
+    "CON_E_0050825": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0050825.wav",
+    "CON_E_0052334": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0052334.wav",
+    "CON_E_0052498": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0052498.wav",
+    "CON_E_0052694": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0052694.wav",
+    "CON_E_0053351": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053351.wav",
+    "CON_E_0053666": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053666.wav",
+    "CON_E_0053780": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053780.wav",
+    "CON_E_0053908": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053908.wav",
+    "CON_E_0053950": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053950.wav",
+    "CON_E_0053969": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053969.wav",
+    "CON_E_0053996": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0053996.wav",
+    "CON_E_0054024": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0054024.wav",
+    "CON_E_0054429": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0054429.wav",
+    "CON_E_0055259": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0055259.wav",
+    "CON_E_0055398": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0055398.wav",
+    "CON_E_0055736": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0055736.wav",
+    "CON_E_0055819": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0055819.wav",
+    "CON_E_0055969": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0055969.wav",
+    "CON_E_0056179": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0056179.wav",
+    "CON_E_0056346": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0056346.wav",
+    "CON_E_0056703": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0056703.wav",
+    "CON_E_0056905": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0056905.wav",
+    "CON_E_0057010": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0057010.wav",
+    "CON_E_0057261": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0057261.wav",
+    "CON_E_0057714": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0057714.wav",
+    "CON_E_0057722": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0057722.wav",
+    "CON_E_0057948": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0057948.wav",
+    "CON_E_0058274": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0058274.wav",
+    "CON_E_0058641": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0058641.wav",
+    "CON_E_0059357": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0059357.wav",
+    "CON_E_0059543": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0059543.wav",
+    "CON_E_0060525": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0060525.wav",
+    "CON_E_0060612": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0060612.wav",
+    "CON_E_0061392": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0061392.wav",
+    "CON_E_0061415": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0061415.wav",
+    "CON_E_0061645": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0061645.wav",
+    "CON_E_0062254": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062254.wav",
+    "CON_E_0062348": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062348.wav",
+    "CON_E_0062735": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062735.wav",
+    "CON_E_0062736": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062736.wav",
+    "CON_E_0062848": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062848.wav",
+    "CON_E_0062902": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0062902.wav",
+    "CON_E_0063012": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0063012.wav",
+    "CON_E_0063879": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0063879.wav",
+    "CON_E_0064088": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0064088.wav",
+    "CON_E_0064199": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0064199.wav",
+    "CON_E_0064480": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0064480.wav",
+    "CON_E_0064979": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0064979.wav",
+    "CON_E_0066017": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066017.wav",
+    "CON_E_0066091": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066091.wav",
+    "CON_E_0066111": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066111.wav",
+    "CON_E_0066427": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066427.wav",
+    "CON_E_0066599": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066599.wav",
+    "CON_E_0066738": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066738.wav",
+    "CON_E_0066739": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066739.wav",
+    "CON_E_0066764": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0066764.wav",
+    "CON_E_0067082": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0067082.wav",
+    "CON_E_0067428": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0067428.wav",
+    "CON_E_0067599": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0067599.wav",
+    "CON_E_0067694": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0067694.wav",
+    "CON_E_0068004": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0068004.wav",
+    "CON_E_0068088": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0068088.wav",
+    "CON_E_0068158": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0068158.wav",
+    "CON_E_0068603": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0068603.wav",
+    "CON_E_0069231": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/CON_E_0069231.wav",
+    "LA_E_1106135": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_1106135.wav",
+    "LA_E_1357107": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_1357107.wav",
+    "LA_E_1649471": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_1649471.wav",
+    "LA_E_1651255": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_1651255.wav",
+    "LA_E_2124225": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_2124225.wav",
+    "LA_E_2396059": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_2396059.wav",
+    "LA_E_2972010": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_2972010.wav",
+    "LA_E_3204059": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_3204059.wav",
+    "LA_E_3623417": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_3623417.wav",
+    "LA_E_3792896": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_3792896.wav",
+    "LA_E_3958143": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_3958143.wav",
+    "LA_E_4075490": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_4075490.wav",
+    "LA_E_4256442": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_4256442.wav",
+    "LA_E_4425345": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_4425345.wav",
+    "LA_E_5139157": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_5139157.wav",
+    "LA_E_5287603": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_5287603.wav",
+    "LA_E_5317035": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_5317035.wav",
+    "LA_E_6066881": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_6066881.wav",
+    "LA_E_6544372": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_6544372.wav",
+    "LA_E_6799052": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_6799052.wav",
+    "LA_E_6869220": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_6869220.wav",
+    "LA_E_7696620": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_7696620.wav",
+    "LA_E_7989827": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_7989827.wav",
+    "LA_E_8041591": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_8041591.wav",
+    "LA_E_8855620": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_8855620.wav",
+    "LA_E_8881352": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_8881352.wav",
+    "LA_E_9124182": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_9124182.wav",
+    "LA_E_9161471": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_9161471.wav",
+    "LA_E_9419760": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_9419760.wav",
+    "LA_E_9990851": "/root/autodl-tmp/Partial-Speech-Deepfake-Localization/input/eval/audio/LA_E_9990851.wav"
+  },
+  "selection_uses_model_outputs": false,
+  "selection_uses_eval_labels_only_for_stratification": true
+}

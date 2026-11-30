@@ -1,0 +1,39 @@
+{
+  "schema": "ps20_robustness_v1",
+  "created": "2026-11-30",
+  "purpose": "Frozen-model robustness under acoustic perturbations",
+  "sample": {
+    "source_split": "eval",
+    "sample_size": 300,
+    "seed": 20261130,
+    "stratification": "recording mixture x shortest native-20ms fake-event duration bin"
+  },
+  "models": {
+    "W0": {
+      "seed": 666,
+      "checkpoint": "results/formal_5seed/baselines/W0_666/best.pt"
+    },
+    "B1": {
+      "seed": 666,
+      "checkpoint": "results/csrpb_full_20261125/B1_666/best.pt"
+    },
+    "B1+REBR": {
+      "seed": 666,
+      "folder": "results/rebr_b1_full_20261125/B1_666"
+    }
+  },
+  "conditions": {
+    "clean": "Original waveform",
+    "noise20": "Gaussian white noise, SNR 20 dB",
+    "noise10": "Gaussian white noise, SNR 10 dB",
+    "mp3_128": "MP3 encode/decode, 128 kbps",
+    "mp3_64": "MP3 encode/decode, 64 kbps"
+  },
+  "evaluation": {
+    "threshold_recalibration": false,
+    "checkpoint_selection": false,
+    "training": false,
+    "shared_wavlm_features": true,
+    "metric": "Event-F1@IoU0.5; Precision; Recall; duration-bin Recall; Real-duration FPR"
+  }
+}

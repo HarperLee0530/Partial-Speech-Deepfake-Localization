@@ -13,12 +13,14 @@
     "b1_rebr": "B1+REBR three-seed DEV/EVAL, R0/R1/R2 and boundary diagnostics",
     "a_b_historical": "Historical A/B full-run metrics and bootstrap files",
     "ps_to_lps_zero_shot": "Frozen PS B1/B1+REBR evaluation on LPS",
-    "lps_internal_retrain": "Single-seed G2/A/B0/B1/B1+REBR retraining on a speaker-disjoint LPS split"
+    "lps_internal_retrain": "Single-seed G2/A/B0/B1/B1+REBR retraining on a speaker-disjoint LPS split",
+    "robustness": "Frozen W0/B1/B1+REBR evaluation on a fixed 300-recording EVAL subset under clean, noise and MP3 conditions"
   },
   "important_notes": [
     "B1+REBR training uses train predictions from the same detector and is non-OOF.",
     "LPS zero-shot evaluation reuses PS-Dev thresholds without LPS calibration.",
     "LPS internal retraining is one seed and its test split has no 0-40ms events.",
-    "LPS internal B1+REBR selected epoch 0 under the DEV FPR constraint and equals B1 on Test."
+    "LPS internal B1+REBR selected epoch 0 under the DEV FPR constraint and equals B1 on Test.",
+    "Robustness uses one fixed 300-recording EVAL subset and cannot replace full EVAL."
   ]
 }

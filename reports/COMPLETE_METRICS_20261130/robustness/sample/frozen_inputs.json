@@ -1,0 +1,18 @@
+{
+  "schema": "ps20_robustness_frozen_inputs_v1",
+  "records": {
+    "W0_666": {
+      "method": "W0",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_four_resolution_20261123/results/formal_5seed/baselines/W0_666/best.pt",
+      "checkpoint_sha256": "2e4f7264f4c9d85b6e05b7dc057c008e94739a916cd9b2bda273a51e9d8d7377"
+    },
+    "B1_666": {
+      "method": "B1",
+      "seed": 666,
+      "best_path": "/root/autodl-tmp/ps20_csrpb_full_20261125/results/csrpb_full_20261125/B1_666/best.pt",
+      "checkpoint_sha256": "2861ea4dd486ccecee23a302b7bfaa8f699028871c44ce883d1a8c313372c663"
+    }
+  },
+  "calibration": "Existing seed-666 DEV-frozen thresholds; no recalibration"
+}
