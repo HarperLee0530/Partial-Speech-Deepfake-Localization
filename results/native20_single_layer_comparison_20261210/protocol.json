@@ -1,0 +1,27 @@
+{
+  "schema": "native20_single_layer_comparison_v1",
+  "created": "2026-12-10",
+  "warning": "Only native20 protocol results are included. No 160 ms or pre-2026-11-23 metrics are mixed into this directory.",
+  "dataset": {
+    "train_recordings": 6345,
+    "dev_recordings": 2484,
+    "eval_recordings": 3562,
+    "train_uid_sha256": "3b02c95393d0de6c632e7313312f53650879c369efe1923baf78566772b186f7",
+    "dev_uid_sha256": "10bfc5d5e8ff2cf86b67702e48876b1115e23ec8f30352d73276958ea38c53e1",
+    "eval_uid_sha256": "203792d5718e75e54614ad005386a3037cd9ddb83dd6dc7a93266dfc9c4252b1"
+  },
+  "label_protocol": "official native 20 ms labels; internal 1=fake, 0=real; no interpolation/upsampling",
+  "selection": "DEV real-duration FPR <= 5%; checkpoint selected by DEV Event-F1@IoU0.5; EVAL thresholds frozen",
+  "backend_definitions": {
+    "cnn_bigru": "single WavLM layer -> LayerNorm+Linear(768->80) -> CNN-BiGRU; 10 clean-only epochs",
+    "cnn_bigru_adapter_boundary": "single WavLM layer -> CNN-BiGRU -> residual adapter + boundary head; 20 epochs with clean/noise20dB/EQ rotation and boundary/consistency losses"
+  },
+  "caveat": "The two backends also differ in training budget and augmentation. Differences cannot be attributed solely to adapter+boundary.",
+  "groups": 6,
+  "seeds": [
+    666,
+    667,
+    668
+  ],
+  "metric_protocol_version": "ps_native20_event_v2"
+}

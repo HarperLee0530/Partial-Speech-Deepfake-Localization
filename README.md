@@ -1,7 +1,6 @@
 # PartialSpoof 原生 20 ms 语音伪造定位：统一新基线
 
-本仓库当前只维护一套统一协议下的 PS 实验体系。旧于 2026-11-23 的独立实验分支已
-删除；历史报告和结果继续保留，但不再作为当前复现入口。
+本仓库当前只维护一套统一协议下的 PS 实验体系。旧于 2026-11-23 的实验记录、旧指标、旧权重和旧说明已从 `main` 清理；论文与报告只能使用 2026-11-23 之后建立的原生 20 ms 协议结果。
 
 项目目录、结果入口和运行时依赖见 [PROJECT_MAP.md](PROJECT_MAP.md)；最终数字与可比性
 边界见 [最终基线汇总](docs/FINAL_BASELINE_SUMMARY_ZH.md)。
@@ -138,9 +137,10 @@ results/lps_generalization_20261125 # PS→LPS frozen evaluation
 results/rebr_full/           # A/B + REBR
 reports/COMPLETE_METRICS_20261130/ # 最终报告完整指标与来源索引
 results/robustness_20261130/ # 声学扰动鲁棒性
+results/native20_single_layer_comparison_20261210/ # 三层×两种后端、各三seed
 ```
 
-历史结果目录不删除、不覆盖，也不与新基线混合计算提升幅度。
+`main` 只保留统一原生 20 ms 协议的正式结果。2026-11-23 之前的旧 pilot、旧 160 ms 指标和旧方法记录不再保留。
 
 ## 4. 运行入口
 
@@ -176,10 +176,10 @@ bash scripts/package_delivery.sh
 
 原始音频、WavLM 权重和大型特征缓存不提交到 Git。
 
-## 5. 旧实验处理规则
+## 5. 论文数据口径与旧记录处理
 
-- 2026-11-23 之前的独立 GitHub 实验分支已删除。
-- 历史结果、报告和权重不删除，不与新基线结果混合。
-- `experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 不是旧实验残片，而是
-  W0/G2/A/B1/REBR 当前实际调用的运行时依赖，不能删除。
-- 旧 README、旧数值和旧 160 ms 标签不能用于描述新基线。
+- 论文、表格、图和统计检验只使用 2026-11-23 之后建立的原生 20 ms 协议结果。
+- 11 月 23 日之前的旧 160 ms、旧 pilot、旧指标和旧模型记录已从 `main` 清理。
+- 历史 Git commit 仍可用于审计，但不属于论文可引用数据，也不能与当前结果混算。
+- `experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 是当前 W0/G2/A/B1/REBR 实际调用的运行时源码，因此保留；该目录下旧报告、旧权重和旧 160 ms 实验产物已删除。
+- 最新三层对照见 `results/native20_single_layer_comparison_20261210/`。

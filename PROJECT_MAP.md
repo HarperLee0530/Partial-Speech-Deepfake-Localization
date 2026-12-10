@@ -1,6 +1,6 @@
 # 项目目录说明
 
-本仓库按“当前正式基线、运行入口、结果、历史归档”组织。
+本仓库按当前正式基线、运行入口和原生 20 ms 协议结果组织。
 
 ## 当前正式代码
 
@@ -46,6 +46,7 @@
 | `results/full_ab/` | A/B 历史完整运行结果 |
 | `results/rebr_full/` | REBR 完整结果；训练预测为 non-OOF |
 | `reports/presentation/` | 同学 B、C 的中文方法说明和 PPT 文字 |
+| `results/native20_single_layer_comparison_20261210/` | WavLM 单层 6/9/12 × CNN-BiGRU / adapter+boundary，各三 seed |
 
 ## 数据与权重
 
@@ -59,6 +60,8 @@
 
 数据和缓存必须按 `README.md` 中的数据审计和缓存步骤重新建立。
 
-## 历史文件
+## 旧记录规则
 
-历史结果和报告不删除，但不得与新 B1 结果混合统计。旧实验分支不再作为运行入口。
+- `main` 不再保留 2026-11-23 之前的旧 160 ms、旧 pilot、旧指标和旧模型记录。
+- Git 历史只用于工程审计，不得作为论文数据来源。
+- `experiments/wavlm_ablation_ab_20261119/code/cnn_ps/` 是运行时依赖，保留源码；其旧报告、权重和实验产物已删除。

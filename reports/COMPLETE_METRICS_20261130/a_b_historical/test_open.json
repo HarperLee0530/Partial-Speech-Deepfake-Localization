@@ -1,8 +1,0 @@
-{
-  "schema": "ps20_test_open_v1",
-  "frozen_dev_plan_sha256": "214fe3badd2d72f571a18379c1f55287587fe57113d00279941392df44de8351",
-  "eval_data_audit_sha256": "9bdc7b21bf263750ac4dffac16edd3db8a7223220a253a0ca2479b328015aad6",
-  "test_summary_sha256": "65e956f84e8965f51bed22b8d501fec383829b147ed7f058d9e86587afb7e71d",
-  "threshold_recalibration": false,
-  "model_selection_after_eval": false
-}

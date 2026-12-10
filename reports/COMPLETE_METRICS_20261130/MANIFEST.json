@@ -11,7 +11,6 @@
     "baselines_5seed": "M/W0/G2/A five-seed DEV and EVAL metrics",
     "b1_csrpb": "B1 three-seed DEV/EVAL, attention bias, latency and audit metrics",
     "b1_rebr": "B1+REBR three-seed DEV/EVAL, R0/R1/R2 and boundary diagnostics",
-    "a_b_historical": "Historical A/B full-run metrics and bootstrap files",
     "ps_to_lps_zero_shot": "Frozen PS B1/B1+REBR evaluation on LPS",
     "lps_internal_retrain": "Single-seed G2/A/B0/B1/B1+REBR retraining on a speaker-disjoint LPS split",
     "robustness": "Frozen W0/B1/B1+REBR evaluation on a fixed 300-recording EVAL subset under clean, noise and MP3 conditions"

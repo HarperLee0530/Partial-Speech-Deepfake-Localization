@@ -10,7 +10,6 @@
 | `baselines_5seed/` | M、W0、G2、A 的五 seed DEV/EVAL 逐 seed 与均值方差 |
 | `b1_csrpb/` | B1 三 seed 的 DEV/EVAL、逐 seed、时长分桶、注意力偏置、延迟和检查 |
 | `b1_rebr/` | B1+REBR 三 seed 的 DEV/EVAL、R0/R1/R2、边界配对和回退统计 |
-| `a_b_historical/` | A/B 历史完整运行的逐 seed 汇总、Test、Bootstrap 和报告 |
 | `ps_to_lps_zero_shot/` | PS 冻结模型直接评价 LPS 的逐 seed 指标和报告 |
 | `lps_internal_retrain/` | LPS 内部重新划分后 G2/A/B0/B1/B1+REBR 的 Test 指标 |
 | `robustness/` | W0/B1/B1+REBR 在 Clean、噪声和 MP3 条件下的固定 300 条 EVAL 指标 |
@@ -42,3 +41,5 @@
 Frame F1、参数、显存和训练耗时，均保存在对应子目录的 JSON/CSV 文件中。
 
 文件名和 SHA256 清单见 `SHA256SUMS.txt`。
+
+> 2026-12-10 清理：11 月 23 日之前的旧 pilot/历史 A-B 记录已删除；本目录只保留统一原生 20 ms 协议结果。
